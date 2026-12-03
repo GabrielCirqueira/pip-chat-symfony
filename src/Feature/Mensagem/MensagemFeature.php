@@ -52,4 +52,3 @@ final readonly class MensagemFeature
         return $this->alternarFixacaoMensagemService->executar($dono, $chatUuid, $mensagemUuid);
     }
 }
-

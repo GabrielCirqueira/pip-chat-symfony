@@ -41,13 +41,19 @@ web/
 ├── config/api.ts         Instância Axios centralizada com interceptores JWT
 ├── features/
 │   ├── auth/             Login, ModalAuth, hooks e types de autenticação
+│   ├── busca/            Busca em chats e mensagens (`/app/busca`)
 │   ├── cadastro/         Página de cadastro
+│   ├── chats/            Início autenticado (`/app`) e tela do chat (`/app/chats/:uuid`)
+│   ├── configuracoes/    Preferências da conta e tema (`/app/configuracoes`)
 │   ├── home/             Landing pública do PipChat
 │   └── not-found/        Página 404
 ├── layouts/
-│   ├── MainLayout.tsx    Header + Outlet + Footer
-│   ├── Header.tsx        Navbar global (tema, auth)
-│   ├── Footer.tsx        Rodapé global
+│   ├── MainLayout.tsx    Casca pública: Header + Outlet + Footer
+│   ├── AppLayout.tsx     Casca autenticada: SidebarApp (Drawer no celular) + HeaderApp + Outlet
+│   ├── SidebarApp.tsx    Navegação do app (Nova nota, Início, Busca, Fixados, Recentes, Configurações)
+│   ├── HeaderApp.tsx     Topo da área logada (menu mobile, tema, usuário e sair)
+│   ├── Header.tsx        Navbar pública (tema, auth)
+│   ├── Footer.tsx        Rodapé público
 │   ├── AuthLayout.tsx    Layout centrado para Login/Cadastro
 │   └── AppContainer.tsx  Container responsivo de conteúdo
 ├── routes/               RotaProtegida.tsx
@@ -132,15 +138,21 @@ const router = createBrowserRouter(
         <Route path="cadastro" lazy={() => lazyWithRetry(() => import('@/features/cadastro/Cadastro'))} />
         <Route path="*" lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))} />
       </Route>
-      <Route element={<MainLayout />}>
-        <Route element={<RotaProtegida />}>
-          <Route path="app" lazy={() => lazyWithRetry(() => import('@/features/home/Home'))} />
+      <Route path="app" element={<RotaProtegida />}>
+        <Route element={<AppLayout />}>
+          <Route index lazy={() => lazyWithRetry(() => import('@/features/chats/InicioChats'))} />
+          <Route path="chats/:uuid" lazy={() => lazyWithRetry(() => import('@/features/chats/TelaChat'))} />
+          <Route path="busca" lazy={() => lazyWithRetry(() => import('@/features/busca/Busca'))} />
+          <Route path="configuracoes" lazy={() => lazyWithRetry(() => import('@/features/configuracoes/Configuracoes'))} />
+          <Route path="*" lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))} />
         </Route>
       </Route>
     </Route>
   )
 )
 ```
+
+Todas as rotas privadas sob `/app` usam `useSEO({ ..., noindex: true })`.
 
 ## Aliases de Importação
 

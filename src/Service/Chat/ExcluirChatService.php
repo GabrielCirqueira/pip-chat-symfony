@@ -31,4 +31,3 @@ final readonly class ExcluirChatService
         $this->chatRepository->remover($chat);
     }
 }
-

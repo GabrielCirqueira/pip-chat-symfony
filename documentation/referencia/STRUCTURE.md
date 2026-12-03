@@ -85,7 +85,7 @@ src/
 ??? Command/            CLI: AppSeedCommand, CronHeartbeatCommand, JwtMasterCommand
 ??? Controller/         Common/DefaultController · Sistema/ · {Contexto}/
 ??? DataObject/         DTOs de entrada tipados e validados
-??? Entity/             Entidades Doctrine (Usuario, RefreshToken)
+??? Entity/             Entidades Doctrine (Usuario, RefreshToken, Chat, Mensagem)
 ??? Enum/               Enums PHP 8.1+
 ??? EventListener/      Listeners + Event/ (fatos de domínio)
 ??? Exception/          HTTP/ClienteHTTPException · {Contexto}/
@@ -108,15 +108,21 @@ src/
 ```
 web/
 ??? config/api.ts       Instância Axios com interceptores JWT
+??? config/theme/theme.ts Sistema Chakra (paleta pip_chart + tokens de chat)
 ??? contexts/           ThemeContext (dark/light)
-??? features/auth/      Hooks, API, components e types de autenticação
-??? layouts/            MainLayout, AuthLayout, AppContainer
-??? pages/              Páginas lazy ? Home, Login, Cadastro, NotFound
+??? features/
+?   ??? auth/           Login, ModalAuth, hooks e types de autenticação
+?   ??? busca/          Busca autenticada (/app/busca)
+?   ??? cadastro/       Página de cadastro (/cadastro)
+?   ??? chats/          Início autenticado (/app) e tela do chat (/app/chats/:uuid)
+?   ??? configuracoes/  Preferências da conta e tema (/app/configuracoes)
+?   ??? home/           Landing pública (/)
+?   ??? not-found/      Página 404
+??? layouts/            MainLayout, AppLayout, SidebarApp, HeaderApp, AuthLayout, AppContainer
 ??? routes/             RotaProtegida.tsx
-??? shared/             ui/toaster.tsx, ui/chart.tsx, hooks, utils
+??? shared/             ui/toaster.tsx, ui/chart.tsx, components/responsive, hooks, utils
 ??? stores/             useAuthStore (Zustand + localStorage)
-??? App.tsx             Router raiz + provedores globais
-??? config/theme/theme.ts Sistema Chakra (paleta brand)
+??? App.tsx             Router raiz (rotas públicas e /app protegidas)
 ??? main.tsx            Entry point
 ```
 

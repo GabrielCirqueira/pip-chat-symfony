@@ -94,4 +94,3 @@ final class ChatController extends DefaultController
         return $this->success($this->serializer->serializarResumo($resumo));
     }
 }
-

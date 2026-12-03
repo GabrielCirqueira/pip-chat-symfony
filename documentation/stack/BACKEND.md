@@ -103,10 +103,13 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `POST` | `/api/v1/chats` | Cria um novo chat (`titulo`, `cor`, `emoji`, `idOrigem?`) |
 | `PUT` | `/api/v1/chats/{uuid}` | Edita `titulo`, `cor` e `emoji` de um chat do usuário |
 | `DELETE` | `/api/v1/chats/{uuid}` | Exclui o chat e suas mensagens em cascata (`204 No Content`) |
+| `PATCH` | `/api/v1/chats/{uuid}/fixar` | Alterna fixação do chat (`alternarFixacao`) e devolve o chat atualizado |
+| `PATCH` | `/api/v1/chats/{uuid}/arquivar` | Alterna arquivamento do chat (`arquivar` / `restaurar`) e devolve o chat atualizado |
 | `GET` | `/api/v1/chats/{uuid}/mensagens` | Lista mensagens por cursor (`antesDe`, `limite` entre 1 e 100, padrão 30) |
 | `POST` | `/api/v1/chats/{uuid}/mensagens` | Envia mensagem (`conteudo` até 10.000 chars, `idOrigem?`) e atualiza `ultimaAtividadeEm` |
 | `PUT` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}` | Edita `conteudo` e preenche `editadaEm` |
 | `DELETE` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}` | Remove a mensagem pelo Aggregate Root `Chat` (`204 No Content`) |
+| `PATCH` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}/fixar` | Alterna fixação da mensagem (`alternarFixacao`) e devolve a mensagem atualizada |
 
 **Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
 

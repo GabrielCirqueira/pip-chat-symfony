@@ -71,4 +71,3 @@ final class MensagemController extends DefaultController
         return $this->success($this->serializer->serializar($mensagem));
     }
 }
-

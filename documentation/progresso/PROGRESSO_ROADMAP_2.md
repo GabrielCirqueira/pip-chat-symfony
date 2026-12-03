@@ -67,11 +67,19 @@
 
 ---
 
-### ⏳ Tópico 30 — Fixar e arquivar no backend
-- **Status**: Pendente
+### ✅ Tópico 30 — Fixar e arquivar no backend
+- **Status**: Concluído
+- **Implementação**: métodos de intenção `alternarFixacao()`, `arquivar()`, `restaurar()` e `alternarArquivamento()` em `Chat` e `alternarFixacao()` em `Mensagem`. Services atômicos `AlternarFixacaoChatService`, `AlternarArquivamentoChatService` e `AlternarFixacaoMensagemService` integrados em `ChatFeature` e `MensagemFeature`. Endpoints `PATCH /api/v1/chats/{uuid}/fixar`, `PATCH /api/v1/chats/{uuid}/arquivar` e `PATCH /api/v1/chats/{uuid}/mensagens/{mensagemUuid}/fixar` devolvendo o objeto atualizado via Serializer.
+- **Arquivos**: `src/Entity/Chat.php`, `src/Entity/Mensagem.php`, `src/Service/Chat/AlternarFixacaoChatService.php`, `src/Service/Chat/AlternarArquivamentoChatService.php`, `src/Service/Mensagem/AlternarFixacaoMensagemService.php`, `src/Feature/Chat/ChatFeature.php`, `src/Feature/Mensagem/MensagemFeature.php`, `src/Controller/Chat/ChatController.php`, `src/Controller/Mensagem/MensagemController.php`, `documentation/stack/BACKEND.md`
 
-### ⏳ Tópico 31 — Layout do app autenticado e rotas
-- **Status**: Pendente
+---
+
+### ✅ Tópico 31 — Layout do app autenticado e rotas
+- **Status**: Concluído
+- **Implementação**: casca do app autenticado `AppLayout` separada da landing, com `SidebarApp` (botão Nova nota, Início, Busca, seções Fixados e Recentes e Configurações) fixa no desktop e em `Drawer` no celular, além de `HeaderApp` com menu mobile, alternador de tema, identificação do usuário e saída com limpeza de cache. Rotas lazy protegidas por `RotaProtegida` em `web/App.tsx`: `/app`, `/app/chats/:uuid`, `/app/busca` e `/app/configuracoes`, todas com `useSEO({ noindex: true })`. Documentação de rotas e estrutura atualizada.
+- **Arquivos**: `web/layouts/AppLayout.tsx`, `web/layouts/SidebarApp.tsx`, `web/layouts/HeaderApp.tsx`, `web/layouts/index.ts`, `web/App.tsx`, `web/features/chats/InicioChats.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/busca/Busca.tsx`, `web/features/configuracoes/Configuracoes.tsx`, `documentation/stack/FRONTEND.md`, `documentation/guias/Estruturação.md`, `documentation/referencia/STRUCTURE.md`
+
+---
 
 ### ⏳ Tópico 32 — Types, api e hooks de chats
 - **Status**: Pendente

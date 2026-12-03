@@ -67,4 +67,3 @@ final readonly class ChatFeature
         return $this->alternarArquivamentoChatService->executar($dono, $uuid);
     }
 }
-

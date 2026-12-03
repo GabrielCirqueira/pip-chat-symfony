@@ -28,4 +28,3 @@ final readonly class ListarMensagensDTO
         return $this->limite;
     }
 }
-

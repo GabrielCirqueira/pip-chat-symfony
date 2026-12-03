@@ -31,4 +31,3 @@ final readonly class CriarChatService
         return $chat;
     }
 }
-

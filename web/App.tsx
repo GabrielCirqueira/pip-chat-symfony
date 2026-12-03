@@ -1,4 +1,4 @@
-import { MainLayout } from '@/layouts'
+import { AppLayout, MainLayout } from '@/layouts'
 import {
   Route,
   RouterProvider,
@@ -22,9 +22,22 @@ const router = createBrowserRouter(
         <Route path="*" lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))} />
       </Route>
 
-      <Route element={<MainLayout />}>
-        <Route element={<RotaProtegida />}>
-          <Route path="app" lazy={() => lazyWithRetry(() => import('@/features/home/Home'))} />
+      <Route path="app" element={<RotaProtegida />}>
+        <Route element={<AppLayout />}>
+          <Route index lazy={() => lazyWithRetry(() => import('@/features/chats/InicioChats'))} />
+          <Route
+            path="chats/:uuid"
+            lazy={() => lazyWithRetry(() => import('@/features/chats/TelaChat'))}
+          />
+          <Route path="busca" lazy={() => lazyWithRetry(() => import('@/features/busca/Busca'))} />
+          <Route
+            path="configuracoes"
+            lazy={() => lazyWithRetry(() => import('@/features/configuracoes/Configuracoes'))}
+          />
+          <Route
+            path="*"
+            lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))}
+          />
         </Route>
       </Route>
     </Route>

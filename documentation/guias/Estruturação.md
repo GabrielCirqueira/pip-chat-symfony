@@ -147,11 +147,16 @@ A lógica de permissão deve estar centralizada em `routes/`, e não espalhada e
 
 ### 5.1 Onde ficam as páginas
 
-Todas as páginas do sistema ficam em:
+As páginas do sistema vivem dentro da sua respectiva feature em:
 
 ```text
-/web/pages
+/web/features/{feature}/
 ```
+
+Rotas oficiais declaradas em `web/App.tsx`:
+
+- **Públicas (`MainLayout`):** `/`, `/login`, `/cadastro`
+- **Autenticadas (`RotaProtegida` + `AppLayout`, sempre com `useSEO({ noindex: true })`):** `/app` (`chats/InicioChats.tsx`), `/app/chats/:uuid` (`chats/TelaChat.tsx`), `/app/busca` (`busca/Busca.tsx`), `/app/configuracoes` (`configuracoes/Configuracoes.tsx`)
 
 ### 5.2 Padrão obrigatório por página
 
@@ -189,20 +194,26 @@ Exemplo de estrutura:
 
 ### 6.1 Estrutura padrão de layout
 
-Toda página **obrigatoriamente** segue essa hierarquia:
+O sistema usa duas cascas oficiais em `web/layouts/`:
 
-* `MainLayout` como casca da aplicação (`Header` + conteúdo + `Footer`)
-* `AppContainer` como container principal da página
-* Dentro dele, `Container` para dividir seções
+* `MainLayout` para páginas públicas (`Header` + `<Outlet />` + `Footer`)
+* `AppLayout` para a área autenticada `/app/*` (`SidebarApp` fixa no desktop / `Drawer` no celular + `HeaderApp` + `<Outlet />`)
+* Dentro de cada página: `AppContainer` como container principal e `Container` para dividir seções
 
 Padrão obrigatório:
 
 ```tsx
 <MainLayout>
   <Header />
-  <Outlet />   {/* página */}
+  <Outlet />
   <Footer />
 </MainLayout>
+
+<AppLayout>
+  <SidebarApp />
+  <HeaderApp />
+  <Outlet />
+</AppLayout>
 
 <AppContainer>
   <Container>Seção 1</Container>
@@ -210,7 +221,7 @@ Padrão obrigatório:
 </AppContainer>
 ```
 
-`Header` e `Footer` ficam em `web/layouts/` e **não** devem ser recriados dentro das páginas.
+`Header`, `Footer`, `HeaderApp` e `SidebarApp` ficam em `web/layouts/` e **não** devem ser recriados dentro das páginas.
 
 ### 6.2 Regra de seções
 

@@ -48,4 +48,3 @@ final readonly class ListarChatsDTO
         return $this->porPagina;
     }
 }
-

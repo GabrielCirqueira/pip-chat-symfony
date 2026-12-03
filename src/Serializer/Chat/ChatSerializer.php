@@ -58,4 +58,3 @@ final class ChatSerializer
         return array_map($this->serializarResumo(...), $resumos);
     }
 }
-
