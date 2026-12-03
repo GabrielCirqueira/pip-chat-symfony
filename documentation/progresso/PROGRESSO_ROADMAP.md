@@ -6,6 +6,7 @@
 
 > Os detalhes de cada tópico estão nos arquivos paginados desta pasta:
 > - **Tópicos 1+** → [PROGRESSO_ROADMAP_1.md](PROGRESSO_ROADMAP_1.md)
+> - **Tópicos 21+** → [PROGRESSO_ROADMAP_2.md](PROGRESSO_ROADMAP_2.md)
 
 | ID | Tarefa | Status | Documentação |
 |---|---|---|---|
@@ -29,3 +30,23 @@
 | 18 | Módulos opt-in (async, observability, ui-extra) | ✅ Concluído | [ver](PROGRESSO_ROADMAP_1.md) |
 | 19 | PHPUnit e pasta tests/ removidos | ✅ Concluído | [ver](PROGRESSO_ROADMAP_1.md) |
 | 20 | Sistema de progresso, roadmap e melhorias | ✅ Concluído | [ver](PROGRESSO_ROADMAP_1.md) |
+| 21 | Limpeza do template e marca PipChat | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 22 | Paleta e tema PipChat claro e escuro | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 23 | Cores dos chats na paleta | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 24 | Enums do domínio e exceções de contexto | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 25 | Resolver o usuário autenticado | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 26 | Entidade Chat, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 27 | Entidade Mensagem, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 28 | API de chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 29 | API de mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 30 | Fixar e arquivar no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 31 | Layout do app autenticado e rotas | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 32 | Types, api e hooks de chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 33 | Tela Início com cards coloridos | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 34 | Criar e editar chat | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 35 | Tela do chat e lista de mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 36 | Composer de mensagem | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 37 | Ações da mensagem | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 38 | Fixar e arquivar no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 39 | Carregamento, vazio e erro | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 40 | Fechamento do lote 1 | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
