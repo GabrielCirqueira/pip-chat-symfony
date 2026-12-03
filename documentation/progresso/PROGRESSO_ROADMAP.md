@@ -7,6 +7,7 @@
 > Os detalhes de cada tópico estão nos arquivos paginados desta pasta:
 > - **Tópicos 1+** → [PROGRESSO_ROADMAP_1.md](PROGRESSO_ROADMAP_1.md)
 > - **Tópicos 21+** → [PROGRESSO_ROADMAP_2.md](PROGRESSO_ROADMAP_2.md)
+> - **Tópicos 41+** → [PROGRESSO_ROADMAP_3.md](PROGRESSO_ROADMAP_3.md)
 
 | ID | Tarefa | Status | Documentação |
 |---|---|---|---|
@@ -50,3 +51,23 @@
 | 38 | Fixar e arquivar no frontend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 39 | Carregamento, vazio e erro | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 40 | Fechamento do lote 1 | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 41 | Markdown nas mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 42 | Editor com barra de formatação | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 43 | Checklists interativos | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 44 | Etiquetas no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 45 | Etiquetas no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 46 | API de busca global | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 47 | Tela de busca com destaque | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 48 | Paleta de comandos Ctrl+K | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 49 | Mover mensagens e ordenar chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 50 | Picture-in-Picture em janela real | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 51 | Picture-in-Picture ao vivo e fallback | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 52 | Exportação de dados | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 53 | Importação no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 54 | Importação no frontend com prévia | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 55 | Configurações e conta | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 56 | Polimento visual e animações | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 57 | Primeiro acesso e onboarding | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 58 | Responsividade e acessibilidade | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 59 | Desempenho, segurança e robustez | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 60 | Entrega e checklist final | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

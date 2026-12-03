@@ -1,267 +1,267 @@
-# Roadmap — Núcleo do PipChat: chats e mensagens
+# Roadmap — Recursos avançados, importação e entrega
 
 > Substitua este arquivo na raiz (`ROADMAP.md`) a cada novo lote.
 > O histórico concluído não fica aqui — ele vive em `documentation/progresso/`.
 > Spec: [README.md](README.md) · depois de preencher: `make progresso`
 
-**Numeração:** tópicos 21–40.
+**Numeração:** tópicos 41–60.
 
 ## Índice
 
 | # | Tópico |
 |---|---|
-| 21 | Limpeza do template e marca PipChat |
-| 22 | Paleta e tema PipChat claro e escuro |
-| 23 | Cores dos chats na paleta |
-| 24 | Enums do domínio e exceções de contexto |
-| 25 | Resolver o usuário autenticado |
-| 26 | Entidade Chat, migration e repository |
-| 27 | Entidade Mensagem, migration e repository |
-| 28 | API de chats |
-| 29 | API de mensagens |
-| 30 | Fixar e arquivar no backend |
-| 31 | Layout do app autenticado e rotas |
-| 32 | Types, api e hooks de chats |
-| 33 | Tela Início com cards coloridos |
-| 34 | Criar e editar chat |
-| 35 | Tela do chat e lista de mensagens |
-| 36 | Composer de mensagem |
-| 37 | Ações da mensagem |
-| 38 | Fixar e arquivar no frontend |
-| 39 | Carregamento, vazio e erro |
-| 40 | Fechamento do lote 1 |
+| 41 | Markdown nas mensagens |
+| 42 | Editor com barra de formatação |
+| 43 | Checklists interativos |
+| 44 | Etiquetas no backend |
+| 45 | Etiquetas no frontend |
+| 46 | API de busca global |
+| 47 | Tela de busca com destaque |
+| 48 | Paleta de comandos Ctrl+K |
+| 49 | Mover mensagens e ordenar chats |
+| 50 | Picture-in-Picture em janela real |
+| 51 | Picture-in-Picture ao vivo e fallback |
+| 52 | Exportação de dados |
+| 53 | Importação no backend |
+| 54 | Importação no frontend com prévia |
+| 55 | Configurações e conta |
+| 56 | Polimento visual e animações |
+| 57 | Primeiro acesso e onboarding |
+| 58 | Responsividade e acessibilidade |
+| 59 | Desempenho, segurança e robustez |
+| 60 | Entrega e checklist final |
 
 ## Checklist
 
-- [x] **21. Limpeza do template e marca PipChat**
-- [x] **22. Paleta e tema PipChat claro e escuro**
-- [x] **23. Cores dos chats na paleta**
-- [x] **24. Enums do domínio e exceções de contexto**
-- [x] **25. Resolver o usuário autenticado**
-- [x] **26. Entidade Chat, migration e repository**
-- [x] **27. Entidade Mensagem, migration e repository**
-- [x] **28. API de chats**
-- [x] **29. API de mensagens**
-- [x] **30. Fixar e arquivar no backend**
-- [x] **31. Layout do app autenticado e rotas**
-- [x] **32. Types, api e hooks de chats**
-- [x] **33. Tela Início com cards coloridos**
-- [x] **34. Criar e editar chat**
-- [x] **35. Tela do chat e lista de mensagens**
-- [x] **36. Composer de mensagem**
-- [x] **37. Ações da mensagem**
-- [x] **38. Fixar e arquivar no frontend**
-- [x] **39. Carregamento, vazio e erro**
-- [x] **40. Fechamento do lote 1**
+- [ ] **41. Markdown nas mensagens**
+- [ ] **42. Editor com barra de formatação**
+- [ ] **43. Checklists interativos**
+- [ ] **44. Etiquetas no backend**
+- [ ] **45. Etiquetas no frontend**
+- [ ] **46. API de busca global**
+- [ ] **47. Tela de busca com destaque**
+- [ ] **48. Paleta de comandos Ctrl+K**
+- [ ] **49. Mover mensagens e ordenar chats**
+- [ ] **50. Picture-in-Picture em janela real**
+- [ ] **51. Picture-in-Picture ao vivo e fallback**
+- [ ] **52. Exportação de dados**
+- [ ] **53. Importação no backend**
+- [ ] **54. Importação no frontend com prévia**
+- [ ] **55. Configurações e conta**
+- [ ] **56. Polimento visual e animações**
+- [ ] **57. Primeiro acesso e onboarding**
+- [ ] **58. Responsividade e acessibilidade**
+- [ ] **59. Desempenho, segurança e robustez**
+- [ ] **60. Entrega e checklist final**
 
 ## Detalhamento
 
-### Tópico 21 — Limpeza do template e marca PipChat
+### Tópico 41 — Markdown nas mensagens
 
-**O que existe hoje:** o repositório é o skeleton com a landing de showcase (`Home.tsx`, mais de 700 linhas), comentários espalhados em arquivos do template (`RotaProtegida`, hooks, utils) e textos e metadados com o nome do template.
+**O que existe hoje:** as mensagens do lote 1 são texto puro.
 
-**Por que importa:** tudo que for criado depois herda a bagunça, e a regra de zero comentários e o checklist de PR já nascem quebrados.
+**Por que importa:** negrito, listas e links tornam as anotações úteis de verdade, e o histórico antigo também precisa continuar legível.
 
-**O que precisa acontecer:** remover o showcase e deixar uma landing pública enxuta (nome, três benefícios, botões Entrar e Criar conta); retirar os comentários do código do template (mantendo só DocBlocks de Services e Utils); textos em português; README, `index.html` e `useSEO` com a identidade PipChat; `make lint-all` verde.
-
-
-**Documentação:** atualizar `README.md` e `documentation/README.md` com o nome e a identidade do PipChat e conferir links quebrados depois da limpeza.
----
-
-### Tópico 22 — Paleta e tema PipChat claro e escuro
-
-**O que existe hoje:** paleta gerada por `scripts/gerar-paleta-brand.sh` com a cor e o nome herdados do template, `ThemeContext` com a classe `dark` no `<html>` e toggle no Header.
-
-**Por que importa:** a identidade visual nova depende de tokens consistentes. Sem eles, cada tela escolhe cor por conta própria, como acontecia no PipChat antigo.
-
-**O que precisa acontecer:** definir a cor brand do PipChat pelo script e renomear a paleta para `pip_chart`; criar tokens semânticos de fundo, superfície, borda e texto para os dois temas; fontes servidas localmente (Poppins e Lato já estão no `package.json`); preferência de tema persistida; zero hex fora do arquivo de tema.
-
-
-**Documentação:** registrar a paleta `pip_chart`, os tokens semânticos e o comportamento dos temas em `documentation/guias/DESIGN.md`, e a regra de uso de cores em `documentation/stack/FRONTEND.md`.
----
-
-### Tópico 23 — Cores dos chats na paleta
-
-**O que existe hoje:** só existem escalas de marca, cinza e semânticas (azul, verde, etc.), nenhuma pensada para diferenciar chats entre si.
-
-**Por que importa:** os cards coloridos por chat são a base do visual novo, e as cores precisam ter contraste suficiente nos dois temas.
-
-**O que precisa acontecer:** oito escalas categóricas (ardósia, azul, verde, amarelo, laranja, vermelho, rosa, roxo) com os tons usados nos cards (fundo suave, borda, destaque, fundo escuro); contraste AA conferido no claro e no escuro; helper `corDoChat` em `shared/utils` que traduz o valor do Enum para os tokens.
+**O que precisa acontecer:** componente `ConteudoMarkdown` em `shared/components` com `react-markdown` e `remark-gfm`, cada elemento mapeado para componentes Chakra (nada de HTML cru); `remark-breaks` para preservar as quebras de linha das notas antigas; HTML bruto desativado, sem risco de XSS; links abrindo em nova aba com `rel` seguro.
 
 ---
 
-### Tópico 24 — Enums do domínio e exceções de contexto
+### Tópico 42 — Editor com barra de formatação
 
-**O que existe hoje:** `src/Enum` está vazio e `src/Exception` só tem a exceção HTTP do template.
+**O que existe hoje:** o composer é um campo de texto simples, e quem não conhece markdown não sabe usá-lo.
 
-**Por que importa:** cor e ordenação são conjuntos fechados, e sem Enum viram string solta. Sem exceções de contexto, cada erro vira `DomainException` genérica, o que a guia proíbe.
+**Por que importa:** a funcionalidade só ajuda se o usuário comum conseguir usá-la sem decorar sintaxe.
 
-**O que precisa acontecer:** `CorChat` e `OrdenacaoChat` em `src/Enum/`; `ChatException` e `MensagemException` em `src/Exception/` com factories estáticos descritivos, mensagem em frase completa e status HTTP correto (404, 409, 422).
-
----
-
-### Tópico 25 — Resolver o usuário autenticado
-
-**O que existe hoje:** a guia manda resolver o usuário por um `ResolverUsuarioPorTokenService`, mas `src/Service` está vazio e esse serviço não existe.
-
-**Por que importa:** todo endpoint de chats e mensagens precisa filtrar por dono. Sem um ponto único, cada controller resolve o usuário do seu jeito e um esquecimento vira vazamento de dados.
-
-**O que precisa acontecer:** serviço em `src/Service/Auth/` que devolve o `Usuario` do token ou lança a exceção 401; usado por todos os controllers novos.
+**O que precisa acontecer:** barra mínima com negrito, itálico, lista, checklist e link; atalhos Ctrl+B, Ctrl+I e Ctrl+K; inserção correta no ponto do cursor e sobre o texto selecionado; o mesmo editor serve para criar e editar; sem painel dividido, a pré-visualização aparece na mensagem enviada.
 
 ---
 
-### Tópico 26 — Entidade Chat, migration e repository
+### Tópico 43 — Checklists interativos
 
-**O que existe hoje:** só existem `Usuario` e `RefreshToken`; o `Usuario` usa id inteiro por ser contrato do `UserInterface`.
+**O que existe hoje:** itens `- [ ]` apareceriam apenas como texto.
 
-**Por que importa:** o chat é a raiz do domínio, e o modelo precisa já prever fixar, arquivar e importar para não exigir várias migrations depois.
+**Por que importa:** marcar tarefas direto na leitura transforma o chat numa lista de afazeres sem criar um módulo novo.
 
-**O que precisa acontecer:** entidade `Chat` com UUID, dono, título, cor (Enum), emoji, `fixado`, `arquivadoEm`, `ultimaAtividadeEm`, datas de criação e atualização e `idOrigem` opcional; índices por usuário, fixação e atividade e índice único em usuário e `idOrigem`; predicados `isFixado()` e `isArquivado()`; `fromDTO`; migration gerada só por `make doctrine-diff`; `ChatRepository` com busca por UUID e usuário, listagem, `salvar` e `remover`.
-
----
-
-### Tópico 27 — Entidade Mensagem, migration e repository
-
-**O que existe hoje:** não há mensagens no domínio.
-
-**Por que importa:** as mensagens são o conteúdo principal e as que mais crescem. Índices e consultas ruins aqui pesam no sistema inteiro.
-
-**O que precisa acontecer:** entidade `Mensagem` com UUID, chat, conteúdo (texto longo), `fixada`, `editadaEm`, `idOrigem` opcional e datas; índice por chat e data, e índice único em chat e `idOrigem`; `Chat` como Aggregate Root (`adicionarMensagem`, `removerMensagem`) e nunca persistir `Mensagem` solta; `MensagemRepository` com leitura paginada por cursor; migration por `make doctrine-diff`.
-
-
-**Documentação:** descrever o modelo de dados (Chat, Mensagem, índices, Aggregate Root e `idOrigem`) em `documentation/referencia/DOCUMENTACAO_TECNICA.md` e as regras das entidades em `documentation/stack/BACKEND.md`.
----
-
-### Tópico 28 — API de chats
-
-**O que existe hoje:** apenas as rotas de autenticação.
-
-**Por que importa:** é o contrato que o frontend vai consumir, e precisa ser estável desde o início.
-
-**O que precisa acontecer:** `ChatController` em `/api/v1/chats` (listar, buscar, criar, editar, excluir) apenas orquestrando; DTOs `final readonly` com validação; um Service por ação; `ChatSerializer` na saída; filtro de arquivados, ordenação e paginação; sempre filtrando pelo dono.
+**O que precisa acontecer:** Domain Service puro que troca o N-ésimo `- [ ]` por `- [x]` (e o inverso); endpoint `PATCH /api/v1/mensagens/{uuid}/checklist` recebendo só o índice do item, para não sobrescrever edição feita em outra aba; checkbox Chakra na leitura com atualização otimista e retorno ao estado anterior em caso de erro.
 
 ---
 
-### Tópico 29 — API de mensagens
+### Tópico 44 — Etiquetas no backend
 
-**O que existe hoje:** nada.
+**O que existe hoje:** não existe etiqueta, e mensagens só se organizam por chat.
 
-**Por que importa:** o chat é rolado para cima para carregar o histórico. Paginação por número de página quebra quando chegam mensagens novas.
+**Por que importa:** etiquetas organizam notas de chats diferentes sem a complexidade de pastas.
 
-**O que precisa acontecer:** criar, editar (preenchendo `editadaEm`) e excluir mensagens; listagem por cursor (`antesDe`) em `/api/v1/chats/{uuid}/mensagens`; cada envio atualiza `ultimaAtividadeEm` do chat; `MensagemSerializer`; limite de tamanho do texto validado no DTO.
-
-
-**Documentação:** registrar em `documentation/stack/BACKEND.md` a tabela de rotas de chats e mensagens e o formato da paginação por cursor, com a decisão (por que não usar número de página) na seção de ADRs de `documentation/guias/GUIA-GERAL.md`.
----
-
-### Tópico 30 — Fixar e arquivar no backend
-
-**O que existe hoje:** nenhuma ação de fixar ou arquivar.
-
-**Por que importa:** são as duas formas de organizar sem criar pastas, e fazem parte da promessa de simplicidade.
-
-**O que precisa acontecer:** endpoints `PATCH` para alternar a fixação de chat e mensagem e o arquivamento de chat; métodos de intenção na entidade (`alternarFixacao`, `arquivar`, `restaurar`); retorno do objeto atualizado pelo Serializer.
+**O que precisa acontecer:** entidade `Etiqueta` com UUID, dono, nome normalizado e relação N:N com `Mensagem`; função pura em `src/Domain/` que extrai `#nome` do texto (só `#` seguido de letra, ignorando títulos markdown e números); sincronização de etiquetas ao criar e editar mensagem; `GET /api/v1/etiquetas`; migration por `make doctrine-diff`.
 
 ---
 
-### Tópico 31 — Layout do app autenticado e rotas
+### Tópico 45 — Etiquetas no frontend
 
-**O que existe hoje:** `MainLayout` com Header e Footer pensados para a landing, e `/app` apontando para a Home.
+**O que existe hoje:** as etiquetas ainda não aparecem na interface.
 
-**Por que importa:** a área logada precisa de navegação própria. Reaproveitar o layout da landing deixaria o app com cara de site institucional.
+**Por que importa:** sem filtro e sem sugestão, a etiqueta não ajuda a encontrar nada.
 
-**O que precisa acontecer:** casca do app com sidebar (nova nota, busca, chats fixados e recentes, configurações) e header com tema e usuário; no celular a sidebar vira Drawer; rotas lazy e protegidas `/app`, `/app/chats/:uuid`, `/app/busca` e `/app/configuracoes`; `useSEO` com `noindex` nas rotas privadas.
-
-
-**Documentação:** atualizar o mapa de rotas e a estrutura de `features/` em `documentation/stack/FRONTEND.md`, `documentation/guias/Estruturação.md` e `documentation/referencia/STRUCTURE.md`.
----
-
-### Tópico 32 — Types, api e hooks de chats
-
-**O que existe hoje:** não existe a feature `chats` no frontend.
-
-**Por que importa:** é a base de dados de todas as telas seguintes. Fazer certo uma vez evita retrabalho.
-
-**O que precisa acontecer:** `features/chats/types.ts` com os nomes idênticos aos do backend; `api.ts` usando só a instância de `config/api.ts`; hooks de listar, buscar, criar, editar e excluir com TanStack Query; toasts dentro dos hooks; invalidação de cache correta.
+**O que precisa acontecer:** etiquetas como chips clicáveis na mensagem; sugestão automática ao digitar `#` no editor; barra de chips para filtrar por etiqueta, com o filtro na URL; cor neutra para as etiquetas, para não competir com a cor do chat.
 
 ---
 
-### Tópico 33 — Tela Início com cards coloridos
+### Tópico 46 — API de busca global
 
-**O que existe hoje:** não há tela inicial logada.
+**O que existe hoje:** não há busca no sistema. O PipChat antigo só tinha o campo, sem funcionar.
 
-**Por que importa:** é a primeira impressão do sistema e o lugar onde o usuário decide o que fazer.
+**Por que importa:** é o recurso que mais faz diferença quando o volume de notas cresce.
 
-**O que precisa acontecer:** grade de `CartaoChat` com cor, emoji, título e última mensagem; fixados primeiro; botão grande Nova nota; atalho Retomar o último chat; dois números discretos (total de notas e da semana); esqueleto de carregamento e estado vazio com chamada para criar o primeiro chat.
+**O que precisa acontecer:** `GET /api/v1/busca` com `q`, `etiqueta`, `chat`, `fixadas` e período; consulta no Repository com `LIKE` e escape de `%` e `_`; resultado paginado com chat, trecho e data; sempre restrito ao dono; índices conferidos com `EXPLAIN`, deixando `FULLTEXT` por SQL nativo como evolução se o volume pedir.
+
+
+**Documentação:** documentar em `documentation/stack/BACKEND.md` o contrato de `GET /api/v1/busca` (filtros, limites e restrição ao dono) e criar a página da funcionalidade em `documentation/funcionalidades/`.
+---
+
+### Tópico 47 — Tela de busca com destaque
+
+**O que existe hoje:** o endpoint do tópico 46 ainda não tem interface.
+
+**Por que importa:** encontrar o resultado e cair exatamente na mensagem é o que fecha o ciclo da busca.
+
+**O que precisa acontecer:** página `/app/busca` com campo, filtros e resultados; `useFiltrosUrl` guardando os filtros na URL (link compartilhável) e `useDebounce` limitando as requisições; trecho encontrado destacado; o clique abre o chat posicionado na mensagem; estados de carregando, vazio e erro.
 
 ---
 
-### Tópico 34 — Criar e editar chat
+### Tópico 48 — Paleta de comandos Ctrl+K
 
-**O que existe hoje:** não há formulário de chat.
+**O que existe hoje:** a busca exige abrir a página dedicada.
 
-**Por que importa:** cor e emoji definem a identidade de cada chat, e o fluxo precisa ser rápido, com poucos campos.
+**Por que importa:** acessar qualquer chat ou nota em dois toques de teclado deixa o sistema rápido sem adicionar botões.
 
-**O que precisa acontecer:** Dialog no desktop e Drawer no celular, usando o padrão de `shared/components/responsive`; campos título, cor e emoji (lista curada, sem biblioteca pesada); validação com Zod; criar e editar usam o mesmo formulário; ao criar, abre o chat novo.
-
----
-
-### Tópico 35 — Tela do chat e lista de mensagens
-
-**O que existe hoje:** não há tela de chat.
-
-**Por que importa:** é onde o usuário passa a maior parte do tempo. A experiência de rolagem precisa ser firme, o que o app antigo não conseguia.
-
-**O que precisa acontecer:** lista com `useInfiniteQuery` por cursor; carregar mensagens antigas ao rolar para cima sem pular a posição; rolar para o fim ao enviar; suporte a abrir já posicionado numa mensagem (`?mensagem=uuid`), usado depois pela busca; cabeçalho com o título, cor e contagem.
+**O que precisa acontecer:** modal aberto por Ctrl+K em qualquer tela da área logada; busca de chats e mensagens no mesmo campo, com ações rápidas (nova nota, abrir configurações); navegação por setas e Enter; atalho registrado por um hook abstrato em `shared/hooks`, sem `useEffect` em feature.
 
 ---
 
-### Tópico 36 — Composer de mensagem
+### Tópico 49 — Mover mensagens e ordenar chats
 
-**O que existe hoje:** não há caixa de envio.
+**O que existe hoje:** uma mensagem fica para sempre no chat onde nasceu, e a ordem dos chats é fixa.
 
-**Por que importa:** é a ação mais repetida do sistema. Perder texto digitado é o pior erro possível.
+**Por que importa:** pensar numa nota no chat errado é comum, e corrigir não deve exigir copiar e colar.
 
-**O que precisa acontecer:** campo que cresce com o texto; Enter envia e Shift+Enter quebra linha; rascunho salvo por chat no navegador com debounce e limpo ao enviar; envio otimista; botão desabilitado quando vazio; contador perto do limite.
-
----
-
-### Tópico 37 — Ações da mensagem
-
-**O que existe hoje:** nenhuma ação sobre mensagens.
-
-**Por que importa:** editar e excluir sem medo é o que torna o sistema confortável de usar no dia a dia.
-
-**O que precisa acontecer:** editar no próprio lugar (Enter salva, Esc cancela); excluir com toast de desfazer por alguns segundos, no lugar do `window.confirm`; copiar texto; selo "editada"; ações visíveis ao passar o mouse e sempre acessíveis por toque e teclado.
+**O que precisa acontecer:** `POST /api/v1/mensagens/{uuid}/mover` passando pelo Aggregate Root; menu Mover para outro chat na mensagem; ordenação da lista de chats por atividade, nome ou data de criação (Enum `OrdenacaoChat`), com a escolha lembrada.
 
 ---
 
-### Tópico 38 — Fixar e arquivar no frontend
+### Tópico 50 — Picture-in-Picture em janela real
 
-**O que existe hoje:** os endpoints do tópico 30 ainda não têm interface.
+**O que existe hoje:** nada no sistema novo. No app antigo, o PiP era um canvas estático, sem texto selecionável.
 
-**Por que importa:** é a organização que substitui as pastas, e precisa responder na hora para parecer leve.
+**Por que importa:** o PiP é a característica que dá nome ao produto, e precisa ser realmente útil.
 
-**O que precisa acontecer:** botão de pino nos cards e nas mensagens; mensagens fixadas num bloco no topo do chat; arquivar e restaurar chats, com seção ou filtro de arquivados; atualização otimista com retorno ao estado anterior em caso de erro.
+**O que precisa acontecer:** hook `usePictureInPicture` em `shared/hooks` usando a Document Picture-in-Picture API; tipos declarados em `vite-env.d.ts`; conteúdo renderizado na janela com `createPortal`; estilos do Chakra funcionando dentro da janela por meio de um `CacheProvider` do emotion apontando para o `head` dela; detecção de suporte (Chrome e Edge).
+
+
+**Documentação:** registrar na seção de ADRs de `documentation/guias/GUIA-GERAL.md` a decisão de usar a Document Picture-in-Picture API com fallback, e na página da funcionalidade os navegadores suportados e as limitações.
+---
+
+### Tópico 51 — Picture-in-Picture ao vivo e fallback
+
+**O que existe hoje:** a janela do tópico 50 abre, mas ainda não tem conteúdo útil.
+
+**Por que importa:** uma janela flutuante só vale se acompanhar o que o usuário escreve e funcionar fora do Chrome.
+
+**O que precisa acontecer:** PiP de uma mensagem ou de um chat inteiro, com botão para abrir no menu; conteúdo atualizando ao vivo quando a mensagem é editada; janela redimensionável com o tema atual; fallback com `window.open` pequeno nos navegadores sem a API; fechar a janela quando o usuário sai do chat; mensagem clara quando nada for suportado.
 
 ---
 
-### Tópico 39 — Carregamento, vazio e erro
+### Tópico 52 — Exportação de dados
 
-**O que existe hoje:** o template tem `ErrorBoundary` e página 404, mas as listas novas ainda não os usam.
+**O que existe hoje:** não há como tirar dados do sistema.
 
-**Por que importa:** sem esses estados, qualquer falha de rede ou lista vazia deixa a tela em branco e confunde o usuário.
+**Por que importa:** o usuário precisa ser dono dos dados, ter backup e poder migrar entre contas.
 
-**O que precisa acontecer:** esqueleto no formato de cada lista (Subflow); `ErrorBoundary` em volta das listas que buscam dados; estados vazios com texto curto e botão de ação; erro de rede com botão Tentar novamente; chat inexistente ou de outro usuário cai numa tela clara de não encontrado.
+**O que precisa acontecer:** `GET /api/v1/exportacao` e `GET /api/v1/chats/{uuid}/exportacao` devolvendo o formato versão 2 (chats com cor, emoji, fixação, arquivamento e mensagens com etiquetas e datas); leitura em blocos no Repository para não carregar tudo na memória; download feito pelo Axios (que leva o token) e arquivo `pipchat-backup-AAAA-MM-DD.json`; o formato exportado é o mesmo que a importação aceita.
 
 ---
 
-### Tópico 40 — Fechamento do lote 1
+### Tópico 53 — Importação no backend
 
-**O que existe hoje:** as peças do núcleo estão prontas, mas ainda não foram validadas em conjunto.
+**O que existe hoje:** não há como trazer dados, inclusive o histórico do PipChat antigo.
 
-**Por que importa:** o lote 2 constrói em cima deste. Dívida aqui se multiplica depois.
+**Por que importa:** sem importação, quem usou o PipChat antigo perderia todas as anotações.
 
-**O que precisa acontecer:** seed de desenvolvimento com um chat de exemplo por cor; `make lint-all`, `make phpstan` e `npm run type-check` passando; revisão de que nenhuma consulta nem acesso a banco ficou fora do Repository; `make progresso` rodado e este lote marcado.
+**O que precisa acontecer:** `POST /api/v1/importacoes` recebendo um lote de chats; DTOs aninhados com validação e limites de quantidade e tamanho; `ImportarChatsService` que usa `idOrigem` para pular o que já existe (reimportar não duplica), captura a falha esperada de cada item, continua e devolve um DTO de resultado (criados, existentes, ignorados, falhas); cores distribuídas em rodízio quando o backup não traz cor; um único `flush()` por lote; só mescla, nunca apaga.
 
-**Documentação:** preencher as páginas dos tópicos 21–40 em `documentation/progresso/PROGRESSO_ROADMAP_2.md` (o `make progresso` cria a página); conferir que `BACKEND.md`, `FRONTEND.md` e `DOCUMENTACAO_TECNICA.md` refletem o que foi feito; criar `documentation/funcionalidades/` com uma página por funcionalidade (Chats e Mensagens) e linkar no `documentation/README.md`; problemas pontuais encontrados no caminho vão para `documentation/progresso/melhorias/`.
+
+**Documentação:** criar `documentation/funcionalidades/importacao-exportacao.md` com os formatos aceitos (PipChat antigo versão 1.0.0, conteúdo do `localStorage` e versão 2), exemplos de JSON, regras de mesclagem e o relatório de resultado.
+---
+
+### Tópico 54 — Importação no frontend com prévia
+
+**O que existe hoje:** o endpoint do tópico 53 ainda não tem interface, e o app antigo só importava colando texto.
+
+**Por que importa:** é por esta tela que o histórico antigo entra no sistema, e ela precisa ser simples e segura.
+
+**O que precisa acontecer:** seletor de arquivo com arrastar e soltar; `normalizarBackup` em `utils.ts` da feature reconhecendo o backup do PipChat antigo (`versao 1.0.0`), o conteúdo cru do `localStorage` (`pipchat-storage`) e o formato versão 2, com validação em Zod; prévia com totais, período, lista de chats com caixa de seleção e itens com problema; envio em lotes com barra de progresso; relatório final e opção de tentar de novo só o que falhou.
+
+---
+
+### Tópico 55 — Configurações e conta
+
+**O que existe hoje:** o PipChat antigo tinha uma tela de configurações com switches que não faziam nada.
+
+**Por que importa:** é onde ficam os dados do usuário e o acesso a exportar e importar.
+
+**O que precisa acontecer:** página `/app/configuracoes` com abas Perfil (nome e senha), Aparência (tema claro, escuro ou do sistema), Dados (exportar, importar, link para o histórico antigo) e Conta (sair e excluir a conta com confirmação); endpoints de atualização de perfil e de senha; tudo persistido de verdade.
+
+
+**Documentação:** atualizar `documentation/stack/AUTH.md` com os endpoints de perfil e senha e o fluxo de exclusão de conta.
+---
+
+### Tópico 56 — Polimento visual e animações
+
+**O que existe hoje:** as telas funcionam, mas ainda sem acabamento de transições e microinterações.
+
+**Por que importa:** o objetivo do projeto é um visual bonito e fluido. Telas secas passam a sensação de protótipo.
+
+**O que precisa acontecer:** animações de entrada nas seções, abertura de modais e Drawers, troca de página e hover dos cards, usando props do Chakra (o módulo `ui-extra` só entra se houver animação de saída que não dê para fazer sem ele); estados vazios com ilustração simples; revisão de espaçamento, tipografia e hierarquia nos dois temas; respeito a `prefers-reduced-motion`.
+
+---
+
+### Tópico 57 — Primeiro acesso e onboarding
+
+**O que existe hoje:** quem cria a conta cai numa tela vazia.
+
+**Por que importa:** o primeiro minuto decide se a pessoa entende o produto. No caso do PipChat, precisa também apresentar a importação do histórico antigo.
+
+**O que precisa acontecer:** tela de boas-vindas com três passos curtos (criar o primeiro chat, escrever uma nota, experimentar o PiP); cartão Trazer meu histórico do PipChat antigo levando à importação; chat de exemplo opcional com markdown e checklist; tudo dispensável com um clique e nunca mostrado de novo.
+
+---
+
+### Tópico 58 — Responsividade e acessibilidade
+
+**O que existe hoje:** as telas do lote 1 foram construídas já responsivas, mas sem uma revisão completa; o app antigo tinha sidebar fixa e cards que não eram botões.
+
+**Por que importa:** o sistema vai ser usado no celular e por teclado, e acessibilidade ruim exclui usuários e gera retrabalho.
+
+**O que precisa acontecer:** revisão de todas as telas em celular, tablet e desktop; Dialog no desktop e Drawer no celular em todos os modais; foco visível, ordem de tabulação, `aria-label` em português e alvos de toque de pelo menos 44 px; cores com contraste AA nos dois temas; navegação por teclado em cards, menus e paleta Ctrl+K; uso de `100dvh` no lugar de `100vh`.
+
+---
+
+### Tópico 59 — Desempenho, segurança e robustez
+
+**O que existe hoje:** o login tem limitação de tentativas, mas os endpoints novos ainda não foram revisados quanto a limites, carga e abuso.
+
+**Por que importa:** o sistema guarda anotações pessoais. Vazamento entre contas ou lentidão com muitos dados destroem a confiança.
+
+**O que precisa acontecer:** revisar que toda consulta filtra pelo dono; limites de tamanho de texto, de lote e de requisição; rate limiting em busca, exportação e importação; conferir N+1 e índices com dados de volume (seed grande); divisão do bundle do frontend e carregamento sob demanda do markdown e do PiP; CORS e cabeçalhos de segurança; módulo `observability` só se o time decidir ativá-lo.
+
+
+**Documentação:** registrar em `documentation/stack/BACKEND.md` e `documentation/ops/DEPLOY.md` os limites, o rate limiting e os cabeçalhos de segurança adotados.
+---
+
+### Tópico 60 — Entrega e checklist final
+
+**O que existe hoje:** o sistema roda em desenvolvimento no Docker.
+
+**Por que importa:** o objetivo final é o sistema funcionando e pronto para uso, com visual bonito e documentado.
+
+**O que precisa acontecer:** ambiente de produção (Docker, Apache, variáveis de ambiente, chaves JWT, migrations aplicadas, `health` respondendo); importação real do histórico antigo conferida (totais batendo); `make lint-all`, `make phpstan` e `npm run type-check` verdes; checklist de PR percorrido; `make progresso` rodado e os 60 tópicos marcados.
+
+**Documentação:** revisão final de `README.md`, `BACKEND.md`, `FRONTEND.md`, `DOCUMENTACAO_TECNICA.md` e `ops/DEPLOY.md`; `documentation/funcionalidades/` completo e linkado; páginas `PROGRESSO_ROADMAP_2.md` e `_3.md` preenchidas; guia curto de uso para quem vai usar o sistema.
