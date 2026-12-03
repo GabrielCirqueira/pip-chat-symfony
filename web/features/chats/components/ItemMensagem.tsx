@@ -1,7 +1,7 @@
 import { toast } from '@/shared/ui/toaster'
 import { corDoChat, formatarDataHora } from '@/shared/utils'
 import { Box, Button, HStack, IconButton, Text, Textarea, VStack } from '@chakra-ui/react'
-import { Check, Copy, Pencil, Pin, Trash2, X } from 'lucide-react'
+import { Check, Copy, Pencil, Pin, PinOff, Trash2, X } from 'lucide-react'
 import { type KeyboardEvent, memo, useState } from 'react'
 import { LIMITE_CARACTERES_MENSAGEM } from '../constants'
 import type { CorChat, Mensagem } from '../types'
@@ -13,6 +13,7 @@ interface ItemMensagemProps {
   destacada?: boolean
   aoEditar?: (mensagemUuid: string, conteudo: string) => void
   aoExcluir?: (mensagem: Mensagem) => void
+  aoAlternarFixacao?: (mensagemUuid: string) => void
 }
 
 export const ItemMensagem = memo(function ItemMensagem({
@@ -21,6 +22,7 @@ export const ItemMensagem = memo(function ItemMensagem({
   destacada = false,
   aoEditar,
   aoExcluir,
+  aoAlternarFixacao,
 }: ItemMensagemProps) {
   const tokens = corDoChat(corChat)
   const [editando, setEditando] = useState(false)
@@ -163,6 +165,20 @@ export const ItemMensagem = memo(function ItemMensagem({
                 >
                   {copiado ? <Check size={13} /> : <Copy size={13} />}
                 </IconButton>
+
+                {!temporaria && aoAlternarFixacao && (
+                  <IconButton
+                    type="button"
+                    size="xs"
+                    variant="ghost"
+                    color={mensagem.fixada ? tokens.destaque : 'fg.muted'}
+                    aria-label={mensagem.fixada ? 'Desafixar mensagem' : 'Fixar mensagem'}
+                    aria-pressed={mensagem.fixada}
+                    onClick={() => aoAlternarFixacao(mensagem.uuid)}
+                  >
+                    {mensagem.fixada ? <PinOff size={13} /> : <Pin size={13} />}
+                  </IconButton>
+                )}
 
                 {!temporaria && aoEditar && (
                   <IconButton

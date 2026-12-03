@@ -1,4 +1,7 @@
 export { chavesChats } from './chavesChats'
+export { useAlternarArquivamentoChat } from './useAlternarArquivamentoChat'
+export { useAlternarFixacaoChat } from './useAlternarFixacaoChat'
+export { useAlternarFixacaoMensagem } from './useAlternarFixacaoMensagem'
 export { useChat } from './useChat'
 export { useChats } from './useChats'
 export { useCriarChat } from './useCriarChat'

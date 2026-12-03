@@ -1,7 +1,19 @@
 import { useChats } from '@/features/chats/hooks'
+import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { corDoChat } from '@/shared/utils'
-import { Box, Button, Center, Flex, HStack, Link, Separator, Text, VStack } from '@chakra-ui/react'
-import { Clock, Home, MessageCircle, Pin, Plus, Search, Settings } from 'lucide-react'
+import {
+  Box,
+  Button,
+  Center,
+  Flex,
+  HStack,
+  Link,
+  Separator,
+  Skeleton,
+  Text,
+  VStack,
+} from '@chakra-ui/react'
+import { Clock, Home, MessageCircle, Pin, Plus, RotateCw, Search, Settings } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 
@@ -15,11 +27,12 @@ const FILTROS_SIDEBAR = {
 }
 
 const LIMITE_RECENTES_SIDEBAR = 6
+const ESQUELETOS_SIDEBAR = [1, 2, 3]
 
 export const SidebarApp = memo(function SidebarApp({ aoNavegar }: SidebarAppProps) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { data: resposta } = useChats(FILTROS_SIDEBAR)
+  const { data: resposta, isLoading, isError, refetch } = useChats(FILTROS_SIDEBAR)
 
   const isInicio = pathname === '/app'
   const isBusca = pathname === '/app/busca'
@@ -106,111 +119,136 @@ export const SidebarApp = memo(function SidebarApp({ aoNavegar }: SidebarAppProp
 
         <Separator borderColor="border.muted" />
 
-        <VStack align="stretch" gap="1.5">
-          <HStack gap="1.5" px="2" color="fg.subtle">
-            <Pin size={13} />
-            <Text
-              fontSize="xs"
-              fontWeight="semibold"
-              textTransform="uppercase"
-              letterSpacing="wider"
-            >
-              Fixados
-            </Text>
-          </HStack>
-
-          {fixados.length === 0 ? (
-            <Box px="2" py="1">
-              <Text fontSize="xs" color="fg.muted">
-                Nenhum chat fixado ainda.
-              </Text>
-            </Box>
-          ) : (
-            <VStack align="stretch" gap="0.5">
-              {fixados.map((chat) => {
-                const ativo = pathname === `/app/chats/${chat.uuid}`
-                const tokens = corDoChat(chat.cor)
-                return (
-                  <Button
-                    key={chat.uuid}
-                    asChild
-                    variant={ativo ? 'subtle' : 'ghost'}
-                    colorPalette={ativo ? 'brand' : undefined}
-                    justifyContent="flex-start"
-                    size="sm"
-                    px="2"
-                    onClick={aoNavegar}
-                  >
-                    <RouterLink to={`/app/chats/${chat.uuid}`}>
-                      <HStack gap="2" minW="0" flex="1">
-                        <Box boxSize="2" rounded="full" bg={tokens.destaque} flexShrink={0} />
-                        <Text as="span" aria-hidden="true">
-                          {chat.emoji}
-                        </Text>
-                        <Text as="span" truncate fontSize="sm">
-                          {chat.titulo}
-                        </Text>
-                      </HStack>
-                    </RouterLink>
-                  </Button>
-                )
-              })}
+        <ErrorBoundary>
+          {isLoading ? (
+            <VStack align="stretch" gap="2" px="2">
+              {ESQUELETOS_SIDEBAR.map((item) => (
+                <HStack key={item} gap="2">
+                  <Skeleton boxSize="4" rounded="full" />
+                  <Skeleton h="4" flex="1" rounded="md" />
+                </HStack>
+              ))}
             </VStack>
-          )}
-        </VStack>
-
-        <VStack align="stretch" gap="1.5">
-          <HStack gap="1.5" px="2" color="fg.subtle">
-            <Clock size={13} />
-            <Text
-              fontSize="xs"
-              fontWeight="semibold"
-              textTransform="uppercase"
-              letterSpacing="wider"
-            >
-              Recentes
-            </Text>
-          </HStack>
-
-          {recentes.length === 0 ? (
-            <Box px="2" py="1">
+          ) : isError ? (
+            <VStack align="start" gap="2" px="2">
               <Text fontSize="xs" color="fg.muted">
-                Seus chats recentes aparecerão aqui.
+                Erro ao carregar chats.
               </Text>
-            </Box>
-          ) : (
-            <VStack align="stretch" gap="0.5">
-              {recentes.map((chat) => {
-                const ativo = pathname === `/app/chats/${chat.uuid}`
-                const tokens = corDoChat(chat.cor)
-                return (
-                  <Button
-                    key={chat.uuid}
-                    asChild
-                    variant={ativo ? 'subtle' : 'ghost'}
-                    colorPalette={ativo ? 'brand' : undefined}
-                    justifyContent="flex-start"
-                    size="sm"
-                    px="2"
-                    onClick={aoNavegar}
-                  >
-                    <RouterLink to={`/app/chats/${chat.uuid}`}>
-                      <HStack gap="2" minW="0" flex="1">
-                        <Box boxSize="2" rounded="full" bg={tokens.destaque} flexShrink={0} />
-                        <Text as="span" aria-hidden="true">
-                          {chat.emoji}
-                        </Text>
-                        <Text as="span" truncate fontSize="sm">
-                          {chat.titulo}
-                        </Text>
-                      </HStack>
-                    </RouterLink>
-                  </Button>
-                )
-              })}
+              <Button type="button" size="2xs" variant="outline" onClick={() => refetch()}>
+                <RotateCw size={12} />
+                Tentar novamente
+              </Button>
             </VStack>
+          ) : (
+            <>
+              <VStack align="stretch" gap="1.5">
+                <HStack gap="1.5" px="2" color="fg.subtle">
+                  <Pin size={13} />
+                  <Text
+                    fontSize="xs"
+                    fontWeight="semibold"
+                    textTransform="uppercase"
+                    letterSpacing="wider"
+                  >
+                    Fixados
+                  </Text>
+                </HStack>
+
+                {fixados.length === 0 ? (
+                  <Box px="2" py="1">
+                    <Text fontSize="xs" color="fg.muted">
+                      Nenhum chat fixado ainda.
+                    </Text>
+                  </Box>
+                ) : (
+                  <VStack align="stretch" gap="0.5">
+                    {fixados.map((chat) => {
+                      const ativo = pathname === `/app/chats/${chat.uuid}`
+                      const tokens = corDoChat(chat.cor)
+                      return (
+                        <Button
+                          key={chat.uuid}
+                          asChild
+                          variant={ativo ? 'subtle' : 'ghost'}
+                          colorPalette={ativo ? 'brand' : undefined}
+                          justifyContent="flex-start"
+                          size="sm"
+                          px="2"
+                          onClick={aoNavegar}
+                        >
+                          <RouterLink to={`/app/chats/${chat.uuid}`}>
+                            <HStack gap="2" minW="0" flex="1">
+                              <Box boxSize="2" rounded="full" bg={tokens.destaque} flexShrink={0} />
+                              <Text as="span" aria-hidden="true">
+                                {chat.emoji}
+                              </Text>
+                              <Text as="span" truncate fontSize="sm">
+                                {chat.titulo}
+                              </Text>
+                            </HStack>
+                          </RouterLink>
+                        </Button>
+                      )
+                    })}
+                  </VStack>
+                )}
+              </VStack>
+
+              <VStack align="stretch" gap="1.5">
+                <HStack gap="1.5" px="2" color="fg.subtle">
+                  <Clock size={13} />
+                  <Text
+                    fontSize="xs"
+                    fontWeight="semibold"
+                    textTransform="uppercase"
+                    letterSpacing="wider"
+                  >
+                    Recentes
+                  </Text>
+                </HStack>
+
+                {recentes.length === 0 ? (
+                  <Box px="2" py="1">
+                    <Text fontSize="xs" color="fg.muted">
+                      Seus chats recentes aparecerão aqui.
+                    </Text>
+                  </Box>
+                ) : (
+                  <VStack align="stretch" gap="0.5">
+                    {recentes.map((chat) => {
+                      const ativo = pathname === `/app/chats/${chat.uuid}`
+                      const tokens = corDoChat(chat.cor)
+                      return (
+                        <Button
+                          key={chat.uuid}
+                          asChild
+                          variant={ativo ? 'subtle' : 'ghost'}
+                          colorPalette={ativo ? 'brand' : undefined}
+                          justifyContent="flex-start"
+                          size="sm"
+                          px="2"
+                          onClick={aoNavegar}
+                        >
+                          <RouterLink to={`/app/chats/${chat.uuid}`}>
+                            <HStack gap="2" minW="0" flex="1">
+                              <Box boxSize="2" rounded="full" bg={tokens.destaque} flexShrink={0} />
+                              <Text as="span" aria-hidden="true">
+                                {chat.emoji}
+                              </Text>
+                              <Text as="span" truncate fontSize="sm">
+                                {chat.titulo}
+                              </Text>
+                            </HStack>
+                          </RouterLink>
+                        </Button>
+                      )
+                    })}
+                  </VStack>
+                )}
+              </VStack>
+            </>
           )}
-        </VStack>
+        </ErrorBoundary>
       </VStack>
 
       <Box p="3" borderTopWidth="1px" borderColor="border">

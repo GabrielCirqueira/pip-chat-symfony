@@ -17,6 +17,11 @@ final readonly class CriarMensagemDTO
     ) {
     }
 
+    public static function criar(string $conteudo, ?string $idOrigem = null): self
+    {
+        return new self($conteudo, $idOrigem);
+    }
+
     public function conteudo(): string
     {
         return $this->conteudo;

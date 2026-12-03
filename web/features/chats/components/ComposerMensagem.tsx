@@ -1,7 +1,7 @@
 import { useRascunhoLocal } from '@/shared/hooks'
 import { corDoChat } from '@/shared/utils'
-import { Box, HStack, IconButton, Text, Textarea, VStack } from '@chakra-ui/react'
-import { Archive, SendHorizontal } from 'lucide-react'
+import { Box, Button, HStack, IconButton, Text, Textarea, VStack } from '@chakra-ui/react'
+import { Archive, ArchiveRestore, SendHorizontal } from 'lucide-react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { LIMIAR_CONTADOR_MENSAGEM, LIMITE_CARACTERES_MENSAGEM } from '../constants'
 import { useEnviarMensagem } from '../hooks'
@@ -11,9 +11,15 @@ interface ComposerMensagemProps {
   chatUuid: string
   corChat: CorChat
   arquivado: boolean
+  aoRestaurar?: () => void
 }
 
-export function ComposerMensagem({ chatUuid, corChat, arquivado }: ComposerMensagemProps) {
+export function ComposerMensagem({
+  chatUuid,
+  corChat,
+  arquivado,
+  aoRestaurar,
+}: ComposerMensagemProps) {
   const { valor: conteudo, atualizar, limpar } = useRascunhoLocal(`pipchat:rascunho:${chatUuid}`)
   const enviarMensagem = useEnviarMensagem(chatUuid)
   const tokens = corDoChat(corChat)
@@ -62,11 +68,19 @@ export function ComposerMensagem({ chatUuid, corChat, arquivado }: ComposerMensa
         bg="bg.subtle"
         flexShrink={0}
       >
-        <HStack justify="center" gap="2" color="fg.muted" maxW="4xl" mx="auto">
-          <Archive size={16} />
-          <Text fontSize="sm">
-            Este chat está arquivado. Restaure-o para enviar novas mensagens.
-          </Text>
+        <HStack justify="center" gap="3" color="fg.muted" maxW="4xl" mx="auto" flexWrap="wrap">
+          <HStack gap="2">
+            <Archive size={16} />
+            <Text fontSize="sm">
+              Este chat está arquivado. Restaure-o para enviar novas mensagens.
+            </Text>
+          </HStack>
+          {aoRestaurar && (
+            <Button type="button" size="xs" variant="outline" onClick={aoRestaurar}>
+              <ArchiveRestore size={14} />
+              Restaurar chat
+            </Button>
+          )}
         </HStack>
       </Box>
     )

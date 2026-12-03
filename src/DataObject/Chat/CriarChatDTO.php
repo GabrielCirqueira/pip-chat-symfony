@@ -23,6 +23,11 @@ final readonly class CriarChatDTO
     ) {
     }
 
+    public static function criar(string $titulo, CorChat $cor, string $emoji, ?string $idOrigem = null): self
+    {
+        return new self($titulo, $cor, $emoji, $idOrigem);
+    }
+
     public function titulo(): string
     {
         return $this->titulo;

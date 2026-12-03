@@ -1,6 +1,6 @@
 import { corDoChat } from '@/shared/utils'
 import { Badge, Box, Center, HStack, Heading, IconButton, Text, VStack } from '@chakra-ui/react'
-import { Archive, ArrowLeft, Pencil, Pin } from 'lucide-react'
+import { Archive, ArchiveRestore, ArrowLeft, Pencil, Pin, PinOff } from 'lucide-react'
 import { memo } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import type { Chat } from '../types'
@@ -9,9 +9,16 @@ import { formatarContagemNotas } from '../utils'
 interface CabecalhoChatProps {
   chat: Chat
   aoEditar: () => void
+  aoAlternarFixacao: () => void
+  aoAlternarArquivamento: () => void
 }
 
-export const CabecalhoChat = memo(function CabecalhoChat({ chat, aoEditar }: CabecalhoChatProps) {
+export const CabecalhoChat = memo(function CabecalhoChat({
+  chat,
+  aoEditar,
+  aoAlternarFixacao,
+  aoAlternarArquivamento,
+}: CabecalhoChatProps) {
   const tokens = corDoChat(chat.cor)
 
   return (
@@ -56,11 +63,6 @@ export const CabecalhoChat = memo(function CabecalhoChat({ chat, aoEditar }: Cab
               <Heading as="h1" size="md" color="fg" lineClamp={1} fontFamily="heading">
                 {chat.titulo}
               </Heading>
-              {chat.fixado && (
-                <Box color={tokens.destaque} flexShrink={0} aria-label="Chat fixado">
-                  <Pin size={14} />
-                </Box>
-              )}
               {chat.arquivado && (
                 <Badge size="sm" variant="subtle" colorPalette="brand" flexShrink={0}>
                   <Archive size={11} />
@@ -75,16 +77,44 @@ export const CabecalhoChat = memo(function CabecalhoChat({ chat, aoEditar }: Cab
           </VStack>
         </HStack>
 
-        <IconButton
-          type="button"
-          variant="ghost"
-          size="sm"
-          color={tokens.destaque}
-          aria-label="Editar chat"
-          onClick={aoEditar}
-        >
-          <Pencil size={16} />
-        </IconButton>
+        <HStack gap="1" flexShrink={0}>
+          {!chat.arquivado && (
+            <IconButton
+              type="button"
+              variant={chat.fixado ? 'subtle' : 'ghost'}
+              bg={chat.fixado ? tokens.escuro : undefined}
+              size="sm"
+              color={tokens.destaque}
+              aria-label={chat.fixado ? 'Desafixar chat' : 'Fixar chat'}
+              aria-pressed={chat.fixado}
+              onClick={aoAlternarFixacao}
+            >
+              {chat.fixado ? <PinOff size={16} /> : <Pin size={16} />}
+            </IconButton>
+          )}
+
+          <IconButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            color={tokens.destaque}
+            aria-label={chat.arquivado ? 'Restaurar chat' : 'Arquivar chat'}
+            onClick={aoAlternarArquivamento}
+          >
+            {chat.arquivado ? <ArchiveRestore size={16} /> : <Archive size={16} />}
+          </IconButton>
+
+          <IconButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            color={tokens.destaque}
+            aria-label="Editar chat"
+            onClick={aoEditar}
+          >
+            <Pencil size={16} />
+          </IconButton>
+        </HStack>
       </HStack>
     </Box>
   )

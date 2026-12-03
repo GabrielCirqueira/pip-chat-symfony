@@ -1,8 +1,8 @@
 import { AppContainer } from '@/layouts'
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
+import { EstadoErroRede, EstadoVazio } from '@/shared/components/estado'
 import { useSEO } from '@/shared/hooks'
 import {
-  Box,
   Button,
   Container,
   Flex,
@@ -12,7 +12,7 @@ import {
   Text,
   VStack,
 } from '@chakra-ui/react'
-import { AlertCircle, Clock, Pin, Plus, RotateCw } from 'lucide-react'
+import { Archive, Clock, Pin, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AtalhoUltimoChat } from './components/AtalhoUltimoChat'
@@ -20,19 +20,32 @@ import { CartaoChat } from './components/CartaoChat'
 import { EsqueletoGradeChats } from './components/EsqueletoGradeChats'
 import { EstadoVazioChats } from './components/EstadoVazioChats'
 import { FormularioChatModal } from './components/FormularioChatModal'
-import { useChats } from './hooks'
+import { useAlternarArquivamentoChat, useAlternarFixacaoChat, useChats } from './hooks'
 import type { Chat } from './types'
 import { formatarContagemNotas, isDentroDosUltimosSeteDias } from './utils'
 
-const FILTROS_INICIO = {
+const FILTROS_ATIVOS = {
   ordenacao: 'atividade' as const,
   porPagina: 100,
 }
 
+const FILTROS_ARQUIVADOS = {
+  ordenacao: 'atividade' as const,
+  somenteArquivados: true,
+  porPagina: 100,
+}
+
+type FiltroVisaoChats = 'ativos' | 'arquivados'
+
 export function Component() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [chatParaEditar, setChatParaEditar] = useState<Chat | null>(null)
-  const { data: resposta, isLoading, isError, refetch } = useChats(FILTROS_INICIO)
+  const [visao, setVisao] = useState<FiltroVisaoChats>('ativos')
+
+  const filtrosAtuais = visao === 'arquivados' ? FILTROS_ARQUIVADOS : FILTROS_ATIVOS
+  const { data: resposta, isLoading, isError, refetch } = useChats(filtrosAtuais)
+  const alternarFixacao = useAlternarFixacaoChat()
+  const alternarArquivamento = useAlternarArquivamentoChat()
 
   const modalCriacaoAberto = searchParams.get('nova') === '1'
   const modalAberto = modalCriacaoAberto || Boolean(chatParaEditar)
@@ -62,11 +75,11 @@ export function Component() {
     return {
       chatsFixados: fixados,
       chatsRecentes: recentes,
-      ultimoChat: ordenadosPorAtividade[0] ?? null,
+      ultimoChat: visao === 'ativos' ? (ordenadosPorAtividade[0] ?? null) : null,
       totalNotas: notas,
       notasDaSemana: daSemana,
     }
-  }, [chats])
+  }, [chats, visao])
 
   function abrirNovaNota() {
     setChatParaEditar(null)
@@ -117,45 +130,68 @@ export function Component() {
             </Button>
           </Flex>
 
+          <HStack gap="2">
+            <Button
+              type="button"
+              size="sm"
+              variant={visao === 'ativos' ? 'subtle' : 'ghost'}
+              colorPalette={visao === 'ativos' ? 'brand' : undefined}
+              onClick={() => setVisao('ativos')}
+            >
+              Ativos
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={visao === 'arquivados' ? 'subtle' : 'ghost'}
+              colorPalette={visao === 'arquivados' ? 'brand' : undefined}
+              onClick={() => setVisao('arquivados')}
+            >
+              <Archive size={14} />
+              Arquivados
+            </Button>
+          </HStack>
+
           {ultimoChat && <AtalhoUltimoChat chat={ultimoChat} />}
 
           <ErrorBoundary>
             {isLoading && <EsqueletoGradeChats />}
 
             {isError && (
-              <Box
-                p="8"
-                rounded="2xl"
-                borderWidth="1px"
-                borderColor="border"
-                bg="bg.panel"
-                textAlign="center"
-              >
-                <VStack gap="3" maxW="sm" mx="auto">
-                  <Box color="red.fg">
-                    <AlertCircle size={24} />
-                  </Box>
-                  <VStack gap="1">
-                    <Heading as="h2" size="md">
-                      Não foi possível carregar seus chats
-                    </Heading>
-                    <Text fontSize="sm" color="fg.muted">
-                      Verifique sua conexão e tente novamente.
-                    </Text>
-                  </VStack>
-                  <Button type="button" size="sm" variant="outline" onClick={() => refetch()}>
-                    <RotateCw size={14} />
-                    Tentar novamente
-                  </Button>
-                </VStack>
-              </Box>
+              <EstadoErroRede
+                titulo="Não foi possível carregar seus chats"
+                aoTentarNovamente={() => refetch()}
+              />
             )}
 
-            {!isLoading && !isError && chats.length === 0 && (
+            {!isLoading && !isError && chats.length === 0 && visao === 'ativos' && (
               <EstadoVazioChats aoCriar={abrirNovaNota} />
             )}
 
-            {!isLoading && !isError && chats.length > 0 && (
+            {!isLoading && !isError && chats.length === 0 && visao === 'arquivados' && (
+              <EstadoVazio
+                icone={<Archive size={26} />}
+                titulo="Nenhum chat arquivado"
+                descricao="Chats arquivados ficam guardados aqui e podem ser restaurados a qualquer momento."
+                textoBotao="Ver chats ativos"
+                aoClicar={() => setVisao('ativos')}
+              />
+            )}
+
+            {!isLoading && !isError && chats.length > 0 && visao === 'arquivados' && (
+              <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
+                {chats.map((chat) => (
+                  <CartaoChat
+                    key={chat.uuid}
+                    chat={chat}
+                    aoEditar={setChatParaEditar}
+                    aoAlternarArquivamento={(uuid) => alternarArquivamento.mutate(uuid)}
+                  />
+                ))}
+              </SimpleGrid>
+            )}
+
+            {!isLoading && !isError && chats.length > 0 && visao === 'ativos' && (
               <VStack align="stretch" gap="8">
                 {chatsFixados.length > 0 && (
                   <VStack align="stretch" gap="3">
@@ -174,7 +210,13 @@ export function Component() {
 
                     <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
                       {chatsFixados.map((chat) => (
-                        <CartaoChat key={chat.uuid} chat={chat} aoEditar={setChatParaEditar} />
+                        <CartaoChat
+                          key={chat.uuid}
+                          chat={chat}
+                          aoEditar={setChatParaEditar}
+                          aoAlternarFixacao={(uuid) => alternarFixacao.mutate(uuid)}
+                          aoAlternarArquivamento={(uuid) => alternarArquivamento.mutate(uuid)}
+                        />
                       ))}
                     </SimpleGrid>
                   </VStack>
@@ -197,7 +239,13 @@ export function Component() {
 
                     <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
                       {chatsRecentes.map((chat) => (
-                        <CartaoChat key={chat.uuid} chat={chat} aoEditar={setChatParaEditar} />
+                        <CartaoChat
+                          key={chat.uuid}
+                          chat={chat}
+                          aoEditar={setChatParaEditar}
+                          aoAlternarFixacao={(uuid) => alternarFixacao.mutate(uuid)}
+                          aoAlternarArquivamento={(uuid) => alternarArquivamento.mutate(uuid)}
+                        />
                       ))}
                     </SimpleGrid>
                   </VStack>

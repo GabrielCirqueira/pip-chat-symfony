@@ -29,6 +29,11 @@ class UsuarioRepository extends ServiceEntityRepository implements PasswordUpgra
         }
     }
 
+    public function buscarPorUsername(string $username): ?Usuario
+    {
+        return $this->findOneBy(['username' => $username]);
+    }
+
     public function usernameJaExiste(string $username): bool
     {
         return $this->count(['username' => $username]) > 0;

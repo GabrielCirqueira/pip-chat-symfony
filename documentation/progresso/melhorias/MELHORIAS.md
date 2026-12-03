@@ -11,3 +11,6 @@
 
 | ID | Melhoria / Tarefa | Status | Data | Detalhes |
 |---|---|---|---|---|
+| M1 | Corrigir `#[ORM\HasLifecycleCallbacks]` e binding `UuidType::NAME` em `MensagemRepository` | ✅ Concluído | 2026-12-03 | [ver](MELHORIAS_1.md#m1) |
+| M2 | Remover dependência ausente `date-fns` de `formatarData.ts` usando `Intl` nativo | ✅ Concluído | 2026-12-03 | [ver](MELHORIAS_1.md#m2) |
+| M3 | Corrigir caminho relativo em `.tooling/quality/phpstan.neon` e propriedade não usada em `JwtMasterCommand` | ✅ Concluído | 2026-12-03 | [ver](MELHORIAS_1.md#m3) |

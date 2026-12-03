@@ -1,6 +1,6 @@
 import { corDoChat } from '@/shared/utils'
 import { Box, Center, HStack, Heading, IconButton, Link, Text, VStack } from '@chakra-ui/react'
-import { MessageSquareText, Pencil, Pin } from 'lucide-react'
+import { Archive, ArchiveRestore, MessageSquareText, Pencil, Pin, PinOff } from 'lucide-react'
 import { memo } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import type { Chat } from '../types'
@@ -9,10 +9,18 @@ import { formatarAtividadeRelativa, formatarContagemNotas } from '../utils'
 interface CartaoChatProps {
   chat: Chat
   aoEditar?: (chat: Chat) => void
+  aoAlternarFixacao?: (uuid: string) => void
+  aoAlternarArquivamento?: (uuid: string) => void
 }
 
-export const CartaoChat = memo(function CartaoChat({ chat, aoEditar }: CartaoChatProps) {
+export const CartaoChat = memo(function CartaoChat({
+  chat,
+  aoEditar,
+  aoAlternarFixacao,
+  aoAlternarArquivamento,
+}: CartaoChatProps) {
   const tokens = corDoChat(chat.cor)
+  const temAcoes = Boolean(aoEditar || aoAlternarFixacao || aoAlternarArquivamento)
 
   return (
     <Box
@@ -40,7 +48,7 @@ export const CartaoChat = memo(function CartaoChat({ chat, aoEditar }: CartaoCha
       >
         <RouterLink to={`/app/chats/${chat.uuid}`}>
           <VStack align="stretch" gap="3.5" h="full">
-            <HStack justify="space-between" align="start" gap="3" pr={aoEditar ? '8' : '0'}>
+            <HStack justify="space-between" align="start" gap="3" pr={temAcoes ? '24' : '0'}>
               <HStack gap="3" minW="0" flex="1">
                 <Center
                   boxSize="10"
@@ -60,19 +68,6 @@ export const CartaoChat = memo(function CartaoChat({ chat, aoEditar }: CartaoCha
                   {chat.titulo}
                 </Heading>
               </HStack>
-
-              {chat.fixado && (
-                <Center
-                  boxSize="7"
-                  rounded="lg"
-                  bg={tokens.escuro}
-                  color={tokens.destaque}
-                  flexShrink={0}
-                  aria-label="Chat fixado"
-                >
-                  <Pin size={14} />
-                </Center>
-              )}
             </HStack>
 
             <Text fontSize="sm" color="fg.muted" lineClamp={2} minH="10" flex="1">
@@ -95,20 +90,53 @@ export const CartaoChat = memo(function CartaoChat({ chat, aoEditar }: CartaoCha
         </RouterLink>
       </Link>
 
-      {aoEditar && (
-        <IconButton
-          type="button"
-          size="xs"
-          variant="ghost"
-          position="absolute"
-          top="4"
-          right="4"
-          color={tokens.destaque}
-          aria-label={`Editar chat ${chat.titulo}`}
-          onClick={() => aoEditar(chat)}
-        >
-          <Pencil size={14} />
-        </IconButton>
+      {temAcoes && (
+        <HStack gap="0.5" position="absolute" top="4" right="3.5">
+          {aoAlternarFixacao && !chat.arquivado && (
+            <IconButton
+              type="button"
+              size="xs"
+              variant={chat.fixado ? 'subtle' : 'ghost'}
+              bg={chat.fixado ? tokens.escuro : undefined}
+              color={tokens.destaque}
+              aria-label={
+                chat.fixado ? `Desafixar chat ${chat.titulo}` : `Fixar chat ${chat.titulo}`
+              }
+              aria-pressed={chat.fixado}
+              onClick={() => aoAlternarFixacao(chat.uuid)}
+            >
+              {chat.fixado ? <PinOff size={14} /> : <Pin size={14} />}
+            </IconButton>
+          )}
+
+          {aoAlternarArquivamento && (
+            <IconButton
+              type="button"
+              size="xs"
+              variant="ghost"
+              color={tokens.destaque}
+              aria-label={
+                chat.arquivado ? `Restaurar chat ${chat.titulo}` : `Arquivar chat ${chat.titulo}`
+              }
+              onClick={() => aoAlternarArquivamento(chat.uuid)}
+            >
+              {chat.arquivado ? <ArchiveRestore size={14} /> : <Archive size={14} />}
+            </IconButton>
+          )}
+
+          {aoEditar && (
+            <IconButton
+              type="button"
+              size="xs"
+              variant="ghost"
+              color={tokens.destaque}
+              aria-label={`Editar chat ${chat.titulo}`}
+              onClick={() => aoEditar(chat)}
+            >
+              <Pencil size={14} />
+            </IconButton>
+          )}
+        </HStack>
       )}
     </Box>
   )

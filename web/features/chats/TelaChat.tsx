@@ -1,4 +1,5 @@
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
+import { EstadoErroRede } from '@/shared/components/estado'
 import { useSEO } from '@/shared/hooks'
 import {
   Box,
@@ -8,23 +9,35 @@ import {
   HStack,
   Heading,
   Skeleton,
+  SkeletonText,
   Text,
   VStack,
 } from '@chakra-ui/react'
 import axios from 'axios'
-import { AlertCircle, ArrowLeft, MessageSquareOff, RotateCw } from 'lucide-react'
+import { ArrowLeft, MessageSquareOff } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { Link as RouterLink, useParams, useSearchParams } from 'react-router-dom'
+import { BlocoMensagensFixadas } from './components/BlocoMensagensFixadas'
 import { CabecalhoChat } from './components/CabecalhoChat'
 import { ComposerMensagem } from './components/ComposerMensagem'
 import { FormularioChatModal } from './components/FormularioChatModal'
 import { ListaMensagens } from './components/ListaMensagens'
-import { useChat, useEditarMensagem, useExcluirMensagemComDesfazer, useMensagens } from './hooks'
+import {
+  useAlternarArquivamentoChat,
+  useAlternarFixacaoChat,
+  useAlternarFixacaoMensagem,
+  useChat,
+  useEditarMensagem,
+  useExcluirMensagemComDesfazer,
+  useMensagens,
+} from './hooks'
 import type { Mensagem } from './types'
+
+const ESQUELETOS_CARGA_CHAT = [1, 2, 3, 4]
 
 export function Component() {
   const { uuid } = useParams<{ uuid: string }>()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [editandoChat, setEditandoChat] = useState(false)
 
   const mensagemAlvoUuid = searchParams.get('mensagem')
@@ -47,7 +60,10 @@ export function Component() {
     refetch: recarregarMensagens,
   } = useMensagens(chat?.uuid)
 
+  const alternarFixacaoChat = useAlternarFixacaoChat()
+  const alternarArquivamentoChat = useAlternarArquivamentoChat()
   const editarMensagem = useEditarMensagem(chat?.uuid ?? '')
+  const alternarFixacaoMensagem = useAlternarFixacaoMensagem(chat?.uuid ?? '')
   const { excluir: excluirMensagemComDesfazer } = useExcluirMensagemComDesfazer(chat?.uuid ?? '')
 
   useSEO({
@@ -74,6 +90,11 @@ export function Component() {
     return unicas
   }, [paginasMensagens])
 
+  const mensagensFixadas = useMemo(
+    () => mensagensOrdenadas.filter((mensagem) => mensagem.fixada),
+    [mensagensOrdenadas]
+  )
+
   const carregarMaisMensagens = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
       fetchNextPage()
@@ -85,6 +106,20 @@ export function Component() {
       editarMensagem.mutate({ mensagemUuid, conteudo })
     },
     [editarMensagem]
+  )
+
+  const aoAlternarFixacaoMensagem = useCallback(
+    (mensagemUuid: string) => {
+      alternarFixacaoMensagem.mutate(mensagemUuid)
+    },
+    [alternarFixacaoMensagem]
+  )
+
+  const aoIrParaMensagemFixada = useCallback(
+    (mensagemUuid: string) => {
+      setSearchParams({ mensagem: mensagemUuid }, { replace: true })
+    },
+    [setSearchParams]
   )
 
   const naoEncontrado =
@@ -101,6 +136,22 @@ export function Component() {
               <Skeleton h="3" w="20" rounded="md" />
             </VStack>
           </HStack>
+        </Box>
+        <Box flex="1" px={{ base: '4', md: '6' }} py="6">
+          <VStack align="stretch" gap="3" maxW="4xl" mx="auto">
+            {ESQUELETOS_CARGA_CHAT.map((item) => (
+              <Box
+                key={item}
+                p="4"
+                rounded="2xl"
+                borderWidth="1px"
+                borderColor="border.muted"
+                bg="bg.panel"
+              >
+                <SkeletonText noOfLines={2} gap="2" />
+              </Box>
+            ))}
+          </VStack>
         </Box>
       </Flex>
     )
@@ -135,49 +186,37 @@ export function Component() {
   if (erroChat || !chat) {
     return (
       <Center flex="1" px="6" py="16">
-        <VStack gap="4" textAlign="center" maxW="sm">
-          <Center boxSize="12" rounded="xl" bg="red.subtle" color="red.fg">
-            <AlertCircle size={24} />
-          </Center>
-          <VStack gap="1">
-            <Heading as="h1" size="md">
-              Não foi possível abrir o chat
-            </Heading>
-            <Text fontSize="sm" color="fg.muted">
-              Verifique sua conexão e tente novamente.
-            </Text>
-          </VStack>
-          <Button type="button" size="sm" variant="outline" onClick={() => recarregarChat()}>
-            <RotateCw size={14} />
-            Tentar novamente
-          </Button>
-        </VStack>
+        <EstadoErroRede
+          titulo="Não foi possível abrir o chat"
+          aoTentarNovamente={() => recarregarChat()}
+        />
       </Center>
     )
   }
 
   return (
     <Flex direction="column" h="calc(100vh - 3.5rem)" bg="bg">
-      <CabecalhoChat chat={chat} aoEditar={() => setEditandoChat(true)} />
+      <CabecalhoChat
+        chat={chat}
+        aoEditar={() => setEditandoChat(true)}
+        aoAlternarFixacao={() => alternarFixacaoChat.mutate(chat.uuid)}
+        aoAlternarArquivamento={() => alternarArquivamentoChat.mutate(chat.uuid)}
+      />
+
+      <BlocoMensagensFixadas
+        corChat={chat.cor}
+        mensagens={mensagensFixadas}
+        aoIrParaMensagem={aoIrParaMensagemFixada}
+        aoDesafixar={aoAlternarFixacaoMensagem}
+      />
 
       <ErrorBoundary>
         {erroMensagens ? (
           <Center flex="1" px="6" py="12">
-            <VStack gap="3" textAlign="center" maxW="sm">
-              <Box color="red.fg">
-                <AlertCircle size={24} />
-              </Box>
-              <Text fontWeight="semibold">Não foi possível carregar as mensagens</Text>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => recarregarMensagens()}
-              >
-                <RotateCw size={14} />
-                Tentar novamente
-              </Button>
-            </VStack>
+            <EstadoErroRede
+              titulo="Não foi possível carregar as mensagens"
+              aoTentarNovamente={() => recarregarMensagens()}
+            />
           </Center>
         ) : (
           <ListaMensagens
@@ -191,6 +230,7 @@ export function Component() {
             mensagemAlvoUuid={mensagemAlvoUuid}
             aoEditarMensagem={aoEditarMensagem}
             aoExcluirMensagem={excluirMensagemComDesfazer}
+            aoAlternarFixacaoMensagem={aoAlternarFixacaoMensagem}
           />
         )}
       </ErrorBoundary>
@@ -200,6 +240,7 @@ export function Component() {
         chatUuid={chat.uuid}
         corChat={chat.cor}
         arquivado={chat.arquivado}
+        aoRestaurar={() => alternarArquivamentoChat.mutate(chat.uuid)}
       />
 
       <FormularioChatModal

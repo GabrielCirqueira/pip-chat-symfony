@@ -123,11 +123,21 @@
 
 ---
 
-### ⏳ Tópico 38 — Fixar e arquivar no frontend
-- **Status**: Pendente
+### ✅ Tópico 38 — Fixar e arquivar no frontend
+- **Status**: Concluído
+- **Implementação**: botões de pino e arquivar/restaurar em `CartaoChat` e `CabecalhoChat`, botão de pino em `ItemMensagem`, bloco recolhível `BlocoMensagensFixadas` no topo de `TelaChat` (com salto direto para a mensagem e desafixação rápida), botão de restaurar chat no `ComposerMensagem` arquivado e alternância **Ativos / Arquivados** em `InicioChats`. Atualizações otimistas com rollback completo em caso de erro em `useAlternarFixacaoChat`, `useAlternarArquivamentoChat` e `useAlternarFixacaoMensagem`.
+- **Arquivos**: `web/features/chats/api.ts`, `web/features/chats/hooks/useAlternarFixacaoChat.ts`, `web/features/chats/hooks/useAlternarArquivamentoChat.ts`, `web/features/chats/hooks/useAlternarFixacaoMensagem.ts`, `web/features/chats/components/BlocoMensagensFixadas.tsx`, `web/features/chats/components/CartaoChat.tsx`, `web/features/chats/components/CabecalhoChat.tsx`, `web/features/chats/components/ComposerMensagem.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/InicioChats.tsx`, `web/features/chats/TelaChat.tsx`
 
-### ⏳ Tópico 39 — Carregamento, vazio e erro
-- **Status**: Pendente
+---
 
-### ⏳ Tópico 40 — Fechamento do lote 1
-- **Status**: Pendente
+### ✅ Tópico 39 — Carregamento, vazio e erro
+- **Status**: Concluído
+- **Implementação**: componentes compartilhados `EstadoErroRede` e `EstadoVazio` em `web/shared/components/estado/`, esqueletos específicos no formato de cada lista (`EsqueletoGradeChats`, esqueleto da `SidebarApp`, esqueleto de cabeçalho e bolhas em `TelaChat`), `ErrorBoundary` envolvendo todas as listas conectadas à API (`InicioChats`, `TelaChat`, `SidebarApp`), estados vazios com ação clara para ativos, arquivados e chat sem mensagens, e tela dedicada de chat não encontrado para 404 ou chat de outro usuário.
+- **Arquivos**: `web/shared/components/estado/EstadoErroRede.tsx`, `web/shared/components/estado/EstadoVazio.tsx`, `web/shared/components/estado/index.ts`, `web/layouts/SidebarApp.tsx`, `web/features/chats/InicioChats.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/chats/components/ListaMensagens.tsx`
+
+---
+
+### ✅ Tópico 40 — Fechamento do lote 1
+- **Status**: Concluído
+- **Implementação**: seed de desenvolvimento idempotente (`app:seed` + `PopularChatsExemploService`) populando 8 chats de exemplo (um por cor da paleta `CorChat`) com mensagens, fixados e arquivado para `user@projeto.com`; auditoria confirmando zero consultas ou acesso a banco fora de `src/Repository/`; correção de `.tooling/quality/phpstan.neon` e `JwtMasterCommand` para `make phpstan` passar no nível 6; criação das páginas de documentação de funcionalidades (`CHATS.md` e `MENSAGENS.md`) linkadas no `documentation/README.md`, registro de melhorias pontuais em `documentation/progresso/melhorias/` e sincronização final via `make progresso`. `make lint-all`, `make phpstan`, `npm run type-check`, `npm run build` e `make doctrine-validate` todos verdes.
+- **Arquivos**: `src/Service/Sistema/PopularChatsExemploService.php`, `src/Command/AppSeedCommand.php`, `src/Repository/UsuarioRepository.php`, `src/Repository/ChatRepository.php`, `src/DataObject/Chat/CriarChatDTO.php`, `src/DataObject/Mensagem/CriarMensagemDTO.php`, `.tooling/quality/phpstan.neon`, `src/Command/JwtMasterCommand.php`, `documentation/funcionalidades/CHATS.md`, `documentation/funcionalidades/MENSAGENS.md`, `documentation/README.md`, `documentation/stack/FRONTEND.md`, `documentation/progresso/melhorias/MELHORIAS.md`, `documentation/progresso/melhorias/MELHORIAS_1.md`

@@ -6,6 +6,7 @@ namespace App\Command;
 
 use App\Entity\Usuario;
 use App\Repository\UsuarioRepository;
+use App\Service\Sistema\PopularChatsExemploService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -22,6 +23,7 @@ final class AppSeedCommand extends Command
     public function __construct(
         private readonly UsuarioRepository $usuarioRepository,
         private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly PopularChatsExemploService $popularChatsExemploService,
     ) {
         parent::__construct();
     }
@@ -33,6 +35,7 @@ final class AppSeedCommand extends Command
 
         try {
             $this->criarUsuarios($io);
+            $this->criarChatsExemplo($io);
 
             $io->success('Banco de dados populado com sucesso!');
 
@@ -63,5 +66,24 @@ final class AppSeedCommand extends Command
         $this->usuarioRepository->salvar($user, true);
 
         $io->writeln('   ✓ Criados usuários padrões: admin@projeto.com e user@projeto.com (senha: senha123)');
+    }
+
+    private function criarChatsExemplo(SymfonyStyle $io): void
+    {
+        $usuario = $this->usuarioRepository->buscarPorUsername('user@projeto.com');
+
+        if (null === $usuario) {
+            return;
+        }
+
+        $criados = $this->popularChatsExemploService->executar($usuario);
+
+        if (0 === $criados) {
+            $io->note('Chats de exemplo já existem para user@projeto.com. Pulando...');
+
+            return;
+        }
+
+        $io->writeln(sprintf('   ✓ Criados %d chats de exemplo (um por cor) para user@projeto.com', $criados));
     }
 }

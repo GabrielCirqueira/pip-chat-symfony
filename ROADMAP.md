@@ -50,9 +50,9 @@
 - [x] **35. Tela do chat e lista de mensagens**
 - [x] **36. Composer de mensagem**
 - [x] **37. Ações da mensagem**
-- [ ] **38. Fixar e arquivar no frontend**
-- [ ] **39. Carregamento, vazio e erro**
-- [ ] **40. Fechamento do lote 1**
+- [x] **38. Fixar e arquivar no frontend**
+- [x] **39. Carregamento, vazio e erro**
+- [x] **40. Fechamento do lote 1**
 
 ## Detalhamento
 

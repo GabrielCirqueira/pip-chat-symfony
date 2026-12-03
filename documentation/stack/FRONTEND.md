@@ -43,7 +43,7 @@ web/
 │   ├── auth/             Login, ModalAuth, hooks e types de autenticação
 │   ├── busca/            Busca em chats e mensagens (`/app/busca`)
 │   ├── cadastro/         Página de cadastro
-│   ├── chats/            Início autenticado (`/app`) e tela do chat (`/app/chats/:uuid`)
+│   ├── chats/            Início (`/app`), TelaChat (`/app/chats/:uuid`), types, api, schemas, hooks e components
 │   ├── configuracoes/    Preferências da conta e tema (`/app/configuracoes`)
 │   ├── home/             Landing pública do PipChat
 │   └── not-found/        Página 404
@@ -58,11 +58,11 @@ web/
 │   └── AppContainer.tsx  Container responsivo de conteúdo
 ├── routes/               RotaProtegida.tsx
 ├── shared/
-│   ├── ui/toaster.tsx    toaster.create + toast.success / toast.danger
+│   ├── ui/toaster.tsx    toaster.create + toast.success / toast.danger / toast.desfazer
 │   ├── ui/chart.tsx      wrappers Recharts
-│   ├── hooks/            useDebounce, useMountEffect, useMediaQuery, useFiltrosUrl
-│   ├── components/       ErrorBoundary, DialogOuDrawer
-│   └── utils/            lazyWithRetry, animacoes, formatadores
+│   ├── hooks/            useDebounce, useMountEffect, useMediaQuery, useFiltrosUrl, useRolagemHistorico, useRascunhoLocal, useSEO
+│   ├── components/       ErrorBoundary, DialogOuDrawer, estado/ (EstadoErroRede, EstadoVazio)
+│   └── utils/            lazyWithRetry, animacoes, corDoChat, formatadores
 └── stores/useAuthStore.ts Estado de autenticação (Zustand + localStorage)
 ```
 

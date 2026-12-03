@@ -36,6 +36,16 @@ export async function excluirChat(uuid: string): Promise<void> {
   await api.delete(`/api/v1/chats/${uuid}`)
 }
 
+export async function alternarFixacaoChat(uuid: string): Promise<Chat> {
+  const { data } = await api.patch<RespostaApi<Chat>>(`/api/v1/chats/${uuid}/fixar`)
+  return data.data
+}
+
+export async function alternarArquivamentoChat(uuid: string): Promise<Chat> {
+  const { data } = await api.patch<RespostaApi<Chat>>(`/api/v1/chats/${uuid}/arquivar`)
+  return data.data
+}
+
 export async function listarMensagens(
   chatUuid: string,
   antesDe: string | null = null,
@@ -77,4 +87,14 @@ export async function editarMensagem(
 
 export async function excluirMensagem(chatUuid: string, mensagemUuid: string): Promise<void> {
   await api.delete(`/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`)
+}
+
+export async function alternarFixacaoMensagem(
+  chatUuid: string,
+  mensagemUuid: string
+): Promise<Mensagem> {
+  const { data } = await api.patch<RespostaApi<Mensagem>>(
+    `/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}/fixar`
+  )
+  return data.data
 }

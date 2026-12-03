@@ -8,6 +8,7 @@ IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
 | :--- | :--- |
 | [guias/](guias/) | Como o time (e a IA) deve escrever código: pastas, nomenclatura, UI, nova funcionalidade |
 | [stack/](stack/) | Como o produto funciona hoje: frontend, backend, auth, testes, mensageria |
+| [funcionalidades/](funcionalidades/) | Especificação viva de cada funcionalidade entregue (Chats, Mensagens) |
 | [ops/](ops/) | Como operar o repositório: Docker, deploy, Makefile, CLI, lint |
 | [referencia/](referencia/) | Visão global, árvore de pastas e padrões de arquitetura |
 | [progresso/](progresso/) | Roadmap, índice de tópicos e melhorias pontuais |
@@ -30,6 +31,13 @@ IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
 | [stack/BACKEND.md](stack/BACKEND.md) | Symfony, DefaultController, services, DTOs |
 | [stack/AUTH.md](stack/AUTH.md) | JWT, refresh, fluxo de login |
 | [stack/MESSENGER.md](stack/MESSENGER.md) | Filas (módulo `async`) |
+
+## Funcionalidades
+
+| Arquivo | Quando abrir |
+| :--- | :--- |
+| [funcionalidades/CHATS.md](funcionalidades/CHATS.md) | Regras, endpoints e telas de chats (cores, emojis, fixar, arquivar, seed) |
+| [funcionalidades/MENSAGENS.md](funcionalidades/MENSAGENS.md) | Regras, cursor `antesDe`, composer, rascunho e ações de mensagens |
 
 ## Ops
 
