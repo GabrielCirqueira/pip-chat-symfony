@@ -53,8 +53,8 @@
 | 40 | Fechamento do lote 1 | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 41 | Markdown nas mensagens | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 42 | Editor com barra de formatação | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 43 | Checklists interativos | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
-| 44 | Etiquetas no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 43 | Checklists interativos | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
+| 44 | Etiquetas no backend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 45 | Etiquetas no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 46 | API de busca global | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 47 | Tela de busca com destaque | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

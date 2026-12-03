@@ -28,6 +28,7 @@ interface ListaMensagensProps {
   aoEditarMensagem?: (mensagemUuid: string, conteudo: string) => void
   aoExcluirMensagem?: (mensagem: Mensagem) => void
   aoAlternarFixacaoMensagem?: (mensagemUuid: string) => void
+  aoAlternarChecklistMensagem?: (mensagemUuid: string, indice: number) => void
 }
 
 const ESQUELETOS_MENSAGENS = [1, 2, 3, 4, 5]
@@ -44,6 +45,7 @@ export function ListaMensagens({
   aoEditarMensagem,
   aoExcluirMensagem,
   aoAlternarFixacaoMensagem,
+  aoAlternarChecklistMensagem,
 }: ListaMensagensProps) {
   const primeiroItemUuid = mensagens[0]?.uuid
   const ultimoItemUuid = mensagens[mensagens.length - 1]?.uuid
@@ -178,6 +180,7 @@ export function ListaMensagens({
                   aoEditar={aoEditarMensagem}
                   aoExcluir={aoExcluirMensagem}
                   aoAlternarFixacao={aoAlternarFixacaoMensagem}
+                  aoAlternarChecklist={aoAlternarChecklistMensagem}
                 />
               </Fragment>
             )

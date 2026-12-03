@@ -35,8 +35,8 @@
 
 - [x] **41. Markdown nas mensagens**
 - [x] **42. Editor com barra de formatação**
-- [ ] **43. Checklists interativos**
-- [ ] **44. Etiquetas no backend**
+- [x] **43. Checklists interativos**
+- [x] **44. Etiquetas no backend**
 - [ ] **45. Etiquetas no frontend**
 - [ ] **46. API de busca global**
 - [ ] **47. Tela de busca com destaque**

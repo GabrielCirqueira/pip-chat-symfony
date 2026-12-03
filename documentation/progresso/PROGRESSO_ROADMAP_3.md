@@ -18,11 +18,19 @@
 
 ---
 
-### ⏳ Tópico 43 — Checklists interativos
-- **Status**: Pendente
+### ✅ Tópico 43 — Checklists interativos
+- **Status**: Concluído
+- **Implementação**: Domain Service puro `AlternarItemChecklistDomainService` em `src/Domain/Mensagem/` alternando o N-ésimo item `- [ ]` / `- [x]` ignorando blocos de código cercados; DTO `AlternarChecklistDTO`, Service `AlternarChecklistMensagemService` e endpoint `PATCH /api/v1/mensagens/{uuid}/checklist` (verificando dono via `Chat::isPertenceAoUsuario`). No frontend, `ConteudoMarkdown` renderiza checkboxes Chakra interativos indexados e `useAlternarChecklistMensagem` aplica atualização otimista com rollback em caso de erro.
+- **Arquivos**: `src/Domain/Mensagem/AlternarItemChecklistDomainService.php`, `src/DataObject/Mensagem/AlternarChecklistDTO.php`, `src/Service/Mensagem/AlternarChecklistMensagemService.php`, `src/Feature/Mensagem/MensagemFeature.php`, `src/Controller/Mensagem/MensagemController.php`, `src/Entity/Chat.php`, `src/Entity/Mensagem.php`, `src/Exception/Mensagem/MensagemException.php`, `web/shared/components/markdown/ConteudoMarkdown.tsx`, `web/features/chats/markdownEditorUtils.ts`, `web/features/chats/api.ts`, `web/features/chats/hooks/useAlternarChecklistMensagem.ts`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/components/ListaMensagens.tsx`, `web/features/chats/TelaChat.tsx`
 
-### ⏳ Tópico 44 — Etiquetas no backend
-- **Status**: Pendente
+---
+
+### ✅ Tópico 44 — Etiquetas no backend
+- **Status**: Concluído
+- **Implementação**: entidade `Etiqueta` (UUID v7, dono, nome normalizado em minúsculas, índice único `(dono_id, nome)` e relação N:N `mensagem_etiqueta` com `ON DELETE CASCADE`), migration gerada via `make doctrine-diff` (`Version20261203195214`). Domain Service puro `ExtrairEtiquetasDomainService` em `src/Domain/Etiqueta/` extraindo `#nome` seguido de letra e ignorando títulos markdown, números, código e URLs. Sincronização automática via `SincronizarEtiquetasMensagemService` ao criar e editar mensagens, hidratação em lote sem N+1 no `MensagemRepository`, `etiquetas` no `MensagemSerializer` e endpoint `GET /api/v1/etiquetas` (`EtiquetaController`, `ListarEtiquetasService`, `EtiquetaSerializer`).
+- **Arquivos**: `src/Entity/Etiqueta.php`, `src/Entity/Mensagem.php`, `src/Domain/Etiqueta/ExtrairEtiquetasDomainService.php`, `src/Exception/Etiqueta/EtiquetaException.php`, `src/DataObject/Etiqueta/CriarEtiquetaDTO.php`, `src/DataObject/Etiqueta/ResumoEtiquetaDTO.php`, `src/Repository/EtiquetaRepository.php`, `src/Repository/MensagemRepository.php`, `src/Service/Etiqueta/SincronizarEtiquetasMensagemService.php`, `src/Service/Etiqueta/ListarEtiquetasService.php`, `src/Serializer/Etiqueta/EtiquetaSerializer.php`, `src/Serializer/Mensagem/MensagemSerializer.php`, `src/Controller/Etiqueta/EtiquetaController.php`, `src/Service/Mensagem/CriarMensagemService.php`, `src/Service/Mensagem/EditarMensagemService.php`, `migrations/Version20261203195214.php`, `documentation/stack/BACKEND.md`
+
+---
 
 ### ⏳ Tópico 45 — Etiquetas no frontend
 - **Status**: Pendente

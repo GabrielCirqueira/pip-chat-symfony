@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm'
 
 interface ConteudoMarkdownProps {
   conteudo: string
+  aoAlternarChecklist?: (indice: number) => void
 }
 
 const PLUGINS_REMARK = [remarkGfm, remarkBreaks]
@@ -223,10 +224,42 @@ const COMPONENTES_MARKDOWN: Components = {
 
 export const ConteudoMarkdown = memo(function ConteudoMarkdown({
   conteudo,
+  aoAlternarChecklist,
 }: ConteudoMarkdownProps) {
+  let indiceChecklist = 0
+
+  const componentes: Components = aoAlternarChecklist
+    ? {
+        ...COMPONENTES_MARKDOWN,
+        input: ({ type, checked }) => {
+          if (type !== 'checkbox') return null
+          const indiceItem = indiceChecklist
+          indiceChecklist += 1
+
+          return (
+            <Checkbox.Root
+              checked={Boolean(checked)}
+              onCheckedChange={() => aoAlternarChecklist(indiceItem)}
+              size="sm"
+              colorPalette="brand"
+              cursor="pointer"
+              mt="0.5"
+              flexShrink={0}
+              aria-label={`Marcar ou desmarcar item ${indiceItem + 1} do checklist`}
+            >
+              <Checkbox.HiddenInput />
+              <Checkbox.Control>
+                <Checkbox.Indicator />
+              </Checkbox.Control>
+            </Checkbox.Root>
+          )
+        },
+      }
+    : COMPONENTES_MARKDOWN
+
   return (
     <Box>
-      <ReactMarkdown remarkPlugins={PLUGINS_REMARK} components={COMPONENTES_MARKDOWN}>
+      <ReactMarkdown remarkPlugins={PLUGINS_REMARK} components={componentes}>
         {conteudo}
       </ReactMarkdown>
     </Box>

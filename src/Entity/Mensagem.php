@@ -7,6 +7,8 @@ namespace App\Entity;
 use App\DataObject\Mensagem\CriarMensagemDTO;
 use App\Exception\Mensagem\MensagemException;
 use App\Repository\MensagemRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
@@ -48,9 +50,19 @@ class Mensagem
     #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $atualizadoEm;
 
+    /** @var Collection<int, Etiqueta> */
+    #[ORM\ManyToMany(targetEntity: Etiqueta::class, inversedBy: 'mensagens', cascade: ['persist'])]
+    #[ORM\JoinTable(
+        name: 'mensagem_etiqueta',
+        joinColumns: [new ORM\JoinColumn(name: 'mensagem_id', referencedColumnName: 'uuid', onDelete: 'CASCADE')],
+        inverseJoinColumns: [new ORM\JoinColumn(name: 'etiqueta_id', referencedColumnName: 'uuid', onDelete: 'CASCADE')],
+    )]
+    private Collection $etiquetas;
+
     public function __construct(Chat $chat, string $conteudo, ?string $idOrigem = null)
     {
         $this->chat = $chat;
+        $this->etiquetas = new ArrayCollection();
         $this->setConteudo($conteudo);
         $this->setIdOrigem($idOrigem);
         $this->criadoEm = new \DateTimeImmutable();
@@ -119,6 +131,32 @@ class Mensagem
         return $this->atualizadoEm;
     }
 
+    /** @return Collection<int, Etiqueta> */
+    public function etiquetas(): Collection
+    {
+        return $this->etiquetas;
+    }
+
+    /**
+     * @param list<Etiqueta> $etiquetas
+     */
+    public function sincronizarEtiquetas(array $etiquetas): self
+    {
+        foreach ($this->etiquetas->toArray() as $existente) {
+            if (!in_array($existente, $etiquetas, true)) {
+                $this->etiquetas->removeElement($existente);
+            }
+        }
+
+        foreach ($etiquetas as $etiqueta) {
+            if (!$this->etiquetas->contains($etiqueta)) {
+                $this->etiquetas->add($etiqueta);
+            }
+        }
+
+        return $this;
+    }
+
     public function vincularChat(Chat $chat): self
     {
         $this->chat = $chat;
@@ -160,6 +198,11 @@ class Mensagem
         $this->marcarEditada();
 
         return $this;
+    }
+
+    public function aplicarConteudoChecklist(string $conteudo): self
+    {
+        return $this->setConteudo($conteudo);
     }
 
     public function alternarFixacao(): self

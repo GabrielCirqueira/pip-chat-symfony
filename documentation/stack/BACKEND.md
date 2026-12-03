@@ -110,6 +110,8 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `PUT` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}` | Edita `conteudo` e preenche `editadaEm` |
 | `DELETE` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}` | Remove a mensagem pelo Aggregate Root `Chat` (`204 No Content`) |
 | `PATCH` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}/fixar` | Alterna fixação da mensagem (`alternarFixacao`) e devolve a mensagem atualizada |
+| `PATCH` | `/api/v1/mensagens/{uuid}/checklist` | Alterna o N-ésimo item `- [ ]` / `- [x]` pelo índice (`AlternarChecklistDTO`) |
+| `GET` | `/api/v1/etiquetas` | Lista etiquetas do usuário com contagem de mensagens associadas |
 
 **Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
 

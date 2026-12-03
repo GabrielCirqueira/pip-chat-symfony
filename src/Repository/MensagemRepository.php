@@ -130,7 +130,37 @@ class MensagemRepository extends ServiceEntityRepository
                 ->setParameter('uuid', $antesDe, UuidType::NAME);
         }
 
-        return $qb->getQuery()->getResult();
+        /** @var list<Mensagem> $mensagens */
+        $mensagens = $qb->getQuery()->getResult();
+        $this->hidratarEtiquetas($mensagens);
+
+        return $mensagens;
+    }
+
+    /**
+     * @param list<Mensagem> $mensagens
+     */
+    private function hidratarEtiquetas(array $mensagens): void
+    {
+        $uuids = [];
+        foreach ($mensagens as $mensagem) {
+            $uuid = $mensagem->uuid();
+            if (null !== $uuid) {
+                $uuids[] = $uuid->toBinary();
+            }
+        }
+
+        if ([] === $uuids) {
+            return;
+        }
+
+        $this->createQueryBuilder('m')
+            ->select('m', 'e')
+            ->leftJoin('m.etiquetas', 'e')
+            ->andWhere('m.uuid IN (:uuids)')
+            ->setParameter('uuids', $uuids, ArrayParameterType::BINARY)
+            ->getQuery()
+            ->getResult();
     }
 
     /**

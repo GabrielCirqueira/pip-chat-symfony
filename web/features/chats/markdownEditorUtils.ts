@@ -158,3 +158,50 @@ export function aplicarFormatacaoMarkdown(
       return inserirLink(texto, inicio, fim)
   }
 }
+
+const PADRAO_CERCA_CODIGO = /^\s*(```|~~~)/
+const PADRAO_ITEM_CHECKLIST = /^(\s*(?:[-*+]|\d+[.)])\s+\[)([ xX])(\](?:\s|$))/
+
+/**
+ * Alterna o N-ésimo item de checklist (`- [ ]` <-> `- [x]`) ignorando blocos de código.
+ */
+export function alternarItemChecklistMarkdown(conteudo: string, indice: number): string {
+  if (indice < 0) return conteudo
+
+  const linhas = conteudo.split('\n')
+  let dentroBloco = false
+  let marcadorBloco = ''
+  let indiceAtual = 0
+
+  for (let i = 0; i < linhas.length; i += 1) {
+    const linha = linhas[i] ?? ''
+    const capturaCerca = linha.match(PADRAO_CERCA_CODIGO)
+
+    if (capturaCerca) {
+      const cerca = capturaCerca[1] ?? ''
+      if (!dentroBloco) {
+        dentroBloco = true
+        marcadorBloco = cerca
+      } else if (linha.trimStart().startsWith(marcadorBloco)) {
+        dentroBloco = false
+        marcadorBloco = ''
+      }
+      continue
+    }
+
+    if (dentroBloco) continue
+
+    const captura = linha.match(PADRAO_ITEM_CHECKLIST)
+    if (!captura) continue
+
+    if (indiceAtual === indice) {
+      const proximoEstado = captura[2] === ' ' ? 'x' : ' '
+      linhas[i] = linha.replace(PADRAO_ITEM_CHECKLIST, `$1${proximoEstado}$3`)
+      break
+    }
+
+    indiceAtual += 1
+  }
+
+  return linhas.join('\n')
+}

@@ -24,6 +24,7 @@ import { FormularioChatModal } from './components/FormularioChatModal'
 import { ListaMensagens } from './components/ListaMensagens'
 import {
   useAlternarArquivamentoChat,
+  useAlternarChecklistMensagem,
   useAlternarFixacaoChat,
   useAlternarFixacaoMensagem,
   useChat,
@@ -64,6 +65,7 @@ export function Component() {
   const alternarArquivamentoChat = useAlternarArquivamentoChat()
   const editarMensagem = useEditarMensagem(chat?.uuid ?? '')
   const alternarFixacaoMensagem = useAlternarFixacaoMensagem(chat?.uuid ?? '')
+  const alternarChecklistMensagem = useAlternarChecklistMensagem(chat?.uuid ?? '')
   const { excluir: excluirMensagemComDesfazer } = useExcluirMensagemComDesfazer(chat?.uuid ?? '')
 
   useSEO({
@@ -113,6 +115,13 @@ export function Component() {
       alternarFixacaoMensagem.mutate(mensagemUuid)
     },
     [alternarFixacaoMensagem]
+  )
+
+  const aoAlternarChecklistMensagem = useCallback(
+    (mensagemUuid: string, indice: number) => {
+      alternarChecklistMensagem.mutate({ mensagemUuid, indice })
+    },
+    [alternarChecklistMensagem]
   )
 
   const aoIrParaMensagemFixada = useCallback(
@@ -231,6 +240,7 @@ export function Component() {
             aoEditarMensagem={aoEditarMensagem}
             aoExcluirMensagem={excluirMensagemComDesfazer}
             aoAlternarFixacaoMensagem={aoAlternarFixacaoMensagem}
+            aoAlternarChecklistMensagem={aoAlternarChecklistMensagem}
           />
         )}
       </ErrorBoundary>

@@ -98,3 +98,14 @@ export async function alternarFixacaoMensagem(
   )
   return data.data
 }
+
+export async function alternarChecklistMensagem(
+  mensagemUuid: string,
+  indice: number
+): Promise<Mensagem> {
+  const { data } = await api.patch<RespostaApi<Mensagem>>(
+    `/api/v1/mensagens/${mensagemUuid}/checklist`,
+    { indice }
+  )
+  return data.data
+}

@@ -1,5 +1,6 @@
 export { chavesChats } from './chavesChats'
 export { useAlternarArquivamentoChat } from './useAlternarArquivamentoChat'
+export { useAlternarChecklistMensagem } from './useAlternarChecklistMensagem'
 export { useAlternarFixacaoChat } from './useAlternarFixacaoChat'
 export { useAlternarFixacaoMensagem } from './useAlternarFixacaoMensagem'
 export { useChat } from './useChat'

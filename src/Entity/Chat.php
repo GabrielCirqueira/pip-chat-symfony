@@ -125,6 +125,11 @@ class Chat
         return null !== $this->arquivadoEm;
     }
 
+    public function isPertenceAoUsuario(Usuario $usuario): bool
+    {
+        return $this->dono->getId() === $usuario->getId();
+    }
+
     public function ultimaAtividadeEm(): \DateTimeImmutable
     {
         return $this->ultimaAtividadeEm;

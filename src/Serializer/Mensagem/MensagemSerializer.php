@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Serializer\Mensagem;
 
 use App\DataObject\Mensagem\ResultadoCursorMensagensDTO;
+use App\Entity\Etiqueta;
 use App\Entity\Mensagem;
 
 final class MensagemSerializer
@@ -24,6 +25,13 @@ final class MensagemSerializer
             'criadoEm' => $mensagem->criadoEm()->format(\DateTimeInterface::ATOM),
             'atualizadoEm' => $mensagem->atualizadoEm()->format(\DateTimeInterface::ATOM),
             'idOrigem' => $mensagem->idOrigem(),
+            'etiquetas' => array_values(array_map(
+                static fn (Etiqueta $etiqueta): array => [
+                    'uuid' => (string) $etiqueta->uuid(),
+                    'nome' => $etiqueta->nome(),
+                ],
+                $mensagem->etiquetas()->toArray(),
+            )),
         ];
     }
 

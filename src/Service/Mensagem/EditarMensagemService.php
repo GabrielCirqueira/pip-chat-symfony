@@ -11,6 +11,7 @@ use App\Exception\Chat\ChatException;
 use App\Exception\Mensagem\MensagemException;
 use App\Repository\ChatRepository;
 use App\Repository\MensagemRepository;
+use App\Service\Etiqueta\SincronizarEtiquetasMensagemService;
 use Symfony\Component\Uid\Uuid;
 
 final readonly class EditarMensagemService
@@ -18,6 +19,7 @@ final readonly class EditarMensagemService
     public function __construct(
         private ChatRepository $chatRepository,
         private MensagemRepository $mensagemRepository,
+        private SincronizarEtiquetasMensagemService $sincronizarEtiquetas,
     ) {
     }
 
@@ -44,6 +46,7 @@ final readonly class EditarMensagemService
         }
 
         $mensagem->editarConteudo($dto->conteudo());
+        $this->sincronizarEtiquetas->executar($dono, $mensagem);
         $this->chatRepository->salvar($chat);
 
         return $mensagem;

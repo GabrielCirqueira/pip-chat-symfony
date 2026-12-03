@@ -16,6 +16,7 @@ interface ItemMensagemProps {
   aoEditar?: (mensagemUuid: string, conteudo: string) => void
   aoExcluir?: (mensagem: Mensagem) => void
   aoAlternarFixacao?: (mensagemUuid: string) => void
+  aoAlternarChecklist?: (mensagemUuid: string, indice: number) => void
 }
 
 export const ItemMensagem = memo(function ItemMensagem({
@@ -25,6 +26,7 @@ export const ItemMensagem = memo(function ItemMensagem({
   aoEditar,
   aoExcluir,
   aoAlternarFixacao,
+  aoAlternarChecklist,
 }: ItemMensagemProps) {
   const tokens = corDoChat(corChat)
   const [editando, setEditando] = useState(false)
@@ -124,7 +126,14 @@ export const ItemMensagem = memo(function ItemMensagem({
           />
         ) : (
           <>
-            <ConteudoMarkdown conteudo={mensagem.conteudo} />
+            <ConteudoMarkdown
+              conteudo={mensagem.conteudo}
+              aoAlternarChecklist={
+                !temporaria && aoAlternarChecklist
+                  ? (indice) => aoAlternarChecklist(mensagem.uuid, indice)
+                  : undefined
+              }
+            />
 
             <HStack justify="space-between" align="center" gap="2">
               <HStack
