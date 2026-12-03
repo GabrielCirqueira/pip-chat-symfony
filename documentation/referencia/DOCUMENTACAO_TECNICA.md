@@ -693,6 +693,22 @@ class Usuario
 }
 ```
 
+### Modelo de dados do núcleo (Chats e Mensagens)
+
+`Chat` é a raiz do domínio. Cada chat pertence a um `Usuario`, tem uma cor do Enum `CorChat`, um emoji, título e o instante da última atividade. `arquivadoEm` nulo significa chat ativo; `fixado` é um booleano independente do arquivamento. `idOrigem` guarda o identificador externo usado em importações e é opcional.
+
+`Mensagem` pertence a um `Chat`, tem conteúdo em texto longo, `fixada`, `editadaEm` opcional e `idOrigem` opcional. As mensagens nunca são persistidas pelo `MensagemRepository`: o `Chat` é o Aggregate Root e expõe `adicionarMensagem()` e `removerMensagem()`. O mapeamento usa `cascade: ['persist', 'remove']` e `orphanRemoval: true`, então salvar ou remover o chat leva as mensagens junto.
+
+| Tabela | Índice | Motivo |
+| :--- | :--- | :--- |
+| `chat` | `(dono_id, fixado, ultima_atividade_em)` | Listagem do dono com fixados primeiro e atividade recente |
+| `chat` | `(dono_id, arquivado_em)` | Filtro de ativos e arquivados |
+| `chat` | único `(dono_id, id_origem)` | Impede importar o mesmo chat duas vezes para o mesmo dono |
+| `mensagem` | `(chat_id, criado_em, uuid)` | Leitura paginada por cursor e ordenação cronológica |
+| `mensagem` | único `(chat_id, id_origem)` | Impede importar a mesma mensagem duas vezes no chat |
+
+Como `idOrigem` é anulável, o índice único aceita vários registros sem origem; a unicidade só vale quando o valor existe. A paginação de mensagens usa `antesDe` (UUID da mensagem mais antiga já carregada), ordena por `criadoEm DESC` e usa `uuid DESC` como desempate, sem `OFFSET`.
+
 ### Workflow de Migrations
 
 ```bash
@@ -711,7 +727,7 @@ make migrate
 make rollback
 ```
 
-As migrations ficam em `migrations/` no formato `VersionYYYYMMDDHHiiss.php`.
+As migrations ficam em `migrations/` no formato `VersionYYYYMMDDHHiiss.php`. A tabela `messenger_messages` fica fora da comparação do Doctrine via `dbal.schema_filter` em `config/packages/doctrine.yaml`, porque é gerenciada pelo Messenger e não por uma entidade mapeada.
 
 ### Paginação
 

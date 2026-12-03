@@ -38,8 +38,8 @@
 - [x] **23. Cores dos chats na paleta**
 - [x] **24. Enums do domínio e exceções de contexto**
 - [x] **25. Resolver o usuário autenticado**
-- [ ] **26. Entidade Chat, migration e repository**
-- [ ] **27. Entidade Mensagem, migration e repository**
+- [x] **26. Entidade Chat, migration e repository**
+- [x] **27. Entidade Mensagem, migration e repository**
 - [ ] **28. API de chats**
 - [ ] **29. API de mensagens**
 - [ ] **30. Fixar e arquivar no backend**

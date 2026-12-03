@@ -39,11 +39,19 @@
 
 ---
 
-### ⏳ Tópico 26 — Entidade Chat, migration e repository
-- **Status**: Pendente
+### ✅ Tópico 26 — Entidade Chat, migration e repository
+- **Status**: Concluído
+- **Implementação**: entidade `Chat` com UUID v7, dono, título, cor (`CorChat`), emoji, `fixado`, `arquivadoEm`, `ultimaAtividadeEm`, datas e `idOrigem` opcional; índices por dono/fixação/atividade, por dono/arquivamento e único por dono/origem. `fromDTO` usa `CriarChatDTO`. `ChatRepository` busca por UUID e por UUID + dono, lista com paginação, ordenação e filtro de arquivados, além de `salvar` e `remover`. `Usuario` ganhou a coleção inversa `chats`. `symfony/uid` foi adicionado para o tipo `uuid` do Doctrine.
+- **Arquivos**: `src/Entity/Chat.php`, `src/Entity/Usuario.php`, `src/DataObject/Chat/CriarChatDTO.php`, `src/Repository/ChatRepository.php`, `src/Exception/Chat/ChatException.php`, `migrations/Version20261203183755.php`, `composer.json`
 
-### ⏳ Tópico 27 — Entidade Mensagem, migration e repository
-- **Status**: Pendente
+---
+
+### ✅ Tópico 27 — Entidade Mensagem, migration e repository
+- **Status**: Concluído
+- **Implementação**: entidade `Mensagem` com UUID v7, chat, conteúdo em texto longo, `fixada`, `editadaEm`, `idOrigem` opcional e datas; índice por chat/data/UUID e único por chat/origem. `Chat` virou Aggregate Root com `adicionarMensagem` e `removerMensagem`, cascade persist/remove e `orphanRemoval`. `MensagemRepository` só lê: busca por UUID e listagem por cursor `antesDe`, ordenada por `criadoEm` e `uuid`. Migration gerada por `make doctrine-diff`, revisada para não derrubar a tabela do Messenger.
+- **Arquivos**: `src/Entity/Mensagem.php`, `src/Entity/Chat.php`, `src/DataObject/Mensagem/CriarMensagemDTO.php`, `src/Repository/MensagemRepository.php`, `migrations/Version20261203183755.php`, `documentation/referencia/DOCUMENTACAO_TECNICA.md`, `documentation/stack/BACKEND.md`
+
+---
 
 ### ⏳ Tópico 28 — API de chats
 - **Status**: Pendente

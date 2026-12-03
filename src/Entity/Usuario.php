@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\UsuarioRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -28,6 +30,7 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'string')]
     private string $password;
 
+    /** @var list<string> */
     #[ORM\Column(type: 'json')]
     private array $roles = [];
 
@@ -37,11 +40,16 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $atualizadoEm;
 
+    /** @var Collection<int, Chat> */
+    #[ORM\OneToMany(mappedBy: 'dono', targetEntity: Chat::class)]
+    private Collection $chats;
+
     public function __construct(string $nomeCompleto, string $username)
     {
         $this->nomeCompleto = $nomeCompleto;
         $this->username = $username;
         $this->password = '';
+        $this->chats = new ArrayCollection();
         $this->criadoEm = new \DateTimeImmutable();
         $this->atualizadoEm = new \DateTimeImmutable();
     }
@@ -125,5 +133,11 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
     public function getAtualizadoEm(): \DateTimeImmutable
     {
         return $this->atualizadoEm;
+    }
+
+    /** @return Collection<int, Chat> */
+    public function chats(): Collection
+    {
+        return $this->chats;
     }
 }

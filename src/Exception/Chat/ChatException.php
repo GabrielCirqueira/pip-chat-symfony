@@ -25,4 +25,14 @@ final class ChatException extends \DomainException
     {
         return new self('O título do chat é inválido.', 422);
     }
+
+    public static function emojiInvalido(): self
+    {
+        return new self('O emoji do chat é inválido.', 422);
+    }
+
+    public static function idOrigemInvalido(): self
+    {
+        return new self('O identificador de origem do chat é inválido.', 422);
+    }
 }

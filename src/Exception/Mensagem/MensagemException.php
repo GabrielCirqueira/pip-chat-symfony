@@ -25,4 +25,9 @@ final class MensagemException extends \DomainException
     {
         return new self(sprintf('O conteúdo da mensagem deve ter no máximo %d caracteres.', $limite), 422);
     }
+
+    public static function idOrigemInvalido(): self
+    {
+        return new self('O identificador de origem da mensagem é inválido.', 422);
+    }
 }

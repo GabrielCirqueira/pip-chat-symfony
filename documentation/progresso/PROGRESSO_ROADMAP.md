@@ -35,8 +35,8 @@
 | 23 | Cores dos chats na paleta | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 24 | Enums do domínio e exceções de contexto | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 25 | Resolver o usuário autenticado | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 26 | Entidade Chat, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
-| 27 | Entidade Mensagem, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 26 | Entidade Chat, migration e repository | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 27 | Entidade Mensagem, migration e repository | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 28 | API de chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 29 | API de mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 30 | Fixar e arquivar no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |

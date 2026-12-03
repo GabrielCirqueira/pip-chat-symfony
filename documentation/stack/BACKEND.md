@@ -28,7 +28,7 @@ src/
 ??? Command/        CLI: AppSeedCommand, CronHeartbeatCommand, JwtMasterCommand
 ??? Controller/     Common/DefaultController · Sistema/ · {Contexto}/
 ??? DataObject/     DTOs de entrada tipados (validados por atributos Symfony)
-??? Entity/         Entidades Doctrine (Usuario, RefreshToken)
+??? Entity/         Entidades Doctrine (Usuario, RefreshToken, Chat, Mensagem)
 ??? Enum/           Enums PHP 8.1+
 ??? EventListener/  Listeners + Event/ (fatos de domínio)
 ??? Exception/      HTTP/ClienteHTTPException · {Contexto}/
@@ -43,6 +43,16 @@ src/
 
 > Se o módulo `async` estiver ativo, o setup adiciona:
 > `src/Message/`, `src/MessageHandler/`, `src/Schedule/`
+
+## Entidades do núcleo
+
+`Chat` e `Mensagem` seguem as regras gerais de entidade: PK em UUID v7 com `doctrine.uuid_generator`, getters sem prefixo `get`, setters com `set` retornando `self`, `fromDTO` e `#[ORM\PreUpdate]` para `atualizadoEm`.
+
+- `Chat` guarda `dono`, `titulo`, `cor` (`CorChat`), `emoji`, `fixado`, `arquivadoEm`, `ultimaAtividadeEm`, `criadoEm`, `atualizadoEm` e `idOrigem` opcional. Os predicados `isFixado()` e `isArquivado()` escondem a checagem de estado.
+- `Mensagem` guarda `chat`, `conteudo`, `fixada`, `editadaEm`, `idOrigem` opcional, `criadoEm` e `atualizadoEm`.
+- `Chat` é Aggregate Root: mensagens entram por `adicionarMensagem()` e saem por `removerMensagem()`. `MensagemRepository` só lê; persistência e remoção passam por `ChatRepository`.
+- `idOrigem` é o identificador de importação. O índice único é composto com o dono (no chat) ou com o chat (na mensagem), e valores nulos não colidem.
+- A listagem de chats usa paginação por página; a de mensagens usa cursor `antesDe` por UUID, ordenado por `criadoEm` e `uuid`.
 
 ## `DefaultController`
 
