@@ -33,8 +33,8 @@
 | 21 | Limpeza do template e marca PipChat | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 22 | Paleta e tema PipChat claro e escuro | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 23 | Cores dos chats na paleta | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 24 | Enums do domínio e exceções de contexto | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
-| 25 | Resolver o usuário autenticado | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 24 | Enums do domínio e exceções de contexto | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 25 | Resolver o usuário autenticado | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 26 | Entidade Chat, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 27 | Entidade Mensagem, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 28 | API de chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |

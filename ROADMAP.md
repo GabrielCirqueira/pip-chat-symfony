@@ -36,8 +36,8 @@
 - [x] **21. Limpeza do template e marca PipChat**
 - [x] **22. Paleta e tema PipChat claro e escuro**
 - [x] **23. Cores dos chats na paleta**
-- [ ] **24. Enums do domínio e exceções de contexto**
-- [ ] **25. Resolver o usuário autenticado**
+- [x] **24. Enums do domínio e exceções de contexto**
+- [x] **25. Resolver o usuário autenticado**
 - [ ] **26. Entidade Chat, migration e repository**
 - [ ] **27. Entidade Mensagem, migration e repository**
 - [ ] **28. API de chats**

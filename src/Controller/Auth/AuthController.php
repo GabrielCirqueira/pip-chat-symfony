@@ -7,6 +7,7 @@ namespace App\Controller\Auth;
 use App\Controller\Common\DefaultController;
 use App\Entity\Usuario;
 use App\Repository\UsuarioRepository;
+use App\Service\Auth\ResolverUsuarioPorTokenService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -21,6 +22,7 @@ final class AuthController extends DefaultController
         private readonly UsuarioRepository $usuarioRepository,
         private readonly UserPasswordHasherInterface $hasher,
         private readonly ValidatorInterface $validator,
+        private readonly ResolverUsuarioPorTokenService $resolverUsuario,
     ) {
     }
 
@@ -54,8 +56,7 @@ final class AuthController extends DefaultController
     #[Route('/me', name: 'me', methods: ['GET'])]
     public function me(): Response
     {
-        /** @var Usuario $usuario */
-        $usuario = $this->getUser();
+        $usuario = $this->resolverUsuario->executar();
 
         return $this->success([
             'id' => $usuario->getId(),

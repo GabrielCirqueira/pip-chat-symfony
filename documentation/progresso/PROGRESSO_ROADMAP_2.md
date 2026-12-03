@@ -25,11 +25,19 @@
 
 ---
 
-### ⏳ Tópico 24 — Enums do domínio e exceções de contexto
-- **Status**: Pendente
+### ✅ Tópico 24 — Enums do domínio e exceções de contexto
+- **Status**: Concluído
+- **Implementação**: `CorChat` com as oito cores da paleta (`ardosia`, `azul`, `verde`, `amarelo`, `laranja`, `vermelho`, `rosa`, `roxo`) e `OrdenacaoChat` com `atividade`, `criacao` e `alfabetica`. Exceções de contexto `ChatException` (404, 409, 422), `MensagemException` (404, 409, 422) e `AuthException` (401), todas com factories estáticos, mensagem em frase completa e status HTTP no código.
+- **Arquivos**: `src/Enum/CorChat.php`, `src/Enum/OrdenacaoChat.php`, `src/Exception/Chat/ChatException.php`, `src/Exception/Mensagem/MensagemException.php`, `src/Exception/Auth/AuthException.php`
 
-### ⏳ Tópico 25 — Resolver o usuário autenticado
-- **Status**: Pendente
+---
+
+### ✅ Tópico 25 — Resolver o usuário autenticado
+- **Status**: Concluído
+- **Implementação**: `ResolverUsuarioPorTokenService` em `src/Service/Auth/` lê o usuário do token via `Security`, garante que é um `Usuario` e lança `AuthException::usuarioNaoAutenticado()` (401) quando não há autenticação. O `AuthController::me` passou a usar o serviço.
+- **Arquivos**: `src/Service/Auth/ResolverUsuarioPorTokenService.php`, `src/Controller/Auth/AuthController.php`
+
+---
 
 ### ⏳ Tópico 26 — Entidade Chat, migration e repository
 - **Status**: Pendente
