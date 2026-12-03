@@ -81,11 +81,19 @@
 
 ---
 
-### ⏳ Tópico 32 — Types, api e hooks de chats
-- **Status**: Pendente
+### ✅ Tópico 32 — Types, api e hooks de chats
+- **Status**: Concluído
+- **Implementação**: `web/features/chats/types.ts` com contrato espelhado nos Serializers e DTOs do backend (`Chat`, `CorChat`, `OrdenacaoChat`, `CriarChatInput`, `EditarChatInput`, `FiltrosListarChats`). `web/features/chats/api.ts` usando somente a instância central de `web/config/api.ts`. Hooks TanStack Query (`useChats`, `useChat`, `useCriarChat`, `useEditarChat`, `useExcluirChat`) com chaves em `chavesChats.ts`, toasts dentro dos hooks e invalidação/atualização precisa de cache.
+- **Arquivos**: `web/features/chats/types.ts`, `web/features/chats/api.ts`, `web/features/chats/utils.ts`, `web/features/chats/hooks/`
 
-### ⏳ Tópico 33 — Tela Início com cards coloridos
-- **Status**: Pendente
+---
+
+### ✅ Tópico 33 — Tela Início com cards coloridos
+- **Status**: Concluído
+- **Implementação**: `InicioChats` com grade responsiva de `CartaoChat` colorido via `corDoChat` (emoji, título, prévia da última mensagem, contagem de notas e atividade relativa), fixados exibidos primeiro, botão grande **Nova nota**, atalho **Retomar o último chat** (`AtalhoUltimoChat`), dois contadores discretos (total de notas e notas da semana), `EsqueletoGradeChats`, `EstadoVazioChats` e tratamento de erro com `ErrorBoundary`. `SidebarApp` também conectada ao mesmo cache do `useChats` para listar fixados e recentes reais.
+- **Arquivos**: `web/features/chats/InicioChats.tsx`, `web/features/chats/components/CartaoChat.tsx`, `web/features/chats/components/AtalhoUltimoChat.tsx`, `web/features/chats/components/EsqueletoGradeChats.tsx`, `web/features/chats/components/EstadoVazioChats.tsx`, `web/layouts/SidebarApp.tsx`
+
+---
 
 ### ⏳ Tópico 34 — Criar e editar chat
 - **Status**: Pendente

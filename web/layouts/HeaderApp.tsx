@@ -109,4 +109,3 @@ export const HeaderApp = memo(function HeaderApp({ aoAbrirMenu }: HeaderAppProps
     </Box>
   )
 })
-

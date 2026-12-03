@@ -44,8 +44,8 @@
 - [x] **29. API de mensagens**
 - [x] **30. Fixar e arquivar no backend**
 - [x] **31. Layout do app autenticado e rotas**
-- [ ] **32. Types, api e hooks de chats**
-- [ ] **33. Tela Início com cards coloridos**
+- [x] **32. Types, api e hooks de chats**
+- [x] **33. Tela Início com cards coloridos**
 - [ ] **34. Criar e editar chat**
 - [ ] **35. Tela do chat e lista de mensagens**
 - [ ] **36. Composer de mensagem**

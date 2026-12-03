@@ -1,19 +1,37 @@
+import { useChats } from '@/features/chats/hooks'
+import { corDoChat } from '@/shared/utils'
 import { Box, Button, Center, Flex, HStack, Link, Separator, Text, VStack } from '@chakra-ui/react'
 import { Clock, Home, MessageCircle, Pin, Plus, Search, Settings } from 'lucide-react'
-import { memo } from 'react'
+import { memo, useMemo } from 'react'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 
 interface SidebarAppProps {
   aoNavegar?: () => void
 }
 
+const FILTROS_SIDEBAR = {
+  ordenacao: 'atividade' as const,
+  porPagina: 100,
+}
+
+const LIMITE_RECENTES_SIDEBAR = 6
+
 export const SidebarApp = memo(function SidebarApp({ aoNavegar }: SidebarAppProps) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
+  const { data: resposta } = useChats(FILTROS_SIDEBAR)
 
   const isInicio = pathname === '/app'
   const isBusca = pathname === '/app/busca'
   const isConfiguracoes = pathname === '/app/configuracoes'
+
+  const { fixados, recentes } = useMemo(() => {
+    const lista = resposta?.data ?? []
+    return {
+      fixados: lista.filter((chat) => chat.fixado),
+      recentes: lista.filter((chat) => !chat.fixado).slice(0, LIMITE_RECENTES_SIDEBAR),
+    }
+  }, [resposta])
 
   function irParaNovaNota() {
     navigate('/app?nova=1')
@@ -88,7 +106,7 @@ export const SidebarApp = memo(function SidebarApp({ aoNavegar }: SidebarAppProp
 
         <Separator borderColor="border.muted" />
 
-        <VStack align="stretch" gap="2">
+        <VStack align="stretch" gap="1.5">
           <HStack gap="1.5" px="2" color="fg.subtle">
             <Pin size={13} />
             <Text
@@ -100,14 +118,48 @@ export const SidebarApp = memo(function SidebarApp({ aoNavegar }: SidebarAppProp
               Fixados
             </Text>
           </HStack>
-          <Box px="2" py="1.5">
-            <Text fontSize="xs" color="fg.muted">
-              Nenhum chat fixado ainda.
-            </Text>
-          </Box>
+
+          {fixados.length === 0 ? (
+            <Box px="2" py="1">
+              <Text fontSize="xs" color="fg.muted">
+                Nenhum chat fixado ainda.
+              </Text>
+            </Box>
+          ) : (
+            <VStack align="stretch" gap="0.5">
+              {fixados.map((chat) => {
+                const ativo = pathname === `/app/chats/${chat.uuid}`
+                const tokens = corDoChat(chat.cor)
+                return (
+                  <Button
+                    key={chat.uuid}
+                    asChild
+                    variant={ativo ? 'subtle' : 'ghost'}
+                    colorPalette={ativo ? 'brand' : undefined}
+                    justifyContent="flex-start"
+                    size="sm"
+                    px="2"
+                    onClick={aoNavegar}
+                  >
+                    <RouterLink to={`/app/chats/${chat.uuid}`}>
+                      <HStack gap="2" minW="0" flex="1">
+                        <Box boxSize="2" rounded="full" bg={tokens.destaque} flexShrink={0} />
+                        <Text as="span" aria-hidden="true">
+                          {chat.emoji}
+                        </Text>
+                        <Text as="span" truncate fontSize="sm">
+                          {chat.titulo}
+                        </Text>
+                      </HStack>
+                    </RouterLink>
+                  </Button>
+                )
+              })}
+            </VStack>
+          )}
         </VStack>
 
-        <VStack align="stretch" gap="2">
+        <VStack align="stretch" gap="1.5">
           <HStack gap="1.5" px="2" color="fg.subtle">
             <Clock size={13} />
             <Text
@@ -119,11 +171,45 @@ export const SidebarApp = memo(function SidebarApp({ aoNavegar }: SidebarAppProp
               Recentes
             </Text>
           </HStack>
-          <Box px="2" py="1.5">
-            <Text fontSize="xs" color="fg.muted">
-              Seus chats recentes aparecerão aqui.
-            </Text>
-          </Box>
+
+          {recentes.length === 0 ? (
+            <Box px="2" py="1">
+              <Text fontSize="xs" color="fg.muted">
+                Seus chats recentes aparecerão aqui.
+              </Text>
+            </Box>
+          ) : (
+            <VStack align="stretch" gap="0.5">
+              {recentes.map((chat) => {
+                const ativo = pathname === `/app/chats/${chat.uuid}`
+                const tokens = corDoChat(chat.cor)
+                return (
+                  <Button
+                    key={chat.uuid}
+                    asChild
+                    variant={ativo ? 'subtle' : 'ghost'}
+                    colorPalette={ativo ? 'brand' : undefined}
+                    justifyContent="flex-start"
+                    size="sm"
+                    px="2"
+                    onClick={aoNavegar}
+                  >
+                    <RouterLink to={`/app/chats/${chat.uuid}`}>
+                      <HStack gap="2" minW="0" flex="1">
+                        <Box boxSize="2" rounded="full" bg={tokens.destaque} flexShrink={0} />
+                        <Text as="span" aria-hidden="true">
+                          {chat.emoji}
+                        </Text>
+                        <Text as="span" truncate fontSize="sm">
+                          {chat.titulo}
+                        </Text>
+                      </HStack>
+                    </RouterLink>
+                  </Button>
+                )
+              })}
+            </VStack>
+          )}
         </VStack>
       </VStack>
 

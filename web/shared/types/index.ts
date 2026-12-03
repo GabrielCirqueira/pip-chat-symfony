@@ -1,3 +1,5 @@
+export type { RespostaApi, RespostaErro, RespostaPaginada } from './api'
+
 export interface Usuario {
   id: number
   nomeCompleto: string
