@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\DataObject\Chat\CriarChatDTO;
+use App\DataObject\Chat\EditarChatDTO;
 use App\Enum\CorChat;
 use App\Exception\Chat\ChatException;
 use App\Repository\ChatRepository;
@@ -192,6 +193,15 @@ class Chat
         }
 
         $this->idOrigem = '' === $idOrigem ? null : $idOrigem;
+
+        return $this;
+    }
+
+    public function atualizarPorDTO(EditarChatDTO $dto): self
+    {
+        $this->setTitulo($dto->titulo());
+        $this->setCor($dto->cor());
+        $this->setEmoji($dto->emoji());
 
         return $this;
     }

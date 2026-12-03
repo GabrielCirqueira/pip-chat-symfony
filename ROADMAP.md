@@ -40,8 +40,8 @@
 - [x] **25. Resolver o usuário autenticado**
 - [x] **26. Entidade Chat, migration e repository**
 - [x] **27. Entidade Mensagem, migration e repository**
-- [ ] **28. API de chats**
-- [ ] **29. API de mensagens**
+- [x] **28. API de chats**
+- [x] **29. API de mensagens**
 - [ ] **30. Fixar e arquivar no backend**
 - [ ] **31. Layout do app autenticado e rotas**
 - [ ] **32. Types, api e hooks de chats**

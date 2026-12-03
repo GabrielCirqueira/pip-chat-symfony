@@ -94,6 +94,38 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `GET` | `/api/v1/auth/me` | JWT | Dados do usuário autenticado |
 | `POST` | `/api/v1/token/refresh` | Público | Renova o access token |
 
+**Endpoints de chats e mensagens (JWT):**
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/api/v1/chats` | Lista chats do usuário (`ordenacao`, `incluirArquivados`, `somenteArquivados`, `pagina`, `porPagina`) |
+| `GET` | `/api/v1/chats/{uuid}` | Busca um chat do usuário com total de mensagens e última mensagem |
+| `POST` | `/api/v1/chats` | Cria um novo chat (`titulo`, `cor`, `emoji`, `idOrigem?`) |
+| `PUT` | `/api/v1/chats/{uuid}` | Edita `titulo`, `cor` e `emoji` de um chat do usuário |
+| `DELETE` | `/api/v1/chats/{uuid}` | Exclui o chat e suas mensagens em cascata (`204 No Content`) |
+| `GET` | `/api/v1/chats/{uuid}/mensagens` | Lista mensagens por cursor (`antesDe`, `limite` entre 1 e 100, padrão 30) |
+| `POST` | `/api/v1/chats/{uuid}/mensagens` | Envia mensagem (`conteudo` até 10.000 chars, `idOrigem?`) e atualiza `ultimaAtividadeEm` |
+| `PUT` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}` | Edita `conteudo` e preenche `editadaEm` |
+| `DELETE` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}` | Remove a mensagem pelo Aggregate Root `Chat` (`204 No Content`) |
+
+**Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
+
+A ordenação é sempre `criadoEm DESC, uuid DESC` (mensagens mais recentes primeiro). Para carregar o histórico mais antigo ao rolar para cima, o cliente envia `?antesDe=<proximoCursor>&limite=30`:
+
+```json
+{
+  "success": true,
+  "data": {
+    "itens": [],
+    "proximoCursor": "019...",
+    "temMais": true,
+    "limite": 30
+  }
+}
+```
+
+O `MensagemRepository` busca `limite + 1` registros estritamente anteriores ao cursor `(criadoEm, uuid)`. Se vier o registro extra, `temMais` é `true` e `proximoCursor` recebe o UUID da última mensagem devolvida; caso contrário, `proximoCursor` é `null`. A decisão arquitetural está registrada em [GUIA-GERAL.md](../guias/GUIA-GERAL.md).
+
 ## Regras de Ouro
 
 1. **Envelope HTTP**: Controller de API sempre extends `DefaultController` e retorna `Response` via `$this->success()` / `$this->error()`. Chaves JSON em inglês (`success`, `data`, `error`).

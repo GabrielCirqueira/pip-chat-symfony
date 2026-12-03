@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\Chat;
 use App\Entity\Mensagem;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
@@ -28,6 +29,82 @@ class MensagemRepository extends ServiceEntityRepository
         return $this->findOneBy(['uuid' => $uuid]);
     }
 
+    public function existePorChatEIdOrigem(Chat $chat, string $idOrigem): bool
+    {
+        return null !== $this->findOneBy(['chat' => $chat, 'idOrigem' => $idOrigem]);
+    }
+
+    /**
+     * @param list<Chat> $chats
+     *
+     * @return array<string, int>
+     */
+    public function contarPorChats(array $chats): array
+    {
+        $chatUuidsBinarios = $this->extrairUuidsBinarios($chats);
+
+        if ([] === $chatUuidsBinarios) {
+            return [];
+        }
+
+        /** @var list<array{chatUuid: Uuid, total: int|string}> $linhas */
+        $linhas = $this->createQueryBuilder('m')
+            ->select('c.uuid AS chatUuid', 'COUNT(m.uuid) AS total')
+            ->join('m.chat', 'c')
+            ->andWhere('c.uuid IN (:chatUuids)')
+            ->setParameter('chatUuids', $chatUuidsBinarios, ArrayParameterType::BINARY)
+            ->groupBy('c.uuid')
+            ->getQuery()
+            ->getResult();
+
+        $totais = [];
+        foreach ($linhas as $linha) {
+            $totais[(string) $linha['chatUuid']] = (int) $linha['total'];
+        }
+
+        return $totais;
+    }
+
+    /**
+     * @param list<Chat> $chats
+     *
+     * @return array<string, Mensagem>
+     */
+    public function buscarUltimaPorChats(array $chats): array
+    {
+        $chatUuidsBinarios = $this->extrairUuidsBinarios($chats);
+
+        if ([] === $chatUuidsBinarios) {
+            return [];
+        }
+
+        $subquery = $this->getEntityManager()->createQueryBuilder()
+            ->select('m2.uuid')
+            ->from(Mensagem::class, 'm2')
+            ->where('m2.chat = m.chat')
+            ->andWhere('(m2.criadoEm > m.criadoEm OR (m2.criadoEm = m.criadoEm AND m2.uuid > m.uuid))')
+            ->getDQL();
+
+        /** @var list<Mensagem> $mensagens */
+        $mensagens = $this->createQueryBuilder('m')
+            ->join('m.chat', 'c')
+            ->andWhere('c.uuid IN (:chatUuids)')
+            ->andWhere(sprintf('NOT EXISTS (%s)', $subquery))
+            ->setParameter('chatUuids', $chatUuidsBinarios, ArrayParameterType::BINARY)
+            ->getQuery()
+            ->getResult();
+
+        $ultimas = [];
+        foreach ($mensagens as $mensagem) {
+            $chatUuid = $mensagem->chat()->uuid();
+            if (null !== $chatUuid) {
+                $ultimas[(string) $chatUuid] = $mensagem;
+            }
+        }
+
+        return $ultimas;
+    }
+
     /**
      * @return list<Mensagem>
      */
@@ -35,7 +112,7 @@ class MensagemRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('m')
             ->andWhere('m.chat = :chat')
-            ->setParameter('chat', $chat)
+            ->setParameter('chat', $chat->uuid(), UuidType::NAME)
             ->orderBy('m.criadoEm', 'DESC')
             ->addOrderBy('m.uuid', 'DESC')
             ->setMaxResults($limite);
@@ -54,5 +131,23 @@ class MensagemRepository extends ServiceEntityRepository
         }
 
         return $qb->getQuery()->getResult();
+    }
+
+    /**
+     * @param list<Chat> $chats
+     *
+     * @return list<string>
+     */
+    private function extrairUuidsBinarios(array $chats): array
+    {
+        $uuids = [];
+        foreach ($chats as $chat) {
+            $uuid = $chat->uuid();
+            if (null !== $uuid) {
+                $uuids[] = $uuid->toBinary();
+            }
+        }
+
+        return $uuids;
     }
 }

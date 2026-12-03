@@ -92,6 +92,18 @@ class Mensagem
         return null !== $this->editadaEm;
     }
 
+    public function isDoChat(Chat $chat): bool
+    {
+        $uuidDoChat = $chat->uuid();
+        $uuidVinculado = $this->chat->uuid();
+
+        if (null === $uuidDoChat || null === $uuidVinculado) {
+            return false;
+        }
+
+        return $uuidVinculado->equals($uuidDoChat);
+    }
+
     public function idOrigem(): ?string
     {
         return $this->idOrigem;
@@ -138,6 +150,14 @@ class Mensagem
         }
 
         $this->idOrigem = '' === $idOrigem ? null : $idOrigem;
+
+        return $this;
+    }
+
+    public function editarConteudo(string $conteudo): self
+    {
+        $this->setConteudo($conteudo);
+        $this->marcarEditada();
 
         return $this;
     }

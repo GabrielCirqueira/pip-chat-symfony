@@ -469,7 +469,7 @@ Confundi-los gera acoplamentos errados.
 
 **PROIBIDO** arquivo solto na raiz de `src/Service/`. Sempre pasta de contexto; se crescer, subcategorias.
 
-Um Service = **uma ação**. Sem `new Service()`, sem `$_ENV`/`getenv()`, sem I/O de disco/HTTP/`Process`, sem `throw new \DomainException`. Erro → factory estático da exceção do contexto. Magic values → `private const`. Lote: falha por item, continua, devolve relatório.
+Um Service = **uma ação**. Sem `new Service()`, sem `new MeuDTO()` (use fábrica estática no próprio DTO), sem `$_ENV`/`getenv()`, sem I/O de disco/HTTP/`Process`, sem `throw new \DomainException`. Erro → factory estático da exceção do contexto. Magic values → `private const`. Lote: falha por item, continua, devolve relatório.
 
 Se um Service precisa de **vários outros Services** do mesmo domínio, **não** vira fachada: vira Feature de orquestração.
 
@@ -556,12 +556,18 @@ public function __construct(
 ) {}
 ```
 
-#### DTO sem setters e com getters limpos
+#### DTO sem setters, com fábrica estática e getters limpos
 
 DTO **não pode ter setters**.
+**PROIBIDO** instanciar DTO com `new MeuDTO(...)` dentro de Services ou Features: sempre crie um método estático no próprio DTO (`criar(...)`) que recebe os dados e retorna `new self(...)` (com `__construct` privado nos DTOs de saída).
 Getters devem ter o nome da propriedade (sem `get`).
 
 ```php
+public static function criar(string $nome): self
+{
+    return new self($nome);
+}
+
 public function nome(): string
 {
     return $this->nome;

@@ -1758,6 +1758,12 @@
   **Decisão:** backend em Symfony.
 
   **Motivo:** Doctrine ORM + Migrations + Messenger + Validator + Serializer formam um ecossistema coeso que resolve 90% dos problemas de uma API REST sem bibliotecas extras. PHP 8.4 com tipagem forte + PHPStan nível 6 se aproxima do DX de TypeScript no backend. O Symfony Messenger elimina a necessidade de um broker separado para filas simples.
+
+  ### Paginação por cursor (`antesDe`) nas mensagens em vez de número de página
+
+  **Decisão:** a listagem `GET /api/v1/chats/{uuid}/mensagens` usa paginação por cursor (`antesDe=<uuid>&limite=30`) ordenada por `(criadoEm DESC, uuid DESC)`, e não `pagina`/`OFFSET`.
+
+  **Motivo:** o chat é rolado para cima para carregar mensagens antigas enquanto novas mensagens podem ser enviadas. Com `OFFSET` por número de página, cada mensagem nova desloca todas as páginas seguintes, causando mensagens duplicadas ou puladas entre carregamentos e degradando a consulta em históricos grandes. Com cursor em `(criadoEm, uuid)` apoiado pelo índice `IDX_MENSAGEM_CHAT_CRIADO_UUID`, o recorte permanece estável independentemente de novas inserções e com custo constante no banco.
   
   ---
   

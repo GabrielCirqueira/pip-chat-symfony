@@ -53,11 +53,19 @@
 
 ---
 
-### ⏳ Tópico 28 — API de chats
-- **Status**: Pendente
+### ✅ Tópico 28 — API de chats
+- **Status**: Concluído
+- **Implementação**: `ChatController` em `/api/v1/chats` (listar, buscar, criar, editar e excluir) resolvendo o dono autenticado via `ResolverUsuarioPorTokenService` e delegando para `ChatFeature`. Cinco Services atômicos (`ListarChatsService`, `BuscarChatService`, `CriarChatService`, `EditarChatService`, `ExcluirChatService`), DTOs `final readonly` validados (`EditarChatDTO`, `ListarChatsDTO`, `ResumoChatDTO`, `ResultadoPaginadoChatsDTO`), e `ChatSerializer` na saída com contagem e última mensagem carregadas em lote sem N+1. Filtro de arquivados (`incluirArquivados` e `somenteArquivados`), ordenação e paginação.
+- **Arquivos**: `src/Controller/Chat/ChatController.php`, `src/Feature/Chat/ChatFeature.php`, `src/Serializer/Chat/ChatSerializer.php`, `src/Service/Chat/`, `src/DataObject/Chat/`, `src/Entity/Chat.php`, `src/Repository/ChatRepository.php`, `src/Repository/MensagemRepository.php`
 
-### ⏳ Tópico 29 — API de mensagens
-- **Status**: Pendente
+---
+
+### ✅ Tópico 29 — API de mensagens
+- **Status**: Concluído
+- **Implementação**: `MensagemController` em `/api/v1/chats/{uuid}/mensagens` (listar por cursor `antesDe`, criar, editar preenchendo `editadaEm` e excluir) orquestrado por `MensagemFeature` e quatro Services atômicos (`ListarMensagensService`, `CriarMensagemService`, `EditarMensagemService`, `ExcluirMensagemService`). Persistência e remoção sempre via Aggregate Root `Chat`, atualizando `ultimaAtividadeEm` ao enviar e bloqueando envio em chats arquivados (409). DTOs validados com limite de 10.000 caracteres e `MensagemSerializer` com envelope de cursor (`itens`, `proximoCursor`, `temMais`, `limite`). Rotas, formato do cursor e ADR registrados na documentação.
+- **Arquivos**: `src/Controller/Mensagem/MensagemController.php`, `src/Feature/Mensagem/MensagemFeature.php`, `src/Serializer/Mensagem/MensagemSerializer.php`, `src/Service/Mensagem/`, `src/DataObject/Mensagem/`, `src/Entity/Mensagem.php`, `documentation/stack/BACKEND.md`, `documentation/guias/GUIA-GERAL.md`
+
+---
 
 ### ⏳ Tópico 30 — Fixar e arquivar no backend
 - **Status**: Pendente

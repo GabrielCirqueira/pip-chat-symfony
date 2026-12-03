@@ -234,7 +234,9 @@ Contrato de porta com 2+ implementações (ou substituição em teste) vai em `s
 
 **PROIBIDO** no DTO: `file_exists`, `hash_file`, I/O, chamada de serviço. DTO só carrega dados. Hash/arquivo pertencem ao Service ou à Infra.
 
-Retorno composto (upload + duplicado, lote + falhas) → DTO de saída (`ResultadoUploadDTO`), nunca `array{...}` mágico.
+**Instanciação via fábrica estática:** **PROIBIDO** usar `new MeuDTO(...)` dentro de Services (ou Features). Todo DTO criado pelo domínio/aplicação (ex: DTOs de saída como `ResumoChatDTO`, `ResultadoUploadDTO`) deve expor um método estático de criação (`criar(...)` / `from*`) que recebe os dados e devolve `new self(...)` (com construtor `private` quando não for mapeado por `MapRequestPayload`/`MapQueryString`).
+
+Retorno composto (upload + duplicado, lote + falhas) → DTO de saída (`ResultadoUploadDTO::criar(...)`), nunca `array{...}` mágico nem `new ResultadoUploadDTO(...)` no Service.
 
 ### 4.6 Service
 
@@ -243,6 +245,7 @@ Toda lógica de negócio fica **aqui**. Um service = **uma ação**. Nome: `Cria
 - Sem Request/Response.
 - **Sem query.**
 - **Sem `new Service()`** — só construtor DI.
+- **Sem `new MeuDTO()`** — instancie DTOs exclusivamente pelo método estático do próprio DTO (`MeuDTO::criar(...)`).
 - **Sem** `$_ENV` / `getenv()` — parâmetro via `services.yaml` / `#[Autowire('%env(...)%')]`.
 - **Sem** `mkdir`, `copy`, `unlink`, `@unlink`, `Process`, `HttpClientInterface` / `$client->request()` — isso é `src/Infra/`.
 - **Sem** FQCN inline — ver § 4.11.
@@ -422,7 +425,7 @@ Se ao ler o método você precisa adivinhar por que aquele valor está ali, ele 
 - [ ] Migration só via `make doctrine-diff` — nunca arquivo criado à mão em `migrations/`
 - [ ] Magic values viraram `private const` (não código de erro)
 - [ ] Lote captura exceção **esperada** por item e devolve relatório; um `flush()` no fim
-- [ ] DTO sem I/O; retorno composto vira DTO de saída
+- [ ] DTO sem I/O; retorno composto vira DTO de saída instanciado via método estático (`MeuDTO::criar(...)`), nunca `new MeuDTO()` no Service
 - [ ] JSON via Serializer, não entidade
 - [ ] Nomes em português, descritivos
 - [ ] `make lint-all` passou

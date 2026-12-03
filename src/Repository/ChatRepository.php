@@ -34,6 +34,11 @@ class ChatRepository extends ServiceEntityRepository
         return $this->findOneBy(['uuid' => $uuid, 'dono' => $dono]);
     }
 
+    public function existePorDonoEIdOrigem(Usuario $dono, string $idOrigem): bool
+    {
+        return null !== $this->findOneBy(['dono' => $dono, 'idOrigem' => $idOrigem]);
+    }
+
     /**
      * @return array{itens: list<Chat>, total: int}
      */
@@ -41,6 +46,7 @@ class ChatRepository extends ServiceEntityRepository
         Usuario $dono,
         OrdenacaoChat $ordenacao = OrdenacaoChat::Atividade,
         bool $incluirArquivados = false,
+        bool $somenteArquivados = false,
         int $pagina = 1,
         int $porPagina = self::POR_PAGINA_PADRAO,
     ): array {
@@ -50,7 +56,9 @@ class ChatRepository extends ServiceEntityRepository
             ->setFirstResult(max(0, ($pagina - 1) * $porPagina))
             ->setMaxResults($porPagina);
 
-        if (!$incluirArquivados) {
+        if ($somenteArquivados) {
+            $qb->andWhere('c.arquivadoEm IS NOT NULL');
+        } elseif (!$incluirArquivados) {
             $qb->andWhere('c.arquivadoEm IS NULL');
         }
 

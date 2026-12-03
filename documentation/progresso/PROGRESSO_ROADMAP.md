@@ -37,8 +37,8 @@
 | 25 | Resolver o usuário autenticado | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 26 | Entidade Chat, migration e repository | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 27 | Entidade Mensagem, migration e repository | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 28 | API de chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
-| 29 | API de mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 28 | API de chats | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 29 | API de mensagens | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 30 | Fixar e arquivar no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 31 | Layout do app autenticado e rotas | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 32 | Types, api e hooks de chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
