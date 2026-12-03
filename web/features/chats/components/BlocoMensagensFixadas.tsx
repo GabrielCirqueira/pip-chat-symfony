@@ -118,4 +118,3 @@ export const BlocoMensagensFixadas = memo(function BlocoMensagensFixadas({
     </Box>
   )
 })
-

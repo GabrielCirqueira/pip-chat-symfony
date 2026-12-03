@@ -57,4 +57,3 @@ export function EstadoVazio({
     </Box>
   )
 }
-

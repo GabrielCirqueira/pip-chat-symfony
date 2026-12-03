@@ -18,5 +18,9 @@
     "editor.defaultFormatter": "biomejs.biome"
   },
   "snyk.advanced.autoSelectOrganization": true,
-  "files.encoding": "utf8"
+  "files.encoding": "utf8",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "eslint.enable": false
 }

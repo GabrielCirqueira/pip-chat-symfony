@@ -1,11 +1,13 @@
+import { ConteudoMarkdown } from '@/shared/components/markdown'
 import { toast } from '@/shared/ui/toaster'
 import { corDoChat, formatarDataHora } from '@/shared/utils'
-import { Box, Button, HStack, IconButton, Text, Textarea, VStack } from '@chakra-ui/react'
+import { Box, Button, HStack, IconButton, Text, VStack } from '@chakra-ui/react'
 import { Check, Copy, Pencil, Pin, PinOff, Trash2, X } from 'lucide-react'
-import { type KeyboardEvent, memo, useState } from 'react'
+import { memo, useState } from 'react'
 import { LIMITE_CARACTERES_MENSAGEM } from '../constants'
 import type { CorChat, Mensagem } from '../types'
 import { formatarHoraMensagem } from '../utils'
+import { EditorMensagemMarkdown } from './EditorMensagemMarkdown'
 
 interface ItemMensagemProps {
   mensagem: Mensagem
@@ -53,18 +55,6 @@ export const ItemMensagem = memo(function ItemMensagem({
     }
   }
 
-  function aoPressionarTeclaEdicao(evento: KeyboardEvent<HTMLTextAreaElement>) {
-    if (evento.key === 'Escape') {
-      evento.preventDefault()
-      cancelarEdicao()
-      return
-    }
-    if (evento.key === 'Enter' && !evento.shiftKey && !evento.nativeEvent.isComposing) {
-      evento.preventDefault()
-      salvarEdicao()
-    }
-  }
-
   async function copiarConteudo() {
     try {
       await navigator.clipboard.writeText(mensagem.conteudo)
@@ -96,28 +86,24 @@ export const ItemMensagem = memo(function ItemMensagem({
     >
       <VStack align="stretch" gap="2">
         {editando ? (
-          <VStack align="stretch" gap="2">
-            <Textarea
-              value={textoEdicao}
-              onChange={(evento) => setTextoEdicao(evento.target.value)}
-              onKeyDown={aoPressionarTeclaEdicao}
-              aria-label="Editar conteúdo da mensagem"
-              autoresize
-              maxH="56"
-              rows={2}
-              resize="none"
-              fontSize="sm"
-              autoFocus
-              borderColor={edicaoMuitoLonga ? 'red.solid' : tokens.destaque}
-            />
-
-            <HStack justify="space-between" gap="2" flexWrap="wrap">
+          <EditorMensagemMarkdown
+            valor={textoEdicao}
+            aoAlterar={setTextoEdicao}
+            aoEnviar={salvarEdicao}
+            aoCancelar={cancelarEdicao}
+            corChat={corChat}
+            ariaLabel="Editar conteúdo da mensagem"
+            autoFocus
+            invalido={edicaoMuitoLonga}
+            maxH="56"
+            rodapeEsquerda={
               <Text fontSize="xs" color={edicaoMuitoLonga ? 'red.fg' : 'fg.subtle'}>
                 {edicaoMuitoLonga
                   ? `Máximo de ${LIMITE_CARACTERES_MENSAGEM.toLocaleString('pt-BR')} caracteres.`
-                  : 'Enter salva · Esc cancela'}
+                  : 'Enter salva · Esc cancela · Ctrl+B/I/K formata'}
               </Text>
-
+            }
+            rodapeDireita={
               <HStack gap="1.5">
                 <Button type="button" size="xs" variant="ghost" onClick={cancelarEdicao}>
                   <X size={13} />
@@ -134,19 +120,11 @@ export const ItemMensagem = memo(function ItemMensagem({
                   Salvar
                 </Button>
               </HStack>
-            </HStack>
-          </VStack>
+            }
+          />
         ) : (
           <>
-            <Text
-              fontSize="sm"
-              color="fg"
-              whiteSpace="pre-wrap"
-              wordBreak="break-word"
-              lineHeight="1.6"
-            >
-              {mensagem.conteudo}
-            </Text>
+            <ConteudoMarkdown conteudo={mensagem.conteudo} />
 
             <HStack justify="space-between" align="center" gap="2">
               <HStack

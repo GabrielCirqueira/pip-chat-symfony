@@ -33,8 +33,8 @@
 
 ## Checklist
 
-- [ ] **41. Markdown nas mensagens**
-- [ ] **42. Editor com barra de formatação**
+- [x] **41. Markdown nas mensagens**
+- [x] **42. Editor com barra de formatação**
 - [ ] **43. Checklists interativos**
 - [ ] **44. Etiquetas no backend**
 - [ ] **45. Etiquetas no frontend**

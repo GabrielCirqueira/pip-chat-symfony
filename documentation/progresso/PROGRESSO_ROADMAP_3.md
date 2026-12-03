@@ -4,11 +4,19 @@
 
 ---
 
-### ⏳ Tópico 41 — Markdown nas mensagens
-- **Status**: Pendente
+### ✅ Tópico 41 — Markdown nas mensagens
+- **Status**: Concluído
+- **Implementação**: componente `ConteudoMarkdown` em `web/shared/components/markdown/` usando `react-markdown`, `remark-gfm` e `remark-breaks` (preservando quebras de linha de notas antigas), com todos os elementos mapeados para componentes Chakra UI (`Text`, `Heading`, `Link`, `List`, `Code`, `Separator`, `Table`, `Checkbox`, `Box`), zero HTML bruto (sem risco de XSS) e validação de esquema de URL em links abrindo em nova aba com `rel="noopener noreferrer"`. Integrado em `ItemMensagem`.
+- **Arquivos**: `web/shared/components/markdown/ConteudoMarkdown.tsx`, `web/shared/components/markdown/index.ts`, `web/features/chats/components/ItemMensagem.tsx`, `package.json`, `package-lock.json`
 
-### ⏳ Tópico 42 — Editor com barra de formatação
-- **Status**: Pendente
+---
+
+### ✅ Tópico 42 — Editor com barra de formatação
+- **Status**: Concluído
+- **Implementação**: `EditorMensagemMarkdown` reutilizado tanto para criar (`ComposerMensagem`) quanto para editar inline (`ItemMensagem`), com barra mínima de formatação (negrito, itálico, lista, checklist e link), atalhos `Ctrl+B`, `Ctrl+I` e `Ctrl+K`, e função pura `aplicarFormatacaoMarkdown` em `markdownEditorUtils.ts` tratando inserção no cursor, texto selecionado e alternância de marcadores, sem painel dividido.
+- **Arquivos**: `web/features/chats/components/EditorMensagemMarkdown.tsx`, `web/features/chats/markdownEditorUtils.ts`, `web/features/chats/components/ComposerMensagem.tsx`, `web/features/chats/components/ItemMensagem.tsx`
+
+---
 
 ### ⏳ Tópico 43 — Checklists interativos
 - **Status**: Pendente

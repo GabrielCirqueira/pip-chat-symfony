@@ -51,8 +51,8 @@
 | 38 | Fixar e arquivar no frontend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 39 | Carregamento, vazio e erro | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 40 | Fechamento do lote 1 | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 41 | Markdown nas mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
-| 42 | Editor com barra de formatação | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 41 | Markdown nas mensagens | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
+| 42 | Editor com barra de formatação | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 43 | Checklists interativos | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 44 | Etiquetas no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 45 | Etiquetas no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

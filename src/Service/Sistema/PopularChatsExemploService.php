@@ -186,4 +186,3 @@ final readonly class PopularChatsExemploService
         ];
     }
 }
-
