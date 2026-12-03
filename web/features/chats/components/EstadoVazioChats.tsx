@@ -44,4 +44,3 @@ export function EstadoVazioChats({ aoCriar }: EstadoVazioChatsProps) {
     </Box>
   )
 }
-

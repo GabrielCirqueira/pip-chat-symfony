@@ -95,11 +95,19 @@
 
 ---
 
-### ⏳ Tópico 34 — Criar e editar chat
-- **Status**: Pendente
+### ✅ Tópico 34 — Criar e editar chat
+- **Status**: Concluído
+- **Implementação**: `FormularioChatModal` usando `DialogOuDrawer` (Dialog no desktop e Drawer no celular) com prévia ao vivo do card, campos de título, seletor das 8 cores da paleta (`corDoChat`) e grade de 24 emojis curados sem biblioteca externa. Validação via Zod (`esquemaFormularioChat`). O mesmo formulário cria (redirecionando imediatamente para `/app/chats/:uuid`) e edita (acionável tanto nos cards da tela Início quanto no cabeçalho da tela do chat).
+- **Arquivos**: `web/features/chats/components/FormularioChatModal.tsx`, `web/features/chats/constants.ts`, `web/features/chats/schemas.ts`, `web/features/chats/InicioChats.tsx`, `web/features/chats/components/CartaoChat.tsx`
 
-### ⏳ Tópico 35 — Tela do chat e lista de mensagens
-- **Status**: Pendente
+---
+
+### ✅ Tópico 35 — Tela do chat e lista de mensagens
+- **Status**: Concluído
+- **Implementação**: `TelaChat` com `CabecalhoChat` colorido (emoji, título, contagem de notas, selos de fixado/arquivado e botão editar), `ListaMensagens` alimentada por `useMensagens` (`useInfiniteQuery` por cursor `antesDe`) em ordem cronológica com separadores de dia (`Hoje`, `Ontem` e data). Hook compartilhado `useRolagemHistorico` mantém a posição de rolagem sem pulo ao carregar mensagens antigas no topo, rola ao fim ao receber novas mensagens e suporta abrir posicionado e destacado em `?mensagem=uuid`. Inclui estados de carregamento, vazio, erro e 404 com `ErrorBoundary`.
+- **Arquivos**: `web/features/chats/TelaChat.tsx`, `web/features/chats/components/CabecalhoChat.tsx`, `web/features/chats/components/ListaMensagens.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/hooks/useMensagens.ts`, `web/features/chats/api.ts`, `web/features/chats/types.ts`, `web/shared/hooks/useRolagemHistorico.ts`
+
+---
 
 ### ⏳ Tópico 36 — Composer de mensagem
 - **Status**: Pendente

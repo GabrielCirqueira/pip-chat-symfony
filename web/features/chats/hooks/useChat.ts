@@ -9,4 +9,3 @@ export function useChat(uuid: string | undefined) {
     enabled: Boolean(uuid),
   })
 }
-

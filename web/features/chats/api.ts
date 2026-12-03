@@ -3,8 +3,12 @@ import type { RespostaApi } from '@/shared/types'
 import type {
   Chat,
   CriarChatInput,
+  CriarMensagemInput,
   EditarChatInput,
+  EditarMensagemInput,
   FiltrosListarChats,
+  Mensagem,
+  RespostaCursorMensagens,
   RespostaListaChats,
 } from './types'
 
@@ -32,3 +36,72 @@ export async function excluirChat(uuid: string): Promise<void> {
   await api.delete(`/api/v1/chats/${uuid}`)
 }
 
+export async function listarMensagens(
+  chatUuid: string,
+  antesDe: string | null = null,
+  limite = 30
+): Promise<RespostaCursorMensagens> {
+  const params: Record<string, string | number> = { limite }
+  if (antesDe) {
+    params.antesDe = antesDe
+  }
+  const { data } = await api.get<RespostaApi<RespostaCursorMensagens>>(
+    `/api/v1/chats/${chatUuid}/mensagens`,
+    { params }
+  )
+  return data.data
+}
+
+export async function criarMensagem(
+  chatUuid: string,
+  input: CriarMensagemInput
+): Promise<Mensagem> {
+  const { data } = await api.post<RespostaApi<Mensagem>>(
+    `/api/v1/chats/${chatUuid}/mensagens`,
+    input
+  )
+  return data.data
+}
+
+export async function editarMensagem(
+  chatUuid: string,
+  mensagemUuid: string,
+  input: EditarMensagemInput
+): Promise<Mensagem> {
+  const { data } = await api.put<RespostaApi<Mensagem>>(
+    `/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`,
+    input
+  )
+  return data.data
+}
+
+export async function excluirMensagem(chatUuid: string, mensagemUuid: string): Promise<void> {
+  await api.delete(`/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`)
+}
+
+export async function criarMensagem(
+  chatUuid: string,
+  input: CriarMensagemInput
+): Promise<Mensagem> {
+  const { data } = await api.post<RespostaApi<Mensagem>>(
+    `/api/v1/chats/${chatUuid}/mensagens`,
+    input
+  )
+  return data.data
+}
+
+export async function editarMensagem(
+  chatUuid: string,
+  mensagemUuid: string,
+  input: EditarMensagemInput
+): Promise<Mensagem> {
+  const { data } = await api.put<RespostaApi<Mensagem>>(
+    `/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`,
+    input
+  )
+  return data.data
+}
+
+export async function excluirMensagem(chatUuid: string, mensagemUuid: string): Promise<void> {
+  await api.delete(`/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`)
+}

@@ -59,3 +59,91 @@ export function formatarContagemNotas(total: number): string {
   return total === 1 ? '1 nota' : `${total} notas`
 }
 
+/**
+ * Formata apenas a hora (HH:mm) de uma data ISO.
+ */
+export function formatarHoraMensagem(iso: string): string {
+  return new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(iso))
+}
+
+/**
+ * Retorna a chave de calendário local (YYYY-MM-DD) para agrupar mensagens por dia.
+ */
+export function chaveDiaMensagem(iso: string): string {
+  const data = new Date(iso)
+  const ano = data.getFullYear()
+  const mes = String(data.getMonth() + 1).padStart(2, '0')
+  const dia = String(data.getDate()).padStart(2, '0')
+  return `${ano}-${mes}-${dia}`
+}
+
+/**
+ * Formata o separador de data ("Hoje", "Ontem" ou dia/mês) para a lista de mensagens.
+ */
+export function formatarRotuloDia(iso: string): string {
+  const data = new Date(iso)
+  const hoje = new Date()
+  const ontem = new Date()
+  ontem.setDate(hoje.getDate() - 1)
+
+  const chave = chaveDiaMensagem(iso)
+  if (chave === chaveDiaMensagem(hoje.toISOString())) {
+    return 'Hoje'
+  }
+  if (chave === chaveDiaMensagem(ontem.toISOString())) {
+    return 'Ontem'
+  }
+
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: data.getFullYear() !== hoje.getFullYear() ? 'numeric' : undefined,
+  }).format(data)
+}
+/**
+ * Formata apenas a hora (HH:mm) de uma data ISO.
+ */
+export function formatarHoraMensagem(iso: string): string {
+  return new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(iso))
+}
+
+/**
+ * Retorna a chave de calendário local (YYYY-MM-DD) para agrupar mensagens por dia.
+ */
+export function chaveDiaMensagem(iso: string): string {
+  const data = new Date(iso)
+  const ano = data.getFullYear()
+  const mes = String(data.getMonth() + 1).padStart(2, '0')
+  const dia = String(data.getDate()).padStart(2, '0')
+  return `${ano}-${mes}-${dia}`
+}
+
+/**
+ * Formata o separador de data ("Hoje", "Ontem" ou dia/mês) para a lista de mensagens.
+ */
+export function formatarRotuloDia(iso: string): string {
+  const data = new Date(iso)
+  const hoje = new Date()
+  const ontem = new Date()
+  ontem.setDate(hoje.getDate() - 1)
+
+  const chave = chaveDiaMensagem(iso)
+  if (chave === chaveDiaMensagem(hoje.toISOString())) {
+    return 'Hoje'
+  }
+  if (chave === chaveDiaMensagem(ontem.toISOString())) {
+    return 'Ontem'
+  }
+
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: data.getFullYear() !== hoje.getFullYear() ? 'numeric' : undefined,
+  }).format(data)
+}

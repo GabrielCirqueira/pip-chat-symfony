@@ -69,4 +69,3 @@ export function AtalhoUltimoChat({ chat }: AtalhoUltimoChatProps) {
     </Link>
   )
 }
-

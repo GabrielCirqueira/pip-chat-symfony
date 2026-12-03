@@ -43,8 +43,8 @@
 | 31 | Layout do app autenticado e rotas | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 32 | Types, api e hooks de chats | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 33 | Tela Início com cards coloridos | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 34 | Criar e editar chat | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
-| 35 | Tela do chat e lista de mensagens | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 34 | Criar e editar chat | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 35 | Tela do chat e lista de mensagens | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 36 | Composer de mensagem | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 37 | Ações da mensagem | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 38 | Fixar e arquivar no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |

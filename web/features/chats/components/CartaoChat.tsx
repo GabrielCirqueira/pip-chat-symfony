@@ -1,6 +1,6 @@
 import { corDoChat } from '@/shared/utils'
-import { Box, Center, HStack, Heading, Link, Text, VStack } from '@chakra-ui/react'
-import { MessageSquareText, Pin } from 'lucide-react'
+import { Box, Center, HStack, Heading, IconButton, Link, Text, VStack } from '@chakra-ui/react'
+import { MessageSquareText, Pencil, Pin } from 'lucide-react'
 import { memo } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import type { Chat } from '../types'
@@ -8,36 +8,39 @@ import { formatarAtividadeRelativa, formatarContagemNotas } from '../utils'
 
 interface CartaoChatProps {
   chat: Chat
+  aoEditar?: (chat: Chat) => void
 }
 
-export const CartaoChat = memo(function CartaoChat({ chat }: CartaoChatProps) {
+export const CartaoChat = memo(function CartaoChat({ chat, aoEditar }: CartaoChatProps) {
   const tokens = corDoChat(chat.cor)
 
   return (
-    <Link
-      asChild
-      display="block"
+    <Box
+      position="relative"
+      h="full"
       rounded="2xl"
-      _hover={{ textDecoration: 'none' }}
-      _focusVisible={{ outlineWidth: '2px', outlineColor: 'brand.focusRing' }}
+      bg={tokens.suave}
+      borderWidth="1px"
+      borderColor={tokens.borda}
+      transition="all 0.18s ease"
+      _hover={{
+        transform: 'translateY(-2px)',
+        borderColor: tokens.destaque,
+        shadow: 'sm',
+      }}
     >
-      <RouterLink to={`/app/chats/${chat.uuid}`}>
-        <Box
-          h="full"
-          p="5"
-          rounded="2xl"
-          bg={tokens.suave}
-          borderWidth="1px"
-          borderColor={tokens.borda}
-          transition="all 0.18s ease"
-          _hover={{
-            transform: 'translateY(-2px)',
-            borderColor: tokens.destaque,
-            shadow: 'sm',
-          }}
-        >
+      <Link
+        asChild
+        display="block"
+        h="full"
+        p="5"
+        rounded="2xl"
+        _hover={{ textDecoration: 'none' }}
+        _focusVisible={{ outlineWidth: '2px', outlineColor: 'brand.focusRing' }}
+      >
+        <RouterLink to={`/app/chats/${chat.uuid}`}>
           <VStack align="stretch" gap="3.5" h="full">
-            <HStack justify="space-between" align="start" gap="3">
+            <HStack justify="space-between" align="start" gap="3" pr={aoEditar ? '8' : '0'}>
               <HStack gap="3" minW="0" flex="1">
                 <Center
                   boxSize="10"
@@ -89,8 +92,24 @@ export const CartaoChat = memo(function CartaoChat({ chat }: CartaoChatProps) {
               </Text>
             </HStack>
           </VStack>
-        </Box>
-      </RouterLink>
-    </Link>
+        </RouterLink>
+      </Link>
+
+      {aoEditar && (
+        <IconButton
+          type="button"
+          size="xs"
+          variant="ghost"
+          position="absolute"
+          top="4"
+          right="4"
+          color={tokens.destaque}
+          aria-label={`Editar chat ${chat.titulo}`}
+          onClick={() => aoEditar(chat)}
+        >
+          <Pencil size={14} />
+        </IconButton>
+      )}
+    </Box>
   )
 })

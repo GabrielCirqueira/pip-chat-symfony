@@ -4,4 +4,4 @@ export { useChats } from './useChats'
 export { useCriarChat } from './useCriarChat'
 export { useEditarChat } from './useEditarChat'
 export { useExcluirChat } from './useExcluirChat'
-
+export { useMensagens } from './useMensagens'

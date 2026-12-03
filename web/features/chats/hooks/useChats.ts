@@ -9,4 +9,3 @@ export function useChats(filtros: FiltrosListarChats = {}) {
     queryFn: () => listarChats(filtros),
   })
 }
-

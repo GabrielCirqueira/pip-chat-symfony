@@ -13,13 +13,15 @@ import {
   VStack,
 } from '@chakra-ui/react'
 import { AlertCircle, Clock, Pin, Plus, RotateCw } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AtalhoUltimoChat } from './components/AtalhoUltimoChat'
 import { CartaoChat } from './components/CartaoChat'
 import { EsqueletoGradeChats } from './components/EsqueletoGradeChats'
 import { EstadoVazioChats } from './components/EstadoVazioChats'
+import { FormularioChatModal } from './components/FormularioChatModal'
 import { useChats } from './hooks'
+import type { Chat } from './types'
 import { formatarContagemNotas, isDentroDosUltimosSeteDias } from './utils'
 
 const FILTROS_INICIO = {
@@ -28,8 +30,12 @@ const FILTROS_INICIO = {
 }
 
 export function Component() {
-  const [, setSearchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [chatParaEditar, setChatParaEditar] = useState<Chat | null>(null)
   const { data: resposta, isLoading, isError, refetch } = useChats(FILTROS_INICIO)
+
+  const modalCriacaoAberto = searchParams.get('nova') === '1'
+  const modalAberto = modalCriacaoAberto || Boolean(chatParaEditar)
 
   useSEO({
     title: 'Início — PipChat',
@@ -63,7 +69,17 @@ export function Component() {
   }, [chats])
 
   function abrirNovaNota() {
+    setChatParaEditar(null)
     setSearchParams({ nova: '1' })
+  }
+
+  function fecharModal() {
+    setChatParaEditar(null)
+    if (modalCriacaoAberto) {
+      const proximos = new URLSearchParams(searchParams)
+      proximos.delete('nova')
+      setSearchParams(proximos, { replace: true })
+    }
   }
 
   return (
@@ -158,7 +174,7 @@ export function Component() {
 
                     <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
                       {chatsFixados.map((chat) => (
-                        <CartaoChat key={chat.uuid} chat={chat} />
+                        <CartaoChat key={chat.uuid} chat={chat} aoEditar={setChatParaEditar} />
                       ))}
                     </SimpleGrid>
                   </VStack>
@@ -181,7 +197,7 @@ export function Component() {
 
                     <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
                       {chatsRecentes.map((chat) => (
-                        <CartaoChat key={chat.uuid} chat={chat} />
+                        <CartaoChat key={chat.uuid} chat={chat} aoEditar={setChatParaEditar} />
                       ))}
                     </SimpleGrid>
                   </VStack>
@@ -191,6 +207,12 @@ export function Component() {
           </ErrorBoundary>
         </VStack>
       </Container>
+
+      <FormularioChatModal
+        aberto={modalAberto}
+        aoFechar={fecharModal}
+        chatParaEditar={chatParaEditar}
+      />
     </AppContainer>
   )
 }

@@ -50,3 +50,57 @@ export interface EditarChatInput {
 
 export type RespostaListaChats = RespostaPaginada<Chat>
 
+export interface Mensagem {
+  uuid: string
+  chatUuid: string
+  conteudo: string
+  fixada: boolean
+  editada: boolean
+  editadaEm: string | null
+  criadoEm: string
+  atualizadoEm: string
+  idOrigem: string | null
+}
+
+export interface RespostaCursorMensagens {
+  itens: Mensagem[]
+  proximoCursor: string | null
+  temMais: boolean
+  limite: number
+}
+
+export interface CriarMensagemInput {
+  conteudo: string
+  idOrigem?: string | null
+}
+
+export interface EditarMensagemInput {
+  conteudo: string
+}
+export interface Mensagem {
+  uuid: string
+  chatUuid: string
+  conteudo: string
+  fixada: boolean
+  editada: boolean
+  editadaEm: string | null
+  criadoEm: string
+  atualizadoEm: string
+  idOrigem: string | null
+}
+
+export interface RespostaCursorMensagens {
+  itens: Mensagem[]
+  proximoCursor: string | null
+  temMais: boolean
+  limite: number
+}
+
+export interface CriarMensagemInput {
+  conteudo: string
+  idOrigem?: string | null
+}
+
+export interface EditarMensagemInput {
+  conteudo: string
+}
