@@ -25,6 +25,8 @@ interface ListaMensagensProps {
   temMais: boolean
   aoCarregarMais: () => void
   mensagemAlvoUuid: string | null
+  aoEditarMensagem?: (mensagemUuid: string, conteudo: string) => void
+  aoExcluirMensagem?: (mensagem: Mensagem) => void
 }
 
 const ESQUELETOS_MENSAGENS = [1, 2, 3, 4, 5]
@@ -38,6 +40,8 @@ export function ListaMensagens({
   temMais,
   aoCarregarMais,
   mensagemAlvoUuid,
+  aoEditarMensagem,
+  aoExcluirMensagem,
 }: ListaMensagensProps) {
   const primeiroItemUuid = mensagens[0]?.uuid
   const ultimoItemUuid = mensagens[mensagens.length - 1]?.uuid
@@ -169,6 +173,8 @@ export function ListaMensagens({
                   mensagem={mensagem}
                   corChat={corChat}
                   destacada={mensagemDestacada === mensagem.uuid}
+                  aoEditar={aoEditarMensagem}
+                  aoExcluir={aoExcluirMensagem}
                 />
               </Fragment>
             )

@@ -109,11 +109,19 @@
 
 ---
 
-### ⏳ Tópico 36 — Composer de mensagem
-- **Status**: Pendente
+### ✅ Tópico 36 — Composer de mensagem
+- **Status**: Concluído
+- **Implementação**: `ComposerMensagem` com `Textarea` autoajustável (`autoresize`), Enter para enviar e Shift+Enter para quebrar linha, botão desabilitado quando vazio ou acima do limite, contador regressivo visível a partir de 8.500 caracteres (limite de 10.000) e aviso de bloqueio quando o chat está arquivado. Rascunho salvo por chat em `localStorage` com debounce via `useRascunhoLocal` e limpo ao enviar (restaurado em caso de falha). Envio otimista em `useEnviarMensagem` atualizando lista e cabeçalho imediatamente.
+- **Arquivos**: `web/features/chats/components/ComposerMensagem.tsx`, `web/features/chats/hooks/useEnviarMensagem.ts`, `web/shared/hooks/useRascunhoLocal.ts`, `web/features/chats/constants.ts`, `web/features/chats/TelaChat.tsx`
 
-### ⏳ Tópico 37 — Ações da mensagem
-- **Status**: Pendente
+---
+
+### ✅ Tópico 37 — Ações da mensagem
+- **Status**: Concluído
+- **Implementação**: ações em `ItemMensagem` (copiar texto com confirmação visual e toast, editar inline com Enter salvando e Esc cancelando via `useEditarMensagem` otimista, e excluir sem `window.confirm` via `useExcluirMensagemComDesfazer` com janela de 5s e ação `Desfazer` em `toast.desfazer`). Selo "editada" com timestamp no tooltip; barra de ações revelada por hover e foco de teclado no desktop e sempre visível em telas de toque.
+- **Arquivos**: `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/components/ListaMensagens.tsx`, `web/features/chats/hooks/useEditarMensagem.ts`, `web/features/chats/hooks/useExcluirMensagemComDesfazer.ts`, `web/shared/ui/toaster.tsx`, `web/features/chats/TelaChat.tsx`
+
+---
 
 ### ⏳ Tópico 38 — Fixar e arquivar no frontend
 - **Status**: Pendente

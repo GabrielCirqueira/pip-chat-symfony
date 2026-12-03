@@ -15,6 +15,17 @@ export const toaster = createToaster({
 export const toast = {
   success: (title: string) => toaster.create({ title, type: 'success', closable: true }),
   danger: (title: string) => toaster.create({ title, type: 'error', closable: true }),
+  desfazer: (title: string, aoDesfazer: () => void, duracaoMs = 5000) =>
+    toaster.create({
+      title,
+      type: 'info',
+      duration: duracaoMs,
+      closable: true,
+      action: {
+        label: 'Desfazer',
+        onClick: aoDesfazer,
+      },
+    }),
 }
 
 export function Toaster() {

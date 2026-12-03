@@ -78,30 +78,3 @@ export async function editarMensagem(
 export async function excluirMensagem(chatUuid: string, mensagemUuid: string): Promise<void> {
   await api.delete(`/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`)
 }
-
-export async function criarMensagem(
-  chatUuid: string,
-  input: CriarMensagemInput
-): Promise<Mensagem> {
-  const { data } = await api.post<RespostaApi<Mensagem>>(
-    `/api/v1/chats/${chatUuid}/mensagens`,
-    input
-  )
-  return data.data
-}
-
-export async function editarMensagem(
-  chatUuid: string,
-  mensagemUuid: string,
-  input: EditarMensagemInput
-): Promise<Mensagem> {
-  const { data } = await api.put<RespostaApi<Mensagem>>(
-    `/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`,
-    input
-  )
-  return data.data
-}
-
-export async function excluirMensagem(chatUuid: string, mensagemUuid: string): Promise<void> {
-  await api.delete(`/api/v1/chats/${chatUuid}/mensagens/${mensagemUuid}`)
-}

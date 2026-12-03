@@ -7,6 +7,8 @@ export interface OpcaoCorChat {
 
 export const COR_CHAT_PADRAO: CorChat = 'roxo'
 export const EMOJI_CHAT_PADRAO = '💡'
+export const LIMITE_CARACTERES_MENSAGEM = 10000
+export const LIMIAR_CONTADOR_MENSAGEM = 8500
 
 export const OPCOES_CORES_CHAT: readonly OpcaoCorChat[] = [
   { valor: 'ardosia', nome: 'Ardósia' },

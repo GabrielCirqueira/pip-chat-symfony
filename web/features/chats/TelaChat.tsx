@@ -16,9 +16,10 @@ import { AlertCircle, ArrowLeft, MessageSquareOff, RotateCw } from 'lucide-react
 import { useCallback, useMemo, useState } from 'react'
 import { Link as RouterLink, useParams, useSearchParams } from 'react-router-dom'
 import { CabecalhoChat } from './components/CabecalhoChat'
+import { ComposerMensagem } from './components/ComposerMensagem'
 import { FormularioChatModal } from './components/FormularioChatModal'
 import { ListaMensagens } from './components/ListaMensagens'
-import { useChat, useMensagens } from './hooks'
+import { useChat, useEditarMensagem, useExcluirMensagemComDesfazer, useMensagens } from './hooks'
 import type { Mensagem } from './types'
 
 export function Component() {
@@ -45,6 +46,9 @@ export function Component() {
     fetchNextPage,
     refetch: recarregarMensagens,
   } = useMensagens(chat?.uuid)
+
+  const editarMensagem = useEditarMensagem(chat?.uuid ?? '')
+  const { excluir: excluirMensagemComDesfazer } = useExcluirMensagemComDesfazer(chat?.uuid ?? '')
 
   useSEO({
     title: chat ? `${chat.titulo} — PipChat` : 'Chat — PipChat',
@@ -75,6 +79,13 @@ export function Component() {
       fetchNextPage()
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+
+  const aoEditarMensagem = useCallback(
+    (mensagemUuid: string, conteudo: string) => {
+      editarMensagem.mutate({ mensagemUuid, conteudo })
+    },
+    [editarMensagem]
+  )
 
   const naoEncontrado =
     erroChat && axios.isAxiosError(detalheErroChat) && detalheErroChat.response?.status === 404
@@ -178,9 +189,18 @@ export function Component() {
             temMais={Boolean(hasNextPage)}
             aoCarregarMais={carregarMaisMensagens}
             mensagemAlvoUuid={mensagemAlvoUuid}
+            aoEditarMensagem={aoEditarMensagem}
+            aoExcluirMensagem={excluirMensagemComDesfazer}
           />
         )}
       </ErrorBoundary>
+
+      <ComposerMensagem
+        key={chat.uuid}
+        chatUuid={chat.uuid}
+        corChat={chat.cor}
+        arquivado={chat.arquivado}
+      />
 
       <FormularioChatModal
         aberto={editandoChat}

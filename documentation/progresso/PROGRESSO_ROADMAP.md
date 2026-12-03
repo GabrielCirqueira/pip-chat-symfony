@@ -45,8 +45,8 @@
 | 33 | Tela Início com cards coloridos | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 34 | Criar e editar chat | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 35 | Tela do chat e lista de mensagens | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 36 | Composer de mensagem | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
-| 37 | Ações da mensagem | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 36 | Composer de mensagem | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 37 | Ações da mensagem | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 38 | Fixar e arquivar no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 39 | Carregamento, vazio e erro | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 40 | Fechamento do lote 1 | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
