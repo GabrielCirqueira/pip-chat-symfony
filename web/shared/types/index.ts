@@ -1,9 +1,3 @@
-/**
- * Interfaces globais compartilhadas entre múltiplas features.
- *
- * Tipos exclusivos de uma feature ficam em web/features/{feature}/types.ts
- */
-
 export interface Usuario {
   id: number
   nomeCompleto: string

@@ -1,15 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
 
-/**
- * Gerencia filtros e paginação via URL (useSearchParams).
- *
- * Filtros na URL tornam links compartilháveis, fazem o botão voltar funcionar
- * e sobrevivem a um refresh de página.
- *
- * @example
- * const { pagina, busca, status, atualizarFiltros } = useFiltrosUrl()
- * atualizarFiltros({ busca: 'texto', pagina: 1 })
- */
 export function useFiltrosUrl() {
   const [params, setParams] = useSearchParams()
 

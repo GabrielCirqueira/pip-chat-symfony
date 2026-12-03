@@ -1,6 +1,8 @@
-# Documentação
+# Documentação do PipChat
 
-Índice da documentação do pip-chart. IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
+O PipChat é um aplicativo de chats e notas com conversas organizadas por cor e emoji. Este índice reúne as regras de código, a visão da stack e o histórico do produto.
+
+IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
 
 | Pasta | Para quê |
 | :--- | :--- |

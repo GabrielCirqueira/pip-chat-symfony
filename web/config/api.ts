@@ -2,14 +2,6 @@ import type { RespostaRefresh } from '@/features/auth/types'
 import { useAuthStore } from '@/stores'
 import axios from 'axios'
 
-/**
- * Instância centralizada do Axios.
- *
- * Todo acesso HTTP do frontend DEVE usar esta instância — nunca axios direto.
- * O token JWT é injetado automaticamente via interceptor.
- * Quando o access token expira (401), o refresh token é usado automaticamente
- * para renová-lo. Requisições concorrentes são enfileiradas durante o refresh.
- */
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? '',
   headers: {

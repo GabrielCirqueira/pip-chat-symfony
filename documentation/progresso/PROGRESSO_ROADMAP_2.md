@@ -4,8 +4,10 @@
 
 ---
 
-### ⏳ Tópico 21 — Limpeza do template e marca PipChat
-- **Status**: Pendente
+### ✅ Tópico 21 — Limpeza do template e marca PipChat
+- **Status**: Concluído
+- **Implementação**: showcase do template removido; landing pública enxuta com nome, três benefícios e botões Entrar/Criar conta. Header, Footer, AuthLayout e ModalAuth com a marca PipChat. Comentários explicativos retirados do código do template (DocBlocks mantidos só em Utils). `templates/base.html.twig` com título, descrição e tema do PipChat; `useSEO` aplicado na landing.
+- **Arquivos**: `web/features/home/Home.tsx`, `web/layouts/Header.tsx`, `web/layouts/Footer.tsx`, `web/layouts/AuthLayout.tsx`, `web/features/auth/ModalAuth.tsx`, `web/shared/hooks/`, `templates/base.html.twig`, `README.md`, `documentation/README.md`, `documentation/stack/FRONTEND.md`
 
 ### ⏳ Tópico 22 — Paleta e tema PipChat claro e escuro
 - **Status**: Pendente

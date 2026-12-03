@@ -39,18 +39,17 @@ web/
 ├── App.tsx               Router raiz (createBrowserRouter)
 ├── config/theme/theme.ts Sistema Chakra (paleta brand)
 ├── config/api.ts         Instância Axios centralizada com interceptores JWT
-├── features/auth/        hooks, api, types de autenticação
+├── features/
+│   ├── auth/             Login, ModalAuth, hooks e types de autenticação
+│   ├── cadastro/         Página de cadastro
+│   ├── home/             Landing pública do PipChat
+│   └── not-found/        Página 404
 ├── layouts/
 │   ├── MainLayout.tsx    Header + Outlet + Footer
 │   ├── Header.tsx        Navbar global (tema, auth)
 │   ├── Footer.tsx        Rodapé global
 │   ├── AuthLayout.tsx    Layout centrado para Login/Cadastro
 │   └── AppContainer.tsx  Container responsivo de conteúdo
-├── pages/
-│   ├── Home/             Landing page pública
-│   ├── Login/            Página de login
-│   ├── Cadastro/         Página de cadastro
-│   └── NotFound/         404
 ├── routes/               RotaProtegida.tsx
 ├── shared/
 │   ├── ui/toaster.tsx    toaster.create + toast.success / toast.danger
@@ -118,14 +117,14 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/">
       <Route element={<MainLayout />}>
-        <Route index lazy={() => import('@pages/Home/Home')} />
-        <Route path="login" lazy={() => import('@pages/Login/Login')} />
-        <Route path="cadastro" lazy={() => import('@pages/Cadastro/Cadastro')} />
-        <Route path="*" lazy={() => import('@pages/NotFound/NotFound')} />
+        <Route index lazy={() => lazyWithRetry(() => import('@/features/home/Home'))} />
+        <Route path="login" lazy={() => lazyWithRetry(() => import('@/features/auth/Login'))} />
+        <Route path="cadastro" lazy={() => lazyWithRetry(() => import('@/features/cadastro/Cadastro'))} />
+        <Route path="*" lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))} />
       </Route>
       <Route element={<MainLayout />}>
         <Route element={<RotaProtegida />}>
-          <Route path="app" lazy={() => import('@pages/Home/Home')} />
+          <Route path="app" lazy={() => lazyWithRetry(() => import('@/features/home/Home'))} />
         </Route>
       </Route>
     </Route>
@@ -138,11 +137,8 @@ const router = createBrowserRouter(
 | Alias | Resolve para |
 | :--- | :--- |
 | `@/` | `web/` |
-| `@app/` | `web/` |
-| `@pages` | `web/pages/` |
-| `@layouts` | `web/layouts/` |
-| `@features/` | `web/features/` |
-| `@shared/` | `web/shared/` |
+
+Exemplos: `@/features/chats/api`, `@/shared/hooks/useSEO`, `@/layouts`.
 | `@stores` | `web/stores/` |
 | `@config` | `web/config/` |
 | `@routes` | `web/routes/` |

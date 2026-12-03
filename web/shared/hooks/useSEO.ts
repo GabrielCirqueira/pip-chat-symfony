@@ -1,34 +1,13 @@
 import { useEffect } from 'react'
 
 interface UseSEOProps {
-  /** Título da página — aparece na aba do browser */
   title: string
-  /** Descrição da página — 150–160 caracteres */
   description: string
-  /** Palavras-chave separadas por vírgula — 5–10 termos */
   keywords: string
-  /** true para páginas que não devem ser indexadas (rotas autenticadas) */
   noindex?: boolean
-  /** Dado estruturado Schema.org (JSON-LD) */
   jsonLd?: Record<string, unknown>
 }
 
-/**
- * Configura as metatags de SEO da página.
- *
- * DEVE ser a primeira chamada dentro de Component(), antes de qualquer return.
- *
- * @example
- * export function Component() {
- *   useSEO({
- *     title: 'Dashboard — pip-chart',
- *     description: 'Visão geral das métricas e indicadores principais do sistema.',
- *     keywords: 'dashboard, métricas, indicadores',
- *     noindex: true,
- *   })
- *   return <AppContainer>...</AppContainer>
- * }
- */
 export function useSEO({ title, description, keywords, noindex = false, jsonLd }: UseSEOProps) {
   useEffect(() => {
     document.title = title

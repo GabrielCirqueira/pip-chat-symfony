@@ -1,15 +1,9 @@
 import { useTheme } from '@/contexts'
 import { useAuthStore } from '@/stores/useAuthStore'
-import { Badge, Box, Button, Center, HStack, IconButton, Link, Text } from '@chakra-ui/react'
-import { Code2, LogIn, Moon, Sun, User } from 'lucide-react'
+import { Box, Button, Center, HStack, IconButton, Link, Text } from '@chakra-ui/react'
+import { LogIn, MessageCircle, Moon, Sun, User } from 'lucide-react'
 import { memo } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
-
-const navLinks = [
-  { href: '/#showcase', label: 'Componentes' },
-  { href: '/#stack', label: 'Stack' },
-  { href: '/#steps', label: 'Como funciona' },
-]
 
 interface HeaderProps {
   onAbrirModal: () => void
@@ -37,7 +31,7 @@ export const Header = memo(function Header({ onAbrirModal }: HeaderProps) {
           <RouterLink to="/">
             <HStack>
               <Center boxSize="7" rounded="lg" bg="catalist.brand.500" color="catalist.grey.0">
-                <Code2 size={16} color="currentColor" strokeWidth={2.5} />
+                <MessageCircle size={16} color="currentColor" strokeWidth={2.5} />
               </Center>
               <Text
                 as="span"
@@ -46,24 +40,13 @@ export const Header = memo(function Header({ onAbrirModal }: HeaderProps) {
                 letterSpacing="tight"
                 fontFamily="heading"
               >
-                pip-chart{' '}
-                <Text as="span" color="catalist.brand.700">
-                  Skeleton
-                </Text>
+                PipChat
               </Text>
             </HStack>
           </RouterLink>
         </Link>
 
-        <HStack as="nav" hideBelow="md" gap="6" fontSize="sm" color="catalist.grey.600">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} _hover={{ color: 'catalist.grey.900' }}>
-              {link.label}
-            </Link>
-          ))}
-        </HStack>
-
-        <HStack>
+        <HStack gap="2">
           <IconButton
             type="button"
             onClick={toggleTheme}
@@ -75,16 +58,26 @@ export const Header = memo(function Header({ onAbrirModal }: HeaderProps) {
           </IconButton>
 
           {autenticado ? (
-            <Badge colorPalette="green" variant="subtle" size="sm">
-              <User size={12} />
-              {usuario?.username}
-            </Badge>
+            <HStack gap="2">
+              <HStack gap="1" fontSize="sm" color="catalist.grey.600">
+                <User size={14} />
+                <Text as="span">{usuario?.username}</Text>
+              </HStack>
+              <Button asChild colorPalette="brand" size="sm">
+                <RouterLink to="/app">Abrir app</RouterLink>
+              </Button>
+            </HStack>
           ) : (
             !isAuthPage && (
-              <Button type="button" onClick={onAbrirModal} colorPalette="brand" size="sm">
-                <LogIn size={14} />
-                Entrar
-              </Button>
+              <HStack gap="2">
+                <Button type="button" onClick={onAbrirModal} variant="ghost" size="sm">
+                  <LogIn size={14} />
+                  Entrar
+                </Button>
+                <Button asChild colorPalette="brand" size="sm">
+                  <RouterLink to="/cadastro">Criar conta</RouterLink>
+                </Button>
+              </HStack>
             )
           )}
         </HStack>

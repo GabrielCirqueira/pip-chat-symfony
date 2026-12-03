@@ -1,14 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Detecta se a viewport corresponde à media query fornecida.
- *
- * Usado para alternar entre Dialog (desktop) e Drawer (mobile).
- *
- * @example
- * const isDesktop = useMediaQuery('(min-width: 768px)')
- * return isDesktop ? <Dialog>...</Dialog> : <Drawer>...</Drawer>
- */
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() => {
     if (typeof window === 'undefined') return false

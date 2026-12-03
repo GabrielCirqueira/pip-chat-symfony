@@ -33,7 +33,7 @@
 
 ## Checklist
 
-- [ ] **21. Limpeza do template e marca PipChat**
+- [x] **21. Limpeza do template e marca PipChat**
 - [ ] **22. Paleta e tema PipChat claro e escuro**
 - [ ] **23. Cores dos chats na paleta**
 - [ ] **24. Enums do domínio e exceções de contexto**

@@ -1,5 +1,5 @@
 import { Box, Center, HStack, Link, Text, VStack } from '@chakra-ui/react'
-import { Code2 } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { Outlet, Link as RouterLink } from 'react-router-dom'
 
 export function AuthLayout() {
@@ -15,10 +15,10 @@ export function AuthLayout() {
               color="catalist.grey.0"
               boxShadow="md"
             >
-              <Code2 size={16} color="currentColor" strokeWidth={2.5} />
+              <MessageCircle size={16} color="currentColor" strokeWidth={2.5} />
             </Center>
             <Text as="span" fontWeight="bold" fontSize="xl" fontFamily="heading">
-              pip-chart
+              PipChat
             </Text>
           </HStack>
         </RouterLink>

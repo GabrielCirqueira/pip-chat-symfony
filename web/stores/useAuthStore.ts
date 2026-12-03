@@ -12,14 +12,6 @@ interface AuthStore {
   limpar: () => void
 }
 
-/**
- * Store de autenticação global.
- *
- * Persistido no localStorage para sobreviver ao refresh de página.
- *
- * @example
- * const { usuario, autenticado } = useAuthStore()
- */
 export const useAuthStore = create<AuthStore>()(
   persist(
     (set) => ({

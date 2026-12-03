@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores'
 import { Button, Center, Dialog, Field, Input, Portal, Stack, Tabs } from '@chakra-ui/react'
 import { useMutation } from '@tanstack/react-query'
 import axios from 'axios'
-import { Code2 } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { useState } from 'react'
 import { z } from 'zod'
 import type {
@@ -144,9 +144,9 @@ export function ModalAuth({ isOpen, onClose }: ModalAuthProps) {
           <Dialog.Content>
             <Dialog.Header>
               <Center boxSize="7" rounded="lg" bg="catalist.brand.500" color="catalist.grey.0">
-                <Code2 size={16} color="currentColor" strokeWidth={2.5} />
+                <MessageCircle size={16} color="currentColor" strokeWidth={2.5} />
               </Center>
-              <Dialog.Title>pip-chart</Dialog.Title>
+              <Dialog.Title>PipChat</Dialog.Title>
             </Dialog.Header>
 
             <Dialog.Body pb="6">
