@@ -64,7 +64,17 @@ web/
 
 ## Tema (`web/config/theme/theme.ts`)
 
-`createSystem` + paleta `brand`. Estilo só com props Chakra.
+O arquivo é gerado por `bash scripts/gerar-paleta-brand.sh` e não deve ser editado à mão. A paleta se chama `pip_chart`; a cor brand atual é o violeta `#8b5cf6`, com âncora no degrau 500.
+
+### Regra de uso de cores
+
+1. **Zero hex fora de `theme.ts`.** Nenhum `#rrggbb` em componente, Twig ou CSS.
+2. **Semânticos primeiro:** `bg`, `bg.subtle`, `bg.muted`, `bg.panel`, `fg`, `fg.muted`, `fg.subtle`, `border`, `border.muted`.
+3. **Paleta só quando o significado é da escala:** `pip_chart.grey.700`, `pip_chart.brand.500`.
+4. **Cores de chat** via `corDoChat` (`@/shared/utils`), nunca montando `chat.*` na mão.
+5. `colorPalette` só com escalas da paleta (`brand`, `green`, `red`, `orange`…).
+
+O tema claro/escuro é aplicado pela classe `dark` no `<html>`. A preferência fica em `localStorage.theme`, com fallback para `prefers-color-scheme`; um script em `templates/base.html.twig` aplica a classe antes do React montar para evitar flash.
 
 ## Primitivos (`@chakra-ui/react`)
 

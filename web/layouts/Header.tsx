@@ -23,14 +23,14 @@ export const Header = memo(function Header({ onAbrirModal }: HeaderProps) {
       top="0"
       zIndex="sticky"
       borderBottomWidth="1px"
-      bg="catalist.grey.0/80"
+      bg="bg.panel"
       backdropFilter="blur(12px)"
     >
       <HStack maxW="6xl" mx="auto" px="6" h="14" justify="space-between">
         <Link asChild>
           <RouterLink to="/">
             <HStack>
-              <Center boxSize="7" rounded="lg" bg="catalist.brand.500" color="catalist.grey.0">
+              <Center boxSize="7" rounded="lg" bg="brand.solid" color="brand.contrast">
                 <MessageCircle size={16} color="currentColor" strokeWidth={2.5} />
               </Center>
               <Text
@@ -59,7 +59,7 @@ export const Header = memo(function Header({ onAbrirModal }: HeaderProps) {
 
           {autenticado ? (
             <HStack gap="2">
-              <HStack gap="1" fontSize="sm" color="catalist.grey.600">
+              <HStack gap="1" fontSize="sm" color="fg.muted">
                 <User size={14} />
                 <Text as="span">{usuario?.username}</Text>
               </HStack>

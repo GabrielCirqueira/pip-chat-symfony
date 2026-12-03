@@ -23,7 +23,7 @@ A estética é baseada em **sofisticação tecnológica**, **ritmo visual** e **
 
 ### 2.1 Regra de Ouro
 
-> **Nunca use `className` nem hex.** Cores só da paleta gerada (`pip_chart.grey.700`, `pip_chart.brand.500`) em `web/config/theme/theme.ts`. `colorPalette` só com escalas dessa paleta.
+> **Nunca use `className` nem hex.** Cores só da paleta gerada (`pip_chart.grey.700`, `pip_chart.brand.500`) ou dos tokens semânticos (`bg`, `fg`, `border`, `brand.*`, `chat.*`) definidos em `web/config/theme/theme.ts`. `colorPalette` só com escalas dessa paleta.
 
 Isso garante que a troca de tema (light/dark) funcione automaticamente e que a identidade visual seja consistente em todas as telas.
 
@@ -33,6 +33,7 @@ Tokens semânticos (light/dark automático):
 
 | Token | Propósito |
 | :--- | :--- |
+| **brand.contrast** | Texto/ícone sobre `brand.solid` |
 | **brand.solid** | Cor principal — CTAs, destaques |
 | **brand.fg** | Texto e ícones brand |
 | **brand.subtle** | Fundo sutil de destaque |
@@ -42,17 +43,42 @@ Tokens semânticos (light/dark automático):
 | **bg.subtle** | Superfície alternada |
 | **bg.muted** | Hover de itens, fundo de inputs |
 | **bg.panel** | Surface de cards |
+| **bg.emphasized** | Superfície de maior contraste |
 | **fg** | Títulos e texto de ênfase |
 | **fg.muted** | Corpo de texto |
 | **fg.subtle** | Texto secundário |
+| **fg.inverted** | Texto sobre superfícies escuras |
 | **border** / **border.muted** | Bordas |
+| **border.emphasized** | Borda de destaque |
 | **green.subtle** / **green.fg** | Sucesso |
 | **red.subtle** / **red.fg** | Erro |
 | **orange.subtle** / **orange.fg** | Alerta |
 
-Paleta `brand` (hex em `theme.ts`): `50` `#f5f3ff` … `500` `#8b5cf6` … `600` `#7c3aed` … `950` `#2e1065`.
+Paleta `brand` (hex em `theme.ts`): `50` `#f6f3ff` … `500` `#8b5cf6` … `600` `#7145d6` … `700` `#5833b0` … `950` `#1a0d43`.
 
-### 2.3 Uso da Cor Brand
+### 2.3 Cores dos Chats
+
+Cada chat recebe uma das oito escalas categóricas. O helper `corDoChat` (`web/shared/utils`) devolve os quatro tokens do card, já adaptados ao tema:
+
+| Token | Uso no card |
+| :--- | :--- |
+| `chat.{cor}.suave` | Fundo do card |
+| `chat.{cor}.borda` | Borda do card |
+| `chat.{cor}.destaque` | Título, ícone e emoji |
+| `chat.{cor}.escuro` | Hover, seleção e estados fortes |
+
+Cores disponíveis: `ardosia`, `azul`, `verde`, `amarelo`, `laranja`, `vermelho`, `rosa`, `roxo`.
+
+```tsx
+import { corDoChat } from '@/shared/utils'
+
+const tokens = corDoChat('azul')
+<Box bg={tokens.suave} borderColor={tokens.borda} color={tokens.destaque} />
+```
+
+Todas as combinações `destaque` sobre `suave` passam em AA (≥ 4,5:1) no claro e no escuro.
+
+### 2.4 Uso da Cor Brand
 
 A cor `brand` é o fio condutor de toda a interface. Aplique-a em:
 

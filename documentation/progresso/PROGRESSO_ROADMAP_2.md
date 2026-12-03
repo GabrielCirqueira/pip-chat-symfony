@@ -9,11 +9,21 @@
 - **Implementação**: showcase do template removido; landing pública enxuta com nome, três benefícios e botões Entrar/Criar conta. Header, Footer, AuthLayout e ModalAuth com a marca PipChat. Comentários explicativos retirados do código do template (DocBlocks mantidos só em Utils). `templates/base.html.twig` com título, descrição e tema do PipChat; `useSEO` aplicado na landing.
 - **Arquivos**: `web/features/home/Home.tsx`, `web/layouts/Header.tsx`, `web/layouts/Footer.tsx`, `web/layouts/AuthLayout.tsx`, `web/features/auth/ModalAuth.tsx`, `web/shared/hooks/`, `templates/base.html.twig`, `README.md`, `documentation/README.md`, `documentation/stack/FRONTEND.md`
 
-### ⏳ Tópico 22 — Paleta e tema PipChat claro e escuro
-- **Status**: Pendente
+---
 
-### ⏳ Tópico 23 — Cores dos chats na paleta
-- **Status**: Pendente
+### ✅ Tópico 22 — Paleta e tema PipChat claro e escuro
+- **Status**: Concluído
+- **Implementação**: paleta renomeada para `pip_chart` e brand violeta `#8b5cf6` gerada por `scripts/gerar-paleta-brand.sh`. Tokens semânticos `bg`, `fg` e `border` (com variantes) para claro e escuro. Fontes Poppins/Lato servidas por `@fontsource`. Tema persistido em `localStorage.theme`, com fallback para `prefers-color-scheme` e aplicação da classe antes do React montar. Zero hex fora de `theme.ts`.
+- **Arquivos**: `web/config/theme/theme.ts`, `scripts/gerar-paleta-brand.mjs`, `web/contexts/ThemeContext.tsx`, `templates/base.html.twig`, `documentation/guias/DESIGN.md`, `documentation/stack/FRONTEND.md`
+
+---
+
+### ✅ Tópico 23 — Cores dos chats na paleta
+- **Status**: Concluído
+- **Implementação**: oito escalas categóricas (`ardosia`, `azul`, `verde`, `amarelo`, `laranja`, `vermelho`, `rosa`, `roxo`) com os tokens `suave`, `borda`, `destaque` e `escuro`. Escala `slate` adicionada à geração. Contraste AA conferido nos dois temas (mínimo 6,76:1). Helper `corDoChat` traduz a cor para os tokens.
+- **Arquivos**: `scripts/gerar-paleta-brand.mjs`, `web/config/theme/theme.ts`, `web/shared/utils/corDoChat.ts`, `web/shared/utils/index.ts`, `documentation/guias/DESIGN.md`
+
+---
 
 ### ⏳ Tópico 24 — Enums do domínio e exceções de contexto
 - **Status**: Pendente

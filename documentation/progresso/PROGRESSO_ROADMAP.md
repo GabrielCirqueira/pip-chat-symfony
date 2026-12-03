@@ -31,8 +31,8 @@
 | 19 | PHPUnit e pasta tests/ removidos | ✅ Concluído | [ver](PROGRESSO_ROADMAP_1.md) |
 | 20 | Sistema de progresso, roadmap e melhorias | ✅ Concluído | [ver](PROGRESSO_ROADMAP_1.md) |
 | 21 | Limpeza do template e marca PipChat | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
-| 22 | Paleta e tema PipChat claro e escuro | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
-| 23 | Cores dos chats na paleta | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
+| 22 | Paleta e tema PipChat claro e escuro | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
+| 23 | Cores dos chats na paleta | ✅ Concluído | [ver](PROGRESSO_ROADMAP_2.md) |
 | 24 | Enums do domínio e exceções de contexto | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 25 | Resolver o usuário autenticado | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |
 | 26 | Entidade Chat, migration e repository | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_2.md) |

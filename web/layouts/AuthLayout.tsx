@@ -8,13 +8,7 @@ export function AuthLayout() {
       <Link asChild mb="8">
         <RouterLink to="/">
           <HStack>
-            <Center
-              boxSize="8"
-              rounded="xl"
-              bg="catalist.brand.500"
-              color="catalist.grey.0"
-              boxShadow="md"
-            >
+            <Center boxSize="8" rounded="xl" bg="brand.solid" color="brand.contrast" boxShadow="md">
               <MessageCircle size={16} color="currentColor" strokeWidth={2.5} />
             </Center>
             <Text as="span" fontWeight="bold" fontSize="xl" fontFamily="heading">

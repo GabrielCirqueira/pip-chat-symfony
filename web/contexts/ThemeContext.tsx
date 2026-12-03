@@ -11,23 +11,28 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+function temaInicial(): Theme {
+  const salvo = localStorage.getItem('theme')
+  if (salvo === 'light' || salvo === 'dark') return salvo
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function aplicarTema(theme: Theme) {
+  const root = window.document.documentElement
+  root.classList.remove('light', 'dark')
+  root.classList.add(theme)
+  localStorage.setItem('theme', theme)
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('theme') as Theme
-    return stored === 'light' || stored === 'dark' ? stored : 'light'
-  })
+  const [theme, setTheme] = useState<Theme>(temaInicial)
 
   useMountEffect(() => {
-    const root = window.document.documentElement
-    root.classList.remove('light', 'dark')
-    root.classList.add(theme)
+    aplicarTema(theme)
   })
 
   useUpdateEffect(() => {
-    const root = window.document.documentElement
-    root.classList.remove('light', 'dark')
-    root.classList.add(theme)
-    localStorage.setItem('theme', theme)
+    aplicarTema(theme)
   }, [theme])
 
   const toggleTheme = () => {

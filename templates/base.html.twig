@@ -4,9 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="O PipChat guarda suas conversas em um só lugar, com cores, emojis e busca rápida.">
-    <meta name="theme-color" content="#009394">
+    <meta name="color-scheme" content="light dark">
     <title>PipChat</title>
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <script>
+        (function () {
+            var salvo = localStorage.getItem('theme')
+            var escuro = salvo === 'dark' || (salvo !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            document.documentElement.classList.add(escuro ? 'dark' : 'light')
+        })()
+    </script>
     {{ vite_entry_link_tags('app') }}
 </head>
 <body>

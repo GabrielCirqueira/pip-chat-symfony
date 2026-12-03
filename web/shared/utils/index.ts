@@ -8,3 +8,5 @@ export {
 } from './animacoes'
 export { formatarData, formatarDataHora, tempoRelativo } from './formatarData'
 export { formatarMoeda, formatarPercentual, formatarNumero } from './formatarMoeda'
+export { corDoChat } from './corDoChat'
+export type { TokensCorChat, ValorCorChat } from './corDoChat'

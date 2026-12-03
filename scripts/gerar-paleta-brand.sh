@@ -61,4 +61,9 @@ fi
 
 "${CMD[@]}"
 
+if [[ -x "$ROOT_DIR/node_modules/.bin/biome" ]]; then
+  REL_OUT="${OUT#"$ROOT_DIR"/}"
+  (cd "$ROOT_DIR" && ./node_modules/.bin/biome check --write "$REL_OUT" >/dev/null)
+fi
+
 echo -e "\n${GREEN}Gravado em ${OUT}${NC}"

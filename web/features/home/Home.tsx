@@ -57,7 +57,7 @@ function HomeContent({ onAbrirModal }: { onAbrirModal: () => void }) {
     <Box flex="1">
       <Container maxW="6xl" px="6" pt={{ base: '16', md: '24' }} pb="16">
         <VStack align="center" textAlign="center" gap="8">
-          <HStack px="3" py="1" rounded="full" borderWidth="1px" borderColor="catalist.brand.200">
+          <HStack px="3" py="1" rounded="full" borderWidth="1px" borderColor="brand.muted">
             <Sparkles size={14} color="currentColor" />
             <Text as="span" fontSize="sm" fontWeight="medium">
               PipChat
@@ -73,11 +73,11 @@ function HomeContent({ onAbrirModal }: { onAbrirModal: () => void }) {
               lineHeight="1.05"
             >
               Conversas simples,{' '}
-              <Text as="span" color="catalist.brand.700">
+              <Text as="span" color="brand.fg">
                 do seu jeito
               </Text>
             </Heading>
-            <Text fontSize={{ base: 'md', md: 'lg' }} color="catalist.grey.600" maxW="2xl">
+            <Text fontSize={{ base: 'md', md: 'lg' }} color="fg.muted" maxW="2xl">
               Um lugar tranquilo para guardar ideias, organizar conversas e continuar exatamente de
               onde parou.
             </Text>
@@ -103,7 +103,7 @@ function HomeContent({ onAbrirModal }: { onAbrirModal: () => void }) {
             )}
           </HStack>
 
-          <Text fontSize="sm" color="catalist.grey.600">
+          <Text fontSize="sm" color="fg.muted">
             Grátis para começar. Sem complicação.
           </Text>
         </VStack>
@@ -112,18 +112,13 @@ function HomeContent({ onAbrirModal }: { onAbrirModal: () => void }) {
           {beneficios.map((beneficio) => (
             <Card.Root key={beneficio.titulo}>
               <Card.Body gap="3" p="6">
-                <Center
-                  boxSize="10"
-                  rounded="xl"
-                  bg="catalist.brand.100"
-                  color="catalist.brand.700"
-                >
+                <Center boxSize="10" rounded="xl" bg="brand.subtle" color="brand.fg">
                   <beneficio.icone size={20} />
                 </Center>
                 <Card.Title fontSize="md" fontFamily="heading">
                   {beneficio.titulo}
                 </Card.Title>
-                <Text fontSize="sm" color="catalist.grey.600" lineHeight="relaxed">
+                <Text fontSize="sm" color="fg.muted" lineHeight="relaxed">
                   {beneficio.descricao}
                 </Text>
               </Card.Body>
