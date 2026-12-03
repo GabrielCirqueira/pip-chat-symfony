@@ -75,5 +75,23 @@ final class ChatController extends DefaultController
 
         return $this->noContent();
     }
+
+    #[Route('/{uuid}/fixar', name: 'fixar', methods: ['PATCH'])]
+    public function alternarFixacao(string $uuid): Response
+    {
+        $usuario = $this->resolverUsuario->executar();
+        $resumo = $this->chatFeature->alternarFixacao($usuario, $uuid);
+
+        return $this->success($this->serializer->serializarResumo($resumo));
+    }
+
+    #[Route('/{uuid}/arquivar', name: 'arquivar', methods: ['PATCH'])]
+    public function alternarArquivamento(string $uuid): Response
+    {
+        $usuario = $this->resolverUsuario->executar();
+        $resumo = $this->chatFeature->alternarArquivamento($usuario, $uuid);
+
+        return $this->success($this->serializer->serializarResumo($resumo));
+    }
 }
 

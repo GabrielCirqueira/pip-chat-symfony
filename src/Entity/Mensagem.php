@@ -162,6 +162,13 @@ class Mensagem
         return $this;
     }
 
+    public function alternarFixacao(): self
+    {
+        $this->fixada = !$this->fixada;
+
+        return $this;
+    }
+
     public function marcarEditada(): self
     {
         $this->editadaEm = new \DateTimeImmutable();

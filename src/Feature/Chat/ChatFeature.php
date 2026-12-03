@@ -11,6 +11,8 @@ use App\DataObject\Chat\ResultadoPaginadoChatsDTO;
 use App\DataObject\Chat\ResumoChatDTO;
 use App\Entity\Chat;
 use App\Entity\Usuario;
+use App\Service\Chat\AlternarArquivamentoChatService;
+use App\Service\Chat\AlternarFixacaoChatService;
 use App\Service\Chat\BuscarChatService;
 use App\Service\Chat\CriarChatService;
 use App\Service\Chat\EditarChatService;
@@ -25,6 +27,8 @@ final readonly class ChatFeature
         private CriarChatService $criarChatService,
         private EditarChatService $editarChatService,
         private ExcluirChatService $excluirChatService,
+        private AlternarFixacaoChatService $alternarFixacaoChatService,
+        private AlternarArquivamentoChatService $alternarArquivamentoChatService,
     ) {
     }
 
@@ -51,6 +55,16 @@ final readonly class ChatFeature
     public function excluir(Usuario $dono, string $uuid): void
     {
         $this->excluirChatService->executar($dono, $uuid);
+    }
+
+    public function alternarFixacao(Usuario $dono, string $uuid): ResumoChatDTO
+    {
+        return $this->alternarFixacaoChatService->executar($dono, $uuid);
+    }
+
+    public function alternarArquivamento(Usuario $dono, string $uuid): ResumoChatDTO
+    {
+        return $this->alternarArquivamentoChatService->executar($dono, $uuid);
     }
 }
 

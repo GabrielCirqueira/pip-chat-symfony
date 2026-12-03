@@ -10,6 +10,7 @@ use App\DataObject\Mensagem\ListarMensagensDTO;
 use App\DataObject\Mensagem\ResultadoCursorMensagensDTO;
 use App\Entity\Mensagem;
 use App\Entity\Usuario;
+use App\Service\Mensagem\AlternarFixacaoMensagemService;
 use App\Service\Mensagem\CriarMensagemService;
 use App\Service\Mensagem\EditarMensagemService;
 use App\Service\Mensagem\ExcluirMensagemService;
@@ -22,6 +23,7 @@ final readonly class MensagemFeature
         private CriarMensagemService $criarMensagemService,
         private EditarMensagemService $editarMensagemService,
         private ExcluirMensagemService $excluirMensagemService,
+        private AlternarFixacaoMensagemService $alternarFixacaoMensagemService,
     ) {
     }
 
@@ -43,6 +45,11 @@ final readonly class MensagemFeature
     public function excluir(Usuario $dono, string $chatUuid, string $mensagemUuid): void
     {
         $this->excluirMensagemService->executar($dono, $chatUuid, $mensagemUuid);
+    }
+
+    public function alternarFixacao(Usuario $dono, string $chatUuid, string $mensagemUuid): Mensagem
+    {
+        return $this->alternarFixacaoMensagemService->executar($dono, $chatUuid, $mensagemUuid);
     }
 }
 

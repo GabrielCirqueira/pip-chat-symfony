@@ -206,6 +206,38 @@ class Chat
         return $this;
     }
 
+    public function alternarFixacao(): self
+    {
+        $this->fixado = !$this->fixado;
+
+        return $this;
+    }
+
+    public function arquivar(): self
+    {
+        if (!$this->isArquivado()) {
+            $this->arquivadoEm = new \DateTimeImmutable();
+        }
+
+        return $this;
+    }
+
+    public function restaurar(): self
+    {
+        $this->arquivadoEm = null;
+
+        return $this;
+    }
+
+    public function alternarArquivamento(): self
+    {
+        if ($this->isArquivado()) {
+            return $this->restaurar();
+        }
+
+        return $this->arquivar();
+    }
+
     public function atualizarAtividade(): self
     {
         $this->ultimaAtividadeEm = new \DateTimeImmutable();

@@ -61,5 +61,14 @@ final class MensagemController extends DefaultController
 
         return $this->noContent();
     }
+
+    #[Route('/{mensagemUuid}/fixar', name: 'fixar', methods: ['PATCH'])]
+    public function alternarFixacao(string $uuid, string $mensagemUuid): Response
+    {
+        $usuario = $this->resolverUsuario->executar();
+        $mensagem = $this->mensagemFeature->alternarFixacao($usuario, $uuid, $mensagemUuid);
+
+        return $this->success($this->serializer->serializar($mensagem));
+    }
 }
 
