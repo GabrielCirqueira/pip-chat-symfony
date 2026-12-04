@@ -337,7 +337,18 @@ As migrations rodam sozinhas no boot do container. Para rodar à mão:
 docker exec -it pip_chart_symfony_prod php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-Atualizações depois do primeiro deploy: `bash scripts/update.sh`.
+Atualizações depois do primeiro deploy: `bash scripts/update.sh`. Ele sempre refaz a imagem com cache, porque o código PHP e o build do React vão dentro dela; só as camadas afetadas pelo que mudou são refeitas.
+
+### Dev e produção na mesma VPS
+
+O `deploy.sh` grava o `.env` de produção na raiz do projeto. Se o ambiente de dev roda na mesma máquina, **não** faça o deploy na pasta de dev: o `.env` dela seria trocado pelo de produção. Use um clone só para produção:
+
+| Ambiente | Pasta | Containers | Porta |
+| :--- | :--- | :--- | :--- |
+| Dev | `/var/www/pip-chat-symfony` | `pip_chart_*` | 3010–3013 |
+| Produção | `/var/www/pipchat-prod` (clone do `main`) | `pip_chart_*_prod` | `127.0.0.1:8090` |
+
+O fluxo fica: commit e push na pasta de dev, depois `cd /var/www/pipchat-prod && bash scripts/update.sh`.
 
 Docs:
 
