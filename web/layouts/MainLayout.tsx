@@ -1,9 +1,15 @@
-import { ModalAuth } from '@/features/auth/ModalAuth'
+import { lazyWithRetry } from '@/shared/utils/lazyWithRetry'
 import { Box, Flex } from '@chakra-ui/react'
-import { useCallback, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useMemo, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { Footer } from './Footer'
 import { Header } from './Header'
+
+const ModalAuth = lazy(() =>
+  lazyWithRetry(() => import('@/features/auth/ModalAuth')).then((modulo) => ({
+    default: modulo.ModalAuth,
+  }))
+)
 
 export interface MainLayoutContext {
   abrirModal: () => void
@@ -21,7 +27,11 @@ export function MainLayout() {
         <Outlet context={ctx} />
       </Box>
       <Footer />
-      {modalAberto && <ModalAuth isOpen={true} onClose={() => setModalAberto(false)} />}
+      {modalAberto && (
+        <Suspense fallback={null}>
+          <ModalAuth isOpen={true} onClose={() => setModalAberto(false)} />
+        </Suspense>
+      )}
     </Flex>
   )
 }

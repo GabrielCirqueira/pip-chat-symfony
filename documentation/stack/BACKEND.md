@@ -17,28 +17,29 @@ Este documento descreve a API/backend Symfony. O pip-chart v5 segue uma arquitet
 | **Guzzle 7** | Cliente HTTP para APIs externas via `src/Infra/HTTP/Client.php` |
 | **PHPStan 2** | Análise estática — nível 6 |
 
-> **Módulos opcionais** ? ativados via `setup.sh` ou instalação manual:
-> - `?? async` ? `symfony/doctrine-messenger` + `symfony/scheduler` (filas e tarefas agendadas)
-> - `?? observability` ? `sentry/sentry-symfony` (rastreamento de erros em produção)
+> **Módulos opcionais** — ativados via `setup.sh` ou instalação manual:
+> - `async` → `symfony/doctrine-messenger` + `symfony/scheduler` (filas e tarefas agendadas)
+> - `observability` → `sentry/sentry-symfony` (rastreamento de erros em produção)
 
 ## Estrutura de Diretórios
 
 ```
 src/
-??? Command/        CLI: AppSeedCommand, CronHeartbeatCommand, JwtMasterCommand
-??? Controller/     Common/DefaultController · Sistema/ · {Contexto}/
-??? DataObject/     DTOs de entrada tipados (validados por atributos Symfony)
-??? Entity/         Entidades Doctrine (Usuario, RefreshToken, Chat, Mensagem)
-??? Enum/           Enums PHP 8.1+
-??? EventListener/  Listeners + Event/ (fatos de domínio)
-??? Exception/      HTTP/ClienteHTTPException · {Contexto}/
-??? Feature/        {Contexto}/ orquestração ou TaggedIterator
-??? Infra/          HTTP/Client.php + {Sistema}/ (Guzzle, disco, CLI)
-??? Interface/      Contratos PHP (*Interface.php)
-??? Repository/     Acesso ao banco de dados (queries DQL/QueryBuilder)
-??? Serializer/     Contratos JSON de saída (protegem frontend de mudanças internas)
-??? Service/        {Contexto}/ uma ação por classe
-??? Kernel.php
+├── Attribute/      Atributos PHP próprios (LimitarRequisicoes)
+├── Command/        CLI: AppSeedCommand, AppSeedVolumeCommand, CronHeartbeatCommand, JwtMasterCommand
+├── Controller/     Common/DefaultController · Sistema/ · {Contexto}/
+├── DataObject/     DTOs de entrada tipados (validados por atributos Symfony)
+├── Entity/         Entidades Doctrine (Usuario, RefreshToken, Chat, Mensagem)
+├── Enum/           Enums PHP 8.1+
+├── EventListener/  Listeners (exceções, limites, cabeçalhos de segurança) + Event/ (fatos de domínio)
+├── Exception/      HTTP/ClienteHTTPException · {Contexto}/
+├── Feature/        {Contexto}/ orquestração ou TaggedIterator
+├── Infra/          HTTP/Client.php + {Sistema}/ (Guzzle, disco, CLI)
+├── Interface/      Contratos PHP (*Interface.php)
+├── Repository/     Acesso ao banco de dados (queries DQL/QueryBuilder)
+├── Serializer/     Contratos JSON de saída (protegem frontend de mudanças internas)
+├── Service/        {Contexto}/ uma ação por classe
+└── Kernel.php
 ```
 
 > Se o módulo `async` estiver ativo, o setup adiciona:
@@ -89,7 +90,7 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | Método | Rota | Acesso | Descrição |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/v1/health` | Público | Status da aplicação (DB, disco) |
-| `POST` | `/api/v1/auth/login` | Público | Login ? `{ token, refresh_token }` |
+| `POST` | `/api/v1/auth/login` | Público | Login → `{ token, refresh_token }` |
 | `POST` | `/api/v1/auth/registro` | Público | Cadastro de novo usuário |
 | `GET` | `/api/v1/auth/me` | JWT | Dados do usuário autenticado |
 | `POST` | `/api/v1/token/refresh` | Público | Renova o access token |
@@ -181,9 +182,59 @@ O campo `trecho` devolve até 160 caracteres do conteúdo com `…` nas bordas, 
 ## Regras de Ouro
 
 1. **Envelope HTTP**: Controller de API sempre extends `DefaultController` e retorna `Response` via `$this->success()` / `$this->error()`. Chaves JSON em inglês (`success`, `data`, `error`).
-2. **Early Return**: Ordene Guard Clauses pelo custo ? verificação local ? banco ? API externa.
+2. **Early Return**: Ordene Guard Clauses pelo custo: verificação local → banco → API externa.
 3. **Serializer obrigatório**: Todo endpoint que retorna dados de entidade usa `src/Serializer/`. Nunca retorne a entidade diretamente.
 4. **Readonly**: Use `readonly` em classes DTO e propriedades imutáveis.
+
+## Segurança, limites e desempenho
+
+### Isolamento por dono
+
+Toda leitura e escrita parte do usuário do token (`ResolverUsuarioPorTokenService`). Chat se busca só com `ChatRepository::buscarPorUuidEUsuario`; mensagem se busca pelo UUID e depois se confere `isDoChat($chat)` ou `chat()->isPertenceAoUsuario($dono)`. Busca, etiquetas e exportação filtram por `dono` na própria consulta. Recurso de outra conta responde **404**, igual a um inexistente, sem revelar que ele existe. Conferido com duas contas nos 12 endpoints de chat e mensagem: todos 404, e a busca da segunda conta não devolve nada da primeira.
+
+### Limites de entrada
+
+| Onde | Limite |
+| :--- | :--- |
+| Mensagem (`conteudo`) | 10.000 caracteres |
+| Título de chat / nome completo | 255 caracteres |
+| Etiqueta | 50 caracteres |
+| Busca (`q`) | 200 caracteres |
+| Paginação (`porPagina`, `limite`) | 1 a 100 |
+| Importação | 50 chats por lote, 500 mensagens por chat |
+| Senha | 8 a 4.096 caracteres |
+| Usuário | 3 a 100 caracteres, `^[a-zA-Z0-9._%+@-]+$`; `master-cli` é reservado |
+| Corpo da requisição | 32 MB (`post_max_size` do PHP e `client_max_body_size` do Nginx de produção) |
+
+### Rate limiting
+
+Limitadores em `config/packages/rate_limiter.yaml`, aplicados com o atributo `#[LimitarRequisicoes('nome')]` no método do controller. O `LimitarRequisicoesListener` consome no evento `kernel.controller`, antes da validação do payload, então requisições inválidas também contam. A chave é o usuário do token ou, sem token, o IP (por isso `TRUSTED_PROXIES` é obrigatório em produção). Quando estoura, a resposta é **429** com `Retry-After` e a mensagem `Muitas requisições em pouco tempo. Aguarde N segundos e tente de novo.`.
+
+| Limitador | Política | Rotas |
+| :--- | :--- | :--- |
+| `api_busca` | token bucket: 30 de rajada, +5 a cada 10 s | `GET /busca` |
+| `api_exportacao` | janela deslizante: 10 por minuto | `GET /exportacao`, `GET /chats/{uuid}/exportacao` |
+| `api_importacao` | token bucket: 60 de rajada, +60 por minuto | `POST /importacoes` |
+| `api_registro` | janela deslizante: 5 a cada 15 min por IP | `POST /auth/registro` |
+| login (firewall) | 5 tentativas por minuto | `POST /auth/login` |
+
+Para limitar uma rota nova: crie o limitador no YAML, injete a fábrica no `LimitarRequisicoesListener` e anote o método.
+
+### Cabeçalhos de segurança
+
+`CabecalhosSegurancaListener` (`kernel.response`) envia em toda resposta: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()` e `Cross-Origin-Opener-Policy: same-origin-allow-popups` (mantém o fallback de PiP por `window.open`). Fora do modo debug também envia `Content-Security-Policy` (`default-src 'self'`, `script-src 'self'`, `style-src 'self' 'unsafe-inline'` por causa do Emotion/Chakra, `frame-ancestors 'none'`) e, em HTTPS, `Strict-Transport-Security`. Por isso o script que aplica o tema antes da renderização fica em `public/js/tema-inicial.js`, e não inline. CORS: `nelmio_cors` com `origin_regex: true`, então `CORS_ALLOW_ORIGIN` precisa ser uma regex ancorada (veja `ops/DEPLOY.md`).
+
+### Medições com volume
+
+Gere a massa dentro do container com `php bin/console app:seed:volume --chats=300 --mensagens=100` (cria `volume@projeto.com` / `senha123`, idempotente por `idOrigem`). Medido em dev (debug ligado) com 300 chats e 30.000 notas:
+
+| Endpoint | Consultas SQL | Observação |
+| :--- | :--- | :--- |
+| `GET /chats?porPagina=100` | 6 | contagens e última mensagem em lote, sem N+1 |
+| `GET /chats/{uuid}/mensagens` | 4 | cursor sobre `IDX_MENSAGEM_CHAT_CRIADO_UUID` |
+| `GET /busca?q=…` | 5 | constante com o volume |
+| `GET /etiquetas` | 2 | |
+| `GET /exportacao` | 74 (antes 608) | mensagens buscadas por bloco de 50 chats (`iterarPorChatsEmBlocos`), não chat a chat; 8,9 MB em ~11 s, dominado pela hidratação do Doctrine em modo debug |
 
 ## Banco de Dados e Migrations
 

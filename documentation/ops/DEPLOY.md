@@ -307,6 +307,9 @@ DATABASE_URL="mysql://app:uma_senha_forte@database:3306/app?serverVersion=8.3&ch
 JWT_SECRET_KEY=%kernel.project_dir%/config/jwt/private.pem
 JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
 JWT_PASSPHRASE=uma_passphrase_compatível
+
+CORS_ALLOW_ORIGIN='^https://seu-dominio\.com$'
+TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR
 ```
 
 > Importante: no Docker, `database` é o nome do serviço (hostname).
@@ -495,6 +498,26 @@ Solução:
   * ou `VITE_API_URL=/api`
 
 Assim você evita CORS completamente.
+
+### Regex de origem (obrigatório)
+
+O `nelmio_cors` está com `origin_regex: true`, então `CORS_ALLOW_ORIGIN` é uma **regex**, e sem âncoras ela casa com qualquer origem que *contenha* o domínio. `https://pipchat.com` aceitaria `https://pipchat.com.atacante.net`. O `scripts/deploy.sh` já grava a forma segura, com ponto escapado e âncoras:
+
+```env
+CORS_ALLOW_ORIGIN='^https://pipchat\.com$'
+```
+
+### Proxy confiável
+
+O container só escuta em `127.0.0.1:DEPLOY_PORT`, e o Nginx do host é o único que conecta nele. Para o Symfony enxergar o IP real (rate limiting por IP) e o HTTPS (HSTS), confie nele:
+
+```env
+TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR
+```
+
+### Cabeçalhos e limites
+
+A aplicação envia sozinha os cabeçalhos de segurança, incluindo CSP e HSTS em produção (veja `stack/BACKEND.md` › Segurança, limites e desempenho). Não repita `add_header` de segurança no Nginx do host, para não duplicar valores. O corpo máximo é 32 MB nos dois lados (`client_max_body_size` em `devops/nginx/prod.conf` e `post_max_size` em `php.prod.ini`); se mudar um, mude o outro.
 
 Docs:
 

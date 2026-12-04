@@ -12,7 +12,10 @@ export const esquemaCadastro = z
       .string()
       .min(3, 'O usuário deve ter ao menos 3 caracteres.')
       .max(100)
-      .regex(/^[a-zA-Z0-9._-]+$/, 'Só letras, números, pontos, hífens e underscores.'),
+      .regex(
+        /^[a-zA-Z0-9._%+@-]+$/,
+        'Só letras, números, pontos, hífens, underscores e os símbolos @, % e +.'
+      ),
     senha: z.string().min(8, 'A senha deve ter ao menos 8 caracteres.'),
     confirmacaoSenha: z.string().min(1, 'Confirme sua senha.'),
   })

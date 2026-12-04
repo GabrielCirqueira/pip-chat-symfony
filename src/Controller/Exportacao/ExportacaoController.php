@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Exportacao;
 
+use App\Attribute\LimitarRequisicoes;
 use App\Controller\Common\DefaultController;
 use App\Feature\Exportacao\ExportacaoFeature;
 use App\Serializer\Exportacao\ExportacaoSerializer;
@@ -21,6 +22,7 @@ final class ExportacaoController extends DefaultController
     }
 
     #[Route('/api/v1/exportacao', name: 'exportacao_tudo', methods: ['GET'])]
+    #[LimitarRequisicoes('api_exportacao')]
     public function exportarTudo(): Response
     {
         $usuario = $this->resolverUsuario->executar();
@@ -30,6 +32,7 @@ final class ExportacaoController extends DefaultController
     }
 
     #[Route('/api/v1/chats/{uuid}/exportacao', name: 'exportacao_chat', methods: ['GET'])]
+    #[LimitarRequisicoes('api_exportacao')]
     public function exportarChat(string $uuid): Response
     {
         $usuario = $this->resolverUsuario->executar();

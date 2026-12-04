@@ -33,6 +33,7 @@ final class KernelExceptionListener
         $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR;
         $mensagem = 'Ocorreu um erro interno no servidor.';
         $detalhes = null;
+        $cabecalhos = [];
 
         if ($exception->getPrevious() instanceof ValidationFailedException) {
             $exception = $exception->getPrevious();
@@ -48,7 +49,7 @@ final class KernelExceptionListener
             }
         } elseif ($exception instanceof \DomainException) {
             $code = $exception->getCode();
-            $statusCode = (in_array($code, [400, 401, 403, 404, 409, 422, 500, 502], true))
+            $statusCode = (in_array($code, [400, 401, 403, 404, 409, 422, 429, 500, 502], true))
                 ? (int) $code
                 : Response::HTTP_BAD_REQUEST;
 
@@ -62,6 +63,7 @@ final class KernelExceptionListener
         } elseif ($exception instanceof HttpExceptionInterface) {
             $statusCode = $exception->getStatusCode();
             $mensagem = $exception->getMessage();
+            $cabecalhos = $exception->getHeaders();
         } else {
             $this->logger->error('Erro interno na API', [
                 'message' => $exception->getMessage(),
@@ -80,6 +82,6 @@ final class KernelExceptionListener
             $data['details'] = $detalhes;
         }
 
-        $event->setResponse(new JsonResponse($data, $statusCode));
+        $event->setResponse(new JsonResponse($data, $statusCode, $cabecalhos));
     }
 }

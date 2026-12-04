@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Importacao;
 
+use App\Attribute\LimitarRequisicoes;
 use App\Controller\Common\DefaultController;
 use App\DataObject\Importacao\ImportarLoteChatsDTO;
 use App\Serializer\Importacao\ImportacaoSerializer;
@@ -23,6 +24,7 @@ final class ImportacaoController extends DefaultController
     }
 
     #[Route('/api/v1/importacoes', name: 'importacoes_importar', methods: ['POST'])]
+    #[LimitarRequisicoes('api_importacao')]
     public function importar(#[MapRequestPayload] ImportarLoteChatsDTO $dto): Response
     {
         $usuario = $this->resolverUsuario->executar();

@@ -19,7 +19,7 @@ php bin/console lexik:jwt:generate-keypair
 
 ### Endpoints de Autenticação
 1. `POST /api/v1/auth/login`: Recebe `username` e `senha`, retorna `token` e `refresh_token`.
-2. `POST /api/v1/auth/registro`: Cria novo usuário (público).
+2. `POST /api/v1/auth/registro`: Cria novo usuário (público). `RegistrarUsuarioDTO` → `RegistrarUsuarioService`; usuário existente ou reservado (`master-cli`) responde 409 com a mesma mensagem, sem distinguir os casos. Limite de 5 cadastros a cada 15 min por IP (`api_registro`).
 3. `POST /api/v1/token/refresh`: Recebe o `refresh_token` e retorna um novo `access_token`.
 4. `GET /api/v1/auth/me`: Retorna os dados do usuário logado (requer `Bearer` token), montados pelo `UsuarioSerializer`.
 

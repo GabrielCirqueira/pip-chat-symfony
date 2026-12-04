@@ -7,13 +7,7 @@
     <meta name="color-scheme" content="light dark">
     <title>PipChat</title>
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
-    <script>
-        (function () {
-            var salvo = localStorage.getItem('theme')
-            var escuro = salvo === 'dark' || (salvo !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-            document.documentElement.classList.add(escuro ? 'dark' : 'light')
-        })()
-    </script>
+    <script src="{{ asset('js/tema-inicial.js') }}"></script>
     {{ vite_entry_link_tags('app') }}
 </head>
 <body>

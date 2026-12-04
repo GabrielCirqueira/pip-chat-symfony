@@ -319,8 +319,9 @@ JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
 JWT_PASSPHRASE=${JWT_PASSPHRASE}
 JWT_TTL=3600
 
-# ── CORS ─────────────────────────────────────────────────────────────────────
-CORS_ALLOW_ORIGIN=https://${DEPLOY_DOMAIN}
+# ── CORS e proxy ─────────────────────────────────────────────────────────────
+CORS_ALLOW_ORIGIN='^https://${DEPLOY_DOMAIN//./\\.}$'
+TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR
 
 # ── Frontend ──────────────────────────────────────────────────────────────────
 VITE_API_URL=https://${DEPLOY_DOMAIN}

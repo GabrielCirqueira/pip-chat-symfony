@@ -141,6 +141,11 @@ class ChatRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
+    public function liberarMemoria(): void
+    {
+        $this->getEntityManager()->clear();
+    }
+
     /**
      * @return \Generator<int, list<Chat>>
      */

@@ -21,6 +21,7 @@ class MensagemRepository extends ServiceEntityRepository
 {
     private const LIMITE_PADRAO = 30;
     private const TAMANHO_BLOCO_EXPORTACAO = 200;
+    private const TAMANHO_BLOCO_EXPORTACAO_LOTE = 1000;
     private const LIMITE_TERMOS_BUSCA = 5;
     private const CARACTERE_ESCAPE_LIKE = '|';
     private const CURINGAS_LIKE = ['%', '_'];
@@ -324,13 +325,31 @@ class MensagemRepository extends ServiceEntityRepository
      */
     public function iterarPorChatEmBlocos(Uuid $chatUuid, int $tamanhoBloco = self::TAMANHO_BLOCO_EXPORTACAO): \Generator
     {
+        yield from $this->iterarPorChatsEmBlocos([$chatUuid], $tamanhoBloco);
+    }
+
+    /**
+     * Percorre as mensagens de vários chats de uma vez, em ordem de criação, com paginação por cursor.
+     * Cada bloco já vem com as etiquetas carregadas, e o EntityManager é limpo entre blocos.
+     *
+     * @param list<Uuid> $chatUuids
+     *
+     * @return \Generator<int, list<Mensagem>>
+     */
+    public function iterarPorChatsEmBlocos(array $chatUuids, int $tamanhoBloco = self::TAMANHO_BLOCO_EXPORTACAO_LOTE): \Generator
+    {
+        if ([] === $chatUuids) {
+            return;
+        }
+
+        $binarios = array_map(static fn (Uuid $uuid): string => $uuid->toBinary(), $chatUuids);
         $ultimoCriadoEm = null;
         $ultimoUuid = null;
 
         while (true) {
             $qb = $this->createQueryBuilder('m')
-                ->andWhere('m.chat = :chatUuid')
-                ->setParameter('chatUuid', $chatUuid, UuidType::NAME)
+                ->andWhere('m.chat IN (:chatUuids)')
+                ->setParameter('chatUuids', $binarios, ArrayParameterType::BINARY)
                 ->orderBy('m.criadoEm', 'ASC')
                 ->addOrderBy('m.uuid', 'ASC')
                 ->setMaxResults($tamanhoBloco);

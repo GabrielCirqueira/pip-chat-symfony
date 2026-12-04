@@ -32,20 +32,26 @@ final readonly class ExportarTodosChatsService
         $chatsExportados = [];
 
         foreach ($this->chatRepository->iterarPorDonoEmBlocos($donoId) as $blocoChats) {
+            $chatsPorUuid = [];
+            $uuidsDoBloco = [];
             foreach ($blocoChats as $chat) {
                 $chatUuid = $chat->uuid();
-                if (null === $chatUuid) {
-                    continue;
+                if (null !== $chatUuid) {
+                    $chatsPorUuid[(string) $chatUuid] = $chat;
+                    $uuidsDoBloco[] = $chatUuid;
                 }
+            }
 
-                $mensagensExportadas = [];
-                foreach ($this->mensagemRepository->iterarPorChatEmBlocos($chatUuid) as $blocoMensagens) {
-                    foreach ($blocoMensagens as $mensagem) {
-                        $mensagensExportadas[] = MensagemExportadaDTO::deEntidade($mensagem);
-                    }
+            $mensagensPorChat = array_fill_keys(array_keys($chatsPorUuid), []);
+
+            foreach ($this->mensagemRepository->iterarPorChatsEmBlocos($uuidsDoBloco) as $blocoMensagens) {
+                foreach ($blocoMensagens as $mensagem) {
+                    $mensagensPorChat[(string) $mensagem->chat()->uuid()][] = MensagemExportadaDTO::deEntidade($mensagem);
                 }
+            }
 
-                $chatsExportados[] = ChatExportadoDTO::deEntidade($chat, $mensagensExportadas);
+            foreach ($chatsPorUuid as $chatUuid => $chat) {
+                $chatsExportados[] = ChatExportadoDTO::deEntidade($chat, $mensagensPorChat[$chatUuid]);
             }
         }
 

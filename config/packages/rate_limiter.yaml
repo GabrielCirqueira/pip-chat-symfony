@@ -1,11 +1,21 @@
 framework:
     rate_limiter:
-        login_throttling:
+        api_busca:
             policy: 'token_bucket'
-            limit: 5
-            rate: { interval: '1 minute' }
-        
-        api_standard:
+            limit: 30
+            rate: { interval: '10 seconds', amount: 5 }
+
+        api_exportacao:
+            policy: 'sliding_window'
+            limit: 10
+            interval: '1 minute'
+
+        api_importacao:
             policy: 'token_bucket'
             limit: 60
-            rate: { interval: '1 minute' }
+            rate: { interval: '1 minute', amount: 60 }
+
+        api_registro:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '15 minutes'

@@ -306,8 +306,8 @@ Service devolve o dado. Erro previsto: `throw UsuarioException::emailDuplicado()
 | Exceção | Código HTTP | Comportamento |
 | :--- | :--- | :--- |
 | `ValidationFailedException` | 422 | Extrai o mapa de erros de validação por campo |
-| `DomainException` | Código do `getCode()` | Usa o código da exceção como status HTTP (400–422) |
-| `HttpException` | Código da exceção | Reutiliza o status HTTP da própria exceção |
+| `DomainException` | Código do `getCode()` | Usa o código da exceção como status HTTP (400, 401, 403, 404, 409, 422, 429, 500, 502; outro vira 400) |
+| `HttpException` | Código da exceção | Reutiliza o status e os cabeçalhos da exceção (ex.: 429 com `Retry-After`) |
 | Qualquer outra | 500 | Loga o stack trace completo; retorna mensagem genérica |
 
 Resposta padrão para erros de validação:
@@ -315,10 +315,10 @@ Resposta padrão para erros de validação:
 ```json
 {
   "success": false,
-  "error": "validation_failed",
+  "error": "Dados de formulário inválidos.",
   "details": {
-    "email": "Este e-mail já está em uso.",
-    "senha": "A senha deve ter no mínimo 8 caracteres."
+    "username": "O usuário deve ter ao menos 3 caracteres.",
+    "senha": "A senha deve ter ao menos 8 caracteres."
   }
 }
 ```

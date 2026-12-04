@@ -1,1 +1,1 @@
-export { ConteudoMarkdown } from './ConteudoMarkdown'
+export { ConteudoMarkdown } from './ConteudoMarkdownSobDemanda'

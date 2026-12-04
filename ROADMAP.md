@@ -51,7 +51,7 @@
 - [x] **56. Polimento visual e animações**
 - [x] **57. Primeiro acesso e onboarding**
 - [x] **58. Responsividade e acessibilidade**
-- [ ] **59. Desempenho, segurança e robustez**
+- [x] **59. Desempenho, segurança e robustez**
 - [ ] **60. Entrega e checklist final**
 
 ## Detalhamento

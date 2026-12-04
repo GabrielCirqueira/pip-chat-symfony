@@ -5,7 +5,7 @@
   "repository": "git@github.com:GabrielCirqueira/pip-chart-Pipchart.git",
   "author": "Desenvolvedor Gabriel Cirquiera",
   "license": "proprietary",
-  "private": false,
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host --config .tooling/frontend/vite.config.js",

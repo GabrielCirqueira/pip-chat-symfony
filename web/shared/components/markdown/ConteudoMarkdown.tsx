@@ -4,7 +4,7 @@ import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import remarkGfm from 'remark-gfm'
 
-interface ConteudoMarkdownProps {
+export interface ConteudoMarkdownProps {
   conteudo: string
   aoAlternarChecklist?: (indice: number) => void
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Busca;
 
+use App\Attribute\LimitarRequisicoes;
 use App\Controller\Common\DefaultController;
 use App\DataObject\Busca\BuscarMensagensDTO;
 use App\Serializer\Busca\BuscaSerializer;
@@ -24,6 +25,7 @@ final class BuscaController extends DefaultController
     }
 
     #[Route('', name: 'buscar', methods: ['GET'])]
+    #[LimitarRequisicoes('api_busca')]
     public function buscar(#[MapQueryString] BuscarMensagensDTO $dto = new BuscarMensagensDTO()): Response
     {
         $usuario = $this->resolverUsuario->executar();

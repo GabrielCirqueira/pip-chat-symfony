@@ -17,9 +17,9 @@ public function criar(#[MapRequestPayload] CriarUsuarioDTO $dto): Response
 }
 ```
 
-JSON: `{ "success": true, "data": ... }` ou `{ "success": false, "error": "username_taken" }`.
+JSON: `{ "success": true, "data": ... }` ou `{ "success": false, "error": "Este nome de usuário já está em uso." }`.
 
-Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCadastrado()`.
+Service devolve o dado. Erro previsto: `throw AuthException::usernameIndisponivel()` (409), que o `KernelExceptionListener` converte no envelope de erro.
 
 ---
 
