@@ -57,8 +57,8 @@
 | 44 | Etiquetas no backend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 45 | Etiquetas no frontend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 46 | API de busca global | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 47 | Tela de busca com destaque | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
-| 48 | Paleta de comandos Ctrl+K | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 47 | Tela de busca com destaque | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
+| 48 | Paleta de comandos Ctrl+K | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 49 | Mover mensagens e ordenar chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 50 | Picture-in-Picture em janela real | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 51 | Picture-in-Picture ao vivo e fallback | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

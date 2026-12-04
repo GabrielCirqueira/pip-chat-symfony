@@ -1,3 +1,4 @@
+import { PaletaComandos } from '@/shared/components/paleta'
 import { Box, Drawer, Flex, Portal } from '@chakra-ui/react'
 import { useCallback, useState } from 'react'
 import { Outlet } from 'react-router-dom'
@@ -50,6 +51,8 @@ export function AppLayout() {
           <Outlet />
         </Box>
       </Flex>
+
+      <PaletaComandos />
     </Flex>
   )
 }

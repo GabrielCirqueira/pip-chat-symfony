@@ -29,7 +29,11 @@ A **Busca Global** encontra mensagens por texto, etiqueta, chat, fixação e per
 
 ## Frontend (`web/features/`)
 
-- **Rota:** `/app/busca` já registrada em `web/App.tsx` com a página `web/features/busca/Busca.tsx` (placeholder até o tópico 47, que entrega campo, filtros, destaque do trecho e navegação até a mensagem).
-- **Atalhos de etiqueta (tópico 45):** `web/shared/components/etiqueta/` — `ChipsEtiqueta` renderiza os chips clicáveis das mensagens (`ItemMensagem`) e `BarraEtiquetas` mostra as etiquetas mais usadas na InicioChats; os dois levam a `/app/busca?etiqueta=<nome>`, deixando o filtro pronto na URL para a tela de busca.
+- **Rota:** `/app/busca` registrada em `web/App.tsx` com a página `web/features/busca/Busca.tsx` — campo de busca com debounce (400 ms via `useDebounce`), filtros (`FiltrosBusca`: período `de`/`ate`, fixadas, chips removíveis de etiqueta e chat), resultados paginados e estados de carregando, vazio e erro.
+- **Filtros na URL:** `useFiltrosUrl` (estendido no tópico 47) lê `q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate` e `pagina` da URL, permitindo links compartilháveis. Chips de etiqueta (`ChipsEtiqueta`, tópico 45) e `BarraEtiquetas` navegam para `/app/busca?etiqueta=<nome>` deixando o filtro pronto.
+- **Destaque no trecho:** `ResultadoBuscaItem` usa `dividirTrechoParaDestaque` (`utils.ts`) para separar o trecho em partes, envolvendo os termos da consulta em `<Text as="mark">` com cor `brand.subtle`.
+- **Navegação até a mensagem:** clique no resultado navega para `/app/chats/{chatUuid}?mensagem={mensagemUuid}` — o `useRolagemHistorico` existente carrega as páginas anteriores até localizar e destacar a mensagem.
+- **Atalhos de etiqueta (tópico 45):** `web/shared/components/etiqueta/` — `ChipsEtiqueta` renderiza os chips clicáveis das mensagens (`ItemMensagem`) e `BarraEtiquetas` mostra as etiquetas mais usadas na InicioChats.
 - **Sugestão no editor (tópico 45):** `EditorMensagemMarkdown` detecta `#` no cursor, sugere as etiquetas do usuário (`useEtiquetas`, com `staleTime` de 60 s) e insere no ponto certo; `Enter` confirma, `↑`/`↓` navegam e `Escape` fecha.
-- **API:** `web/shared/api/etiquetas.ts` (`GET /api/v1/etiquetas`) e hook `web/shared/hooks/useEtiquetas.ts`.
+- **Paleta Ctrl+K (tópico 48):** `web/shared/components/paleta/PaletaComandos.tsx` montada no `AppLayout` — busca chats e mensagens no mesmo campo, com ações rápidas (Nova nota, Ir para busca, Abrir configurações). Navegação `↑`/`↓`, `Enter` e `Escape`; atalho via `useAtalhoTeclado` em `web/shared/hooks/`.
+- **API:** `web/features/busca/api.ts` (`GET /api/v1/busca`) e `web/shared/api/etiquetas.ts` (`GET /api/v1/etiquetas`).

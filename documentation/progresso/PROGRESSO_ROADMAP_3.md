@@ -46,11 +46,19 @@
 
 ---
 
-### ⏳ Tópico 47 — Tela de busca com destaque
-- **Status**: Pendente
+### ✅ Tópico 47 — Tela de busca com destaque
+- **Status**: Concluído
+- **Implementação**: página `/app/busca` completa com campo de busca, filtros (`FiltrosBusca`: período `de`/`ate`, fixadas, chips removíveis de etiqueta e chat) e resultados paginados. `useFiltrosUrl` estendido para ler `q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate` da URL (link compartilhável); `useDebounce` (400 ms) limita as requisições. `ResultadoBuscaItem` destaca os termos da consulta no trecho via `dividirTrechoParaDestaque` (regex com escape), mostrando chat, data, fixação e etiquetas. Clique navega para `/app/chats/{uuid}?mensagem={uuid}` posicionando na mensagem. Estados de carregando (esqueleto), vazio (`EstadoVazio` com `SearchX`) e erro (`EstadoErroRede`) cobertos.
+- **Arquivos**: `web/features/busca/Busca.tsx`, `web/features/busca/types.ts`, `web/features/busca/api.ts`, `web/features/busca/utils.ts`, `web/features/busca/hooks/useBuscaMensagens.ts`, `web/features/busca/hooks/index.ts`, `web/features/busca/components/ResultadoBuscaItem.tsx`, `web/features/busca/components/FiltrosBusca.tsx`, `web/shared/hooks/useFiltrosUrl.ts`
 
-### ⏳ Tópico 48 — Paleta de comandos Ctrl+K
-- **Status**: Pendente
+---
+
+### ✅ Tópico 48 — Paleta de comandos Ctrl+K
+- **Status**: Concluído
+- **Implementação**: `PaletaComandos` em `web/shared/components/paleta/` montada no `AppLayout`, aberta por `Ctrl+K` (ou `Cmd+K`) em qualquer tela da área logada. Busca chats (filtro client-side via `useChats`) e mensagens (via `useBuscaMensagens` com debounce de 300 ms) no mesmo campo, com ações rápidas sempre visíveis (Nova nota → `/app?nova=1`, Ir para busca → `/app/busca`, Abrir configurações → `/app/configuracoes`). Navegação por `↑`/`↓`, `Enter` para selecionar e `Escape` para fechar. Atalho registrado pelo hook abstrato `useAtalhoTeclado` em `web/shared/hooks/` (sem `useEffect` em feature). Componente usa `Dialog.Root` do Chakra com dica de atalho no rodapé.
+- **Arquivos**: `web/shared/components/paleta/PaletaComandos.tsx`, `web/shared/components/paleta/index.ts`, `web/shared/hooks/useAtalhoTeclado.ts`, `web/shared/hooks/index.ts`, `web/layouts/AppLayout.tsx`
+
+---
 
 ### ⏳ Tópico 49 — Mover mensagens e ordenar chats
 - **Status**: Pendente
