@@ -36,4 +36,14 @@ class RefreshTokenRepository extends ServiceEntityRepository implements RefreshT
             ->getQuery()
             ->getResult();
     }
+
+    public function removerPorUsername(string $username): int
+    {
+        return (int) $this->createQueryBuilder('rt')
+            ->delete()
+            ->where('rt.username = :username')
+            ->setParameter('username', $username)
+            ->getQuery()
+            ->execute();
+    }
 }

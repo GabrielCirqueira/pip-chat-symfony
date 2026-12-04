@@ -7,6 +7,7 @@ namespace App\Controller\Auth;
 use App\Controller\Common\DefaultController;
 use App\Entity\Usuario;
 use App\Repository\UsuarioRepository;
+use App\Serializer\Usuario\UsuarioSerializer;
 use App\Service\Auth\ResolverUsuarioPorTokenService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +24,7 @@ final class AuthController extends DefaultController
         private readonly UserPasswordHasherInterface $hasher,
         private readonly ValidatorInterface $validator,
         private readonly ResolverUsuarioPorTokenService $resolverUsuario,
+        private readonly UsuarioSerializer $usuarioSerializer,
     ) {
     }
 
@@ -58,13 +60,7 @@ final class AuthController extends DefaultController
     {
         $usuario = $this->resolverUsuario->executar();
 
-        return $this->success([
-            'id' => $usuario->getId(),
-            'nomeCompleto' => $usuario->getNomeCompleto(),
-            'username' => $usuario->getUsername(),
-            'roles' => $usuario->getRoles(),
-            'criadoEm' => $usuario->getCriadoEm()->format(\DateTimeInterface::ATOM),
-        ]);
+        return $this->success($this->usuarioSerializer->serializar($usuario));
     }
 
     /**

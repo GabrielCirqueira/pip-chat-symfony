@@ -448,7 +448,7 @@ Código de referência: backend → `src/Controller/` e `src/Repository/`. Front
 | [DOCUMENTACAO_TECNICA.md](../referencia/DOCUMENTACAO_TECNICA.md) | 259–462 (§ 5) | § 6 front |
 | [NOVA-FUNCIONALIDADE.md](NOVA-FUNCIONALIDADE.md) | 42–154 (§ 3) | § 4 front |
 
-Auth JWT API: [AUTH.md](../stack/AUTH.md) linhas **1–26**. Pular 28–52.
+Auth JWT API e conta: [AUTH.md](../stack/AUTH.md) linhas **1–39**. Pular 41–68.
 Fila: [MESSENGER.md](../stack/MESSENGER.md) inteiro (curto).
 
 ### Frontend (página, layout, `Box`/`Text`, hook, rota)
@@ -462,7 +462,7 @@ Fila: [MESSENGER.md](../stack/MESSENGER.md) inteiro (curto).
 | [DOCUMENTACAO_TECNICA.md](../referencia/DOCUMENTACAO_TECNICA.md) | 464–718 (§ 6) | § 5 back |
 | [NOVA-FUNCIONALIDADE.md](NOVA-FUNCIONALIDADE.md) | 156–293 (§ 4) | § 3 back |
 
-Auth tela / store / interceptors: [AUTH.md](../stack/AUTH.md) linhas **28–52**. Pular 1–26.
+Auth tela / store / interceptors: [AUTH.md](../stack/AUTH.md) linhas **41–68**. Pular 1–39.
 
 ### DevOps, Docker, portas
 

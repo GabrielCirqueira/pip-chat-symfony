@@ -9,6 +9,7 @@ interface AuthStore {
   autenticado: boolean
   setAutenticado: (usuario: Usuario, token: string, refreshToken: string) => void
   setToken: (token: string, refreshToken: string) => void
+  atualizarUsuario: (usuario: Usuario) => void
   limpar: () => void
 }
 
@@ -28,6 +29,10 @@ export const useAuthStore = create<AuthStore>()(
       setToken: (token, refreshToken) => {
         localStorage.setItem('token', token)
         set({ token, refreshToken })
+      },
+
+      atualizarUsuario: (usuario) => {
+        set({ usuario })
       },
 
       limpar: () => {

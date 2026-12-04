@@ -1,18 +1,7 @@
-import type { RespostaErro } from '@/shared/types'
-import axios from 'axios'
+export { extrairMensagemErroApi } from '@/shared/utils'
 
 const SETE_DIAS_MS = 7 * 24 * 60 * 60 * 1000
 const formatadorRelativo = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' })
-
-/**
- * Extrai a mensagem de erro retornada pelo envelope da API ou usa o texto padrão.
- */
-export function extrairMensagemErroApi(erro: unknown, padrao: string): string {
-  if (axios.isAxiosError<RespostaErro>(erro) && erro.response?.data?.error) {
-    return erro.response.data.error
-  }
-  return padrao
-}
 
 /**
  * Formata uma data ISO em tempo relativo curto em português.

@@ -11,3 +11,4 @@ export { formatarMoeda, formatarPercentual, formatarNumero } from './formatarMoe
 export { corDoChat } from './corDoChat'
 export type { TokensCorChat, ValorCorChat } from './corDoChat'
 export { baixarJsonComoArquivo, gerarNomeArquivoBackup } from './baixarJson'
+export { extrairErrosCamposApi, extrairMensagemErroApi } from './extrairMensagemErroApi'

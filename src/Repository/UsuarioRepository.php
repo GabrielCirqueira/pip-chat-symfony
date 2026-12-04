@@ -29,6 +29,14 @@ class UsuarioRepository extends ServiceEntityRepository implements PasswordUpgra
         }
     }
 
+    public function remover(Usuario $usuario, bool $flush = true): void
+    {
+        $this->getEntityManager()->remove($usuario);
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
+
     public function buscarPorUsername(string $username): ?Usuario
     {
         return $this->findOneBy(['username' => $username]);

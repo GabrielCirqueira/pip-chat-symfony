@@ -1,0 +1,5 @@
+export { AbaAparencia } from './AbaAparencia'
+export { AbaConta } from './AbaConta'
+export { AbaDados } from './AbaDados'
+export { FormularioPerfil } from './FormularioPerfil'
+export { FormularioSenha } from './FormularioSenha'

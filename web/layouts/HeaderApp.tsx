@@ -1,10 +1,9 @@
 import { useTheme } from '@/contexts'
+import { useSair } from '@/features/auth'
 import { useAuthStore } from '@/stores'
 import { Box, Button, Center, HStack, IconButton, Text } from '@chakra-ui/react'
-import { useQueryClient } from '@tanstack/react-query'
 import { LogOut, Menu, MessageCircle, Moon, Sun, User } from 'lucide-react'
 import { memo } from 'react'
-import { useNavigate } from 'react-router-dom'
 
 interface HeaderAppProps {
   aoAbrirMenu: () => void
@@ -12,16 +11,8 @@ interface HeaderAppProps {
 
 export const HeaderApp = memo(function HeaderApp({ aoAbrirMenu }: HeaderAppProps) {
   const usuario = useAuthStore((s) => s.usuario)
-  const limpar = useAuthStore((s) => s.limpar)
   const { theme, toggleTheme } = useTheme()
-  const queryClient = useQueryClient()
-  const navigate = useNavigate()
-
-  function aoSair() {
-    queryClient.clear()
-    limpar()
-    navigate('/login', { replace: true })
-  }
+  const sair = useSair()
 
   return (
     <Box
@@ -93,7 +84,7 @@ export const HeaderApp = memo(function HeaderApp({ aoAbrirMenu }: HeaderAppProps
 
           <Button
             type="button"
-            onClick={aoSair}
+            onClick={() => sair()}
             variant="ghost"
             size="sm"
             color="fg.muted"

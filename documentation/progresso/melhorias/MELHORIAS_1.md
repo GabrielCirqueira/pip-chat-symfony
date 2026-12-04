@@ -15,3 +15,7 @@
 ### M3 — Corrigir `make phpstan` no repositório {#m3}
 - **Problema:** `.tooling/quality/phpstan.neon` apontava para `paths: [src]` (resolvido como `.tooling/quality/src`), e `JwtMasterCommand` mantinha propriedade `$params` não utilizada.
 - **Correção:** ajustado `paths` para `../../src` e removida a propriedade não usada, deixando `make phpstan` verde no nível 6.
+
+### M4 — Corrigir a rota de renovação do token no interceptor do Axios {#m4}
+- **Problema:** `web/config/api.ts` renovava o token em `/api/token/refresh`, mas o firewall do Symfony atende em `/api/v1/token/refresh`. A chamada voltava `401` (`JWT Token not found`) e o usuário era deslogado quando o access token expirava (1 hora), em vez de ter a sessão renovada.
+- **Correção:** URL de renovação e verificação de loop no interceptor trocadas para `/api/v1/token/refresh`. Conferido com `curl`: o caminho novo devolve token e refresh token novos.

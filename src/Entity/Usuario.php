@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\DataObject\Conta\AtualizarPerfilDTO;
 use App\Repository\UsuarioRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -70,6 +71,11 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
         $this->atualizadoEm = new \DateTimeImmutable();
 
         return $this;
+    }
+
+    public function atualizarPerfilPorDTO(AtualizarPerfilDTO $dto): void
+    {
+        $this->setNomeCompleto($dto->nomeCompleto());
     }
 
     public function getUsername(): string

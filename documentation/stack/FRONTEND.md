@@ -44,7 +44,7 @@ web/
 │   ├── busca/            Busca em chats e mensagens (`/app/busca`)
 │   ├── cadastro/         Página de cadastro
 │   ├── chats/            Início (`/app`), TelaChat (`/app/chats/:uuid`), types, api, schemas, hooks e components
-│   ├── configuracoes/    Preferências da conta e tema (`/app/configuracoes`)
+│   ├── configuracoes/    Abas Perfil, Aparência, Dados e Conta (`/app/configuracoes?aba=…`)
 │   ├── home/             Landing pública do PipChat
 │   ├── importacao/       Importação de backups com prévia e progresso em lotes (`/app/importacao`)
 │   └── not-found/        Página 404
@@ -81,7 +81,7 @@ O arquivo é gerado por `bash scripts/gerar-paleta-brand.sh` e não deve ser edi
 4. **Cores de chat** via `corDoChat` (`@/shared/utils`), nunca montando `chat.*` na mão.
 5. `colorPalette` só com escalas da paleta (`brand`, `green`, `red`, `orange`…).
 
-O tema claro/escuro é aplicado pela classe `dark` no `<html>`. A preferência fica em `localStorage.theme`, com fallback para `prefers-color-scheme`; um script em `templates/base.html.twig` aplica a classe antes do React montar para evitar flash.
+O tema claro/escuro é aplicado pela classe `dark` no `<html>`. A preferência fica em `localStorage.theme` com três valores: `light`, `dark` ou `system` (padrão). Em `system`, o `ThemeProvider` acompanha `prefers-color-scheme` ao vivo via `useMediaQuery`. `useTheme()` expõe `theme` (o tema efetivo), `preferencia`, `definirPreferencia` e `toggleTheme`. Um script em `templates/base.html.twig` aplica a classe antes do React montar para evitar flash.
 
 ## Primitivos (`@chakra-ui/react`)
 

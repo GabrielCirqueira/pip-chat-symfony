@@ -1,45 +1,60 @@
-import { useMountEffect, useUpdateEffect } from '@/shared/hooks'
+import { useMediaQuery, useMountEffect, useUpdateEffect } from '@/shared/hooks'
 import type * as React from 'react'
 import { createContext, useContext, useState } from 'react'
 
-type Theme = 'light' | 'dark'
+export type Theme = 'light' | 'dark'
+export type PreferenciaTema = Theme | 'system'
 
 type ThemeContextType = {
   theme: Theme
+  preferencia: PreferenciaTema
+  definirPreferencia: (preferencia: PreferenciaTema) => void
   toggleTheme: () => void
 }
 
+const CHAVE_TEMA = 'theme'
+const CONSULTA_TEMA_ESCURO = '(prefers-color-scheme: dark)'
+
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
-function temaInicial(): Theme {
-  const salvo = localStorage.getItem('theme')
-  if (salvo === 'light' || salvo === 'dark') return salvo
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+function preferenciaInicial(): PreferenciaTema {
+  const salvo = localStorage.getItem(CHAVE_TEMA)
+  if (salvo === 'light' || salvo === 'dark' || salvo === 'system') return salvo
+  return 'system'
 }
 
-function aplicarTema(theme: Theme) {
+function aplicarTema(theme: Theme, preferencia: PreferenciaTema) {
   const root = window.document.documentElement
   root.classList.remove('light', 'dark')
   root.classList.add(theme)
-  localStorage.setItem('theme', theme)
+  localStorage.setItem(CHAVE_TEMA, preferencia)
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(temaInicial)
+  const [preferencia, setPreferencia] = useState<PreferenciaTema>(preferenciaInicial)
+  const sistemaEscuro = useMediaQuery(CONSULTA_TEMA_ESCURO)
+  const temaDoSistema: Theme = sistemaEscuro ? 'dark' : 'light'
+  const theme: Theme = preferencia === 'system' ? temaDoSistema : preferencia
 
   useMountEffect(() => {
-    aplicarTema(theme)
+    aplicarTema(theme, preferencia)
   })
 
   useUpdateEffect(() => {
-    aplicarTema(theme)
-  }, [theme])
+    aplicarTema(theme, preferencia)
+  }, [theme, preferencia])
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+    setPreferencia(theme === 'light' ? 'dark' : 'light')
   }
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
+  return (
+    <ThemeContext.Provider
+      value={{ theme, preferencia, definirPreferencia: setPreferencia, toggleTheme }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  )
 }
 
 export function useTheme() {

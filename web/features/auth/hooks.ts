@@ -2,7 +2,7 @@ import { api } from '@/config/api'
 import type { RespostaApi } from '@/shared/types/api'
 import { toast } from '@/shared/ui/toaster'
 import { useAuthStore } from '@/stores'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import type {
@@ -81,4 +81,16 @@ export function useCadastro() {
       }
     },
   })
+}
+
+export function useSair() {
+  const limpar = useAuthStore((s) => s.limpar)
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+
+  return function sair(destino = '/login') {
+    queryClient.clear()
+    limpar()
+    navigate(destino, { replace: true })
+  }
 }
