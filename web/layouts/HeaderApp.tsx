@@ -75,8 +75,9 @@ export const HeaderApp = memo(function HeaderApp({ aoAbrirMenu }: HeaderAppProps
             borderWidth="1px"
             borderColor="border.muted"
             maxW="48"
+            display={{ base: 'none', sm: 'flex' }}
           >
-            <User size={14} />
+            <User size={14} aria-hidden="true" />
             <Text as="span" fontSize="sm" fontWeight="medium" truncate>
               {usuario?.nomeCompleto ?? usuario?.username}
             </Text>

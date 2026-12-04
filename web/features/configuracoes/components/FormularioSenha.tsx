@@ -1,7 +1,8 @@
+import { errosPorCampo } from '@/shared/utils'
 import { Button, Field, HStack, Input, Stack } from '@chakra-ui/react'
 import { type FormEvent, useState } from 'react'
 import { useAlterarSenha } from '../hooks'
-import { type DadosFormularioSenha, errosPorCampo, esquemaSenha } from '../schemas'
+import { type DadosFormularioSenha, esquemaSenha } from '../schemas'
 import { SecaoConfiguracao } from './SecaoConfiguracao'
 
 const FORMULARIO_VAZIO: DadosFormularioSenha = {

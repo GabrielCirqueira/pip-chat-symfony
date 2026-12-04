@@ -2,7 +2,18 @@ import { useBuscaMensagens } from '@/features/busca/hooks'
 import { useChats } from '@/features/chats/hooks'
 import { useAtalhoTeclado, useDebounce } from '@/shared/hooks'
 import { corDoChat } from '@/shared/utils'
-import { Box, Center, Dialog, HStack, Input, Portal, Spinner, Text, VStack } from '@chakra-ui/react'
+import {
+  Box,
+  Center,
+  CloseButton,
+  Dialog,
+  HStack,
+  Input,
+  Portal,
+  Spinner,
+  Text,
+  VStack,
+} from '@chakra-ui/react'
 import { FileText, Hash, type LucideIcon, MessageSquare, Search, Settings } from 'lucide-react'
 import { type KeyboardEvent, useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -264,7 +275,9 @@ export function PaletaComandos() {
               </HStack>
             </Box>
 
-            <Dialog.CloseTrigger />
+            <Dialog.CloseTrigger asChild>
+              <CloseButton size="sm" aria-label="Fechar busca" />
+            </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>
       </Portal>

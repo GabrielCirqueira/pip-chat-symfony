@@ -38,7 +38,8 @@ web/
 ├── main.tsx              Entry point — ChakraProvider, ThemeProvider, Toaster
 ├── App.tsx               Router raiz (createBrowserRouter)
 ├── config/theme/theme.ts Sistema Chakra (paleta brand, gerado)
-│   └── movimento.ts      Keyframes, animationStyles e reduced-motion (`configMovimento`)
+│   ├── movimento.ts      Keyframes, animationStyles e reduced-motion (`configMovimento`)
+│   └── acessibilidade.ts Alvos de toque de 44 px em `pointer: coarse` (`configAcessibilidade`)
 ├── config/api.ts         Instância Axios centralizada com interceptores JWT
 ├── features/
 │   ├── auth/             Login, ModalAuth, hooks e types de autenticação
@@ -65,7 +66,7 @@ web/
 │   ├── ui/chart.tsx      wrappers Recharts
 │   ├── hooks/            useDebounce, useMountEffect, useMediaQuery, useFiltrosUrl, useRolagemHistorico, useRascunhoLocal, useSEO
 │   ├── components/       ErrorBoundary, DialogOuDrawer, estado/ (EstadoErroRede, EstadoVazio)
-│   └── utils/            lazyWithRetry, corDoChat, extrairMensagemErroApi, formatadores
+│   └── utils/            lazyWithRetry, corDoChat, extrairMensagemErroApi, errosPorCampo, resumirMarkdown, formatadores
 └── stores/useAuthStore.ts Estado de autenticação (Zustand + localStorage)
 ```
 

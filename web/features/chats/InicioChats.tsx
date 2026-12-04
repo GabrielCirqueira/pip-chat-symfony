@@ -174,9 +174,18 @@ export function Component() {
 
             <Menu.Root onSelect={(detalhes) => setOrdenacao(detalhes.value as OrdenacaoChat)}>
               <Menu.Trigger asChild>
-                <Button type="button" size="sm" variant="ghost" color="fg.muted">
-                  <ArrowUpDown size={14} />
-                  Ordenar: {ROTULOS_ORDENACAO[ordenacao]}
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  color="fg.muted"
+                  aria-label={`Ordenar chats por ${ROTULOS_ORDENACAO[ordenacao]}`}
+                >
+                  <ArrowUpDown size={14} aria-hidden="true" />
+                  <Text as="span" display={{ base: 'none', sm: 'inline' }}>
+                    Ordenar:
+                  </Text>
+                  {ROTULOS_ORDENACAO[ordenacao]}
                 </Button>
               </Menu.Trigger>
               <Portal>

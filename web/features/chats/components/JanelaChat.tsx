@@ -31,7 +31,7 @@ export function JanelaChat({
 
   return (
     <JanelaPictureInPicture janela={janela}>
-      <VStack align="stretch" gap="3" p="4" minH="100vh" bg="bg" color="fg">
+      <VStack align="stretch" gap="3" p="4" minH="100dvh" bg="bg" color="fg">
         <HStack justify="space-between" gap="2">
           <HStack gap="2" minW="0" flex="1">
             <Text as="span" fontSize="xl" aria-hidden="true">

@@ -68,6 +68,6 @@
 | 55 | Configurações e conta | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 56 | Polimento visual e animações | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 57 | Primeiro acesso e onboarding | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 58 | Responsividade e acessibilidade | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 58 | Responsividade e acessibilidade | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 59 | Desempenho, segurança e robustez | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 60 | Entrega e checklist final | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

@@ -1,26 +1,11 @@
-import { useCadastro } from '@/features/auth'
+import { esquemaCadastro, useCadastro } from '@/features/auth'
+import { errosPorCampo } from '@/shared/utils'
 import { Button, Card, Field, Heading, Input, Link, Stack, Text } from '@chakra-ui/react'
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
-import { z } from 'zod'
+import type { z } from 'zod'
 
-const schema = z
-  .object({
-    nomeCompleto: z.string().min(3, 'O nome deve ter ao menos 3 caracteres.').max(255),
-    username: z
-      .string()
-      .min(3, 'O usuário deve ter ao menos 3 caracteres.')
-      .max(100)
-      .regex(/^[a-zA-Z0-9._-]+$/, 'Só letras, números, pontos, hífens e underscores.'),
-    senha: z.string().min(8, 'A senha deve ter ao menos 8 caracteres.'),
-    confirmacaoSenha: z.string().min(1, 'Confirme sua senha.'),
-  })
-  .refine((data) => data.senha === data.confirmacaoSenha, {
-    message: 'As senhas não coincidem.',
-    path: ['confirmacaoSenha'],
-  })
-
-type FormValues = z.infer<typeof schema>
+type FormValues = z.infer<typeof esquemaCadastro>
 
 const emptyForm: FormValues = {
   nomeCompleto: '',
@@ -41,13 +26,9 @@ export function Component() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const result = schema.safeParse(form)
+    const result = esquemaCadastro.safeParse(form)
     if (!result.success) {
-      const fieldErrors: Record<string, string> = {}
-      for (const issue of result.error.issues) {
-        fieldErrors[issue.path[0] as string] = issue.message
-      }
-      setErros(fieldErrors)
+      setErros(errosPorCampo(result.error.issues))
       return
     }
     cadastro.mutate(result.data)

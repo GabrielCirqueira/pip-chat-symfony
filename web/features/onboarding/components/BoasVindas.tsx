@@ -7,6 +7,7 @@ import {
   Heading,
   IconButton,
   SimpleGrid,
+  Stack,
   Text,
   VStack,
 } from '@chakra-ui/react'
@@ -123,7 +124,8 @@ export function BoasVindas({
           ))}
         </SimpleGrid>
 
-        <HStack
+        <Stack
+          direction={{ base: 'column', sm: 'row' }}
           gap="3"
           p="4"
           rounded="xl"
@@ -131,11 +133,13 @@ export function BoasVindas({
           borderWidth="1px"
           borderColor="border.muted"
           justify="space-between"
-          flexWrap="wrap"
+          align={{ base: 'stretch', sm: 'center' }}
         >
-          <HStack gap="3" minW="0" flex="1">
-            <History size={20} />
-            <VStack align="start" gap="0">
+          <HStack gap="3" minW="0" flex="1" align="start">
+            <Box flexShrink={0} pt="0.5" color="brand.fg">
+              <History size={20} aria-hidden="true" />
+            </Box>
+            <VStack align="start" gap="0" minW="0" flex="1">
               <Text fontSize="sm" fontWeight="semibold">
                 Trazer meu histórico do PipChat antigo
               </Text>
@@ -147,7 +151,7 @@ export function BoasVindas({
           <Button asChild size="sm" colorPalette="brand">
             <RouterLink to="/app/importacao">Importar histórico</RouterLink>
           </Button>
-        </HStack>
+        </Stack>
 
         <HStack gap="2" flexWrap="wrap" justify="space-between">
           <Button

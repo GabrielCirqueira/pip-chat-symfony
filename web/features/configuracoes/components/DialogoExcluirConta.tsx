@@ -1,8 +1,9 @@
 import { DialogOuDrawer } from '@/shared/components/responsive'
+import { errosPorCampo } from '@/shared/utils'
 import { Button, Field, HStack, Input, Stack, Text } from '@chakra-ui/react'
 import { type FormEvent, useState } from 'react'
 import { useExcluirConta } from '../hooks'
-import { TEXTO_CONFIRMACAO_EXCLUSAO, errosPorCampo, esquemaExclusaoConta } from '../schemas'
+import { TEXTO_CONFIRMACAO_EXCLUSAO, esquemaExclusaoConta } from '../schemas'
 
 interface DialogoExcluirContaProps {
   aberto: boolean

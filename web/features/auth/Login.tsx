@@ -1,13 +1,8 @@
-import { useLogin } from '@/features/auth'
+import { esquemaLogin, useLogin } from '@/features/auth'
+import { errosPorCampo } from '@/shared/utils'
 import { Button, Card, Field, Heading, Input, Link, Stack, Text } from '@chakra-ui/react'
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
-import { z } from 'zod'
-
-const schema = z.object({
-  username: z.string().min(1, 'Informe o nome de usuário.'),
-  senha: z.string().min(1, 'Informe a senha.'),
-})
 
 export function Component() {
   const login = useLogin()
@@ -21,13 +16,9 @@ export function Component() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const result = schema.safeParse(form)
+    const result = esquemaLogin.safeParse(form)
     if (!result.success) {
-      const fieldErrors: Record<string, string> = {}
-      for (const issue of result.error.issues) {
-        fieldErrors[issue.path[0] as string] = issue.message
-      }
-      setErros(fieldErrors)
+      setErros(errosPorCampo(result.error.issues))
       return
     }
     login.mutate(result.data)

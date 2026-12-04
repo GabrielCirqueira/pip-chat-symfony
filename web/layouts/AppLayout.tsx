@@ -1,5 +1,5 @@
 import { PaletaComandos } from '@/shared/components/paleta'
-import { Box, Drawer, Flex, Portal } from '@chakra-ui/react'
+import { Box, CloseButton, Drawer, Flex, Portal } from '@chakra-ui/react'
 import { useCallback, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { HeaderApp } from './HeaderApp'
@@ -17,7 +17,7 @@ export function AppLayout() {
   }
 
   return (
-    <Flex minH="100vh" bg="bg" color="fg">
+    <Flex minH="100dvh" bg="bg" color="fg">
       <Box
         as="aside"
         display={{ base: 'none', lg: 'flex' }}
@@ -27,7 +27,7 @@ export function AppLayout() {
         borderColor="border"
         position="sticky"
         top="0"
-        h="100vh"
+        h="100dvh"
       >
         <SidebarApp />
       </Box>
@@ -40,7 +40,9 @@ export function AppLayout() {
               <Drawer.Body p="0">
                 <SidebarApp aoNavegar={fecharDrawer} />
               </Drawer.Body>
-              <Drawer.CloseTrigger />
+              <Drawer.CloseTrigger asChild>
+                <CloseButton size="sm" aria-label="Fechar navegação" />
+              </Drawer.CloseTrigger>
             </Drawer.Content>
           </Drawer.Positioner>
         </Portal>

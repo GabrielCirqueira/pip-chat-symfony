@@ -37,11 +37,3 @@ export type DadosFormularioSenha = z.infer<typeof esquemaSenha>
 /**
  * Converte os problemas de validação do Zod em um mapa campo → mensagem.
  */
-export function errosPorCampo(problemas: z.core.$ZodIssue[]): Record<string, string> {
-  const erros: Record<string, string> = {}
-  for (const problema of problemas) {
-    const campo = String(problema.path[0] ?? '')
-    if (!erros[campo]) erros[campo] = problema.message
-  }
-  return erros
-}

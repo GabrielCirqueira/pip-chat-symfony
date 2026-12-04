@@ -34,7 +34,7 @@ Tokens semânticos (light/dark automático):
 | Token | Propósito |
 | :--- | :--- |
 | **brand.contrast** | Texto/ícone sobre `brand.solid` |
-| **brand.solid** | Cor principal — CTAs, destaques |
+| **brand.solid** | Cor principal — CTAs, destaques (`600` nos dois temas, para o texto branco manter 4,5:1) |
 | **brand.fg** | Texto e ícones brand |
 | **brand.subtle** | Fundo sutil de destaque |
 | **brand.muted** | Fundo/borda intermediária |
@@ -45,8 +45,8 @@ Tokens semânticos (light/dark automático):
 | **bg.panel** | Surface de cards |
 | **bg.emphasized** | Superfície de maior contraste |
 | **fg** | Títulos e texto de ênfase |
-| **fg.muted** | Corpo de texto |
-| **fg.subtle** | Texto secundário |
+| **fg.muted** | Corpo de texto (claro `grey.700`, escuro `grey.300`) |
+| **fg.subtle** | Texto secundário (claro `grey.600`, escuro `grey.400`) — o tom mais claro com contraste AA (4,5:1) sobre `bg` e `bg.subtle` |
 | **fg.inverted** | Texto sobre superfícies escuras |
 | **border** / **border.muted** | Bordas |
 | **border.emphasized** | Borda de destaque |
@@ -507,6 +507,21 @@ Quando uma página tem navegação lateral complexa (tabs, seções), substituir
 
 ---
 
+### 11.6 Altura de tela e alvos de toque
+
+- Use `100dvh`, nunca `100vh`: no celular, `100vh` ignora a barra do navegador e corta o rodapé (o composer do chat).
+- `web/config/theme/acessibilidade.ts` garante 44 × 44 px em todo `button`, `.chakra-button`, `[role=button|tab|menuitem|option]` e checkbox quando `pointer: coarse`. No mouse, botões `xs`/`sm` continuam compactos. Não é preciso repetir `minH` nos componentes.
+- Ações secundárias que não cabem no celular vão para um menu "Mais ações" (`EllipsisVertical`), como no `CabecalhoChat`. A ação principal da tela (PiP no chat) fica sempre visível.
+- Rótulo longo de botão some no `base` e o ícone fica (ex.: "Ordenar:" e "Sair"); nesse caso o botão leva `aria-label` completo.
+
+### 11.7 Acessibilidade
+
+- `aria-label` em português em todo `IconButton` e em todo botão cujo texto some no celular.
+- Ícone decorativo ao lado de texto leva `aria-hidden="true"`.
+- Foco visível: não remova `outline`; cards-link usam `_focusVisible={{ outlineWidth: '2px', outlineColor: 'brand.focusRing' }}`.
+- Elemento clicável que não é `button`/`a` precisa de `role="button"`, `tabIndex={0}` e Enter/Espaço (ver `ResultadoBuscaItem`).
+- Auditoria: axe-core (`wcag2a`, `wcag2aa`, `best-practice`) nas telas do app, nos dois temas, sem violações (a barra de debug do Symfony, só em dev, fica de fora).
+
 ## 12. Iconografia
 
 ### 12.1 Biblioteca Oficial
@@ -584,11 +599,14 @@ Mobile: sidebar hidden → FAB → Drawer fullscreen
 
 **Todo modal que abre em desktop como Dialog deve abrir em mobile como Drawer (bottom sheet).** Nunca um Dialog em tela toda no mobile.
 
-Implemente com:
+Use sempre o componente pronto `DialogOuDrawer` (`web/shared/components/responsive/DialogOuDrawer.tsx`), que troca de um para o outro em 768 px e já traz o botão de fechar com `aria-label="Fechar"`:
 ```tsx
-const isDesktop = useMediaQuery('(min-width: 768px)')
-return isDesktop ? <Dialog.Root>...</Dialog.Root> : <Drawer.Root>...</Drawer.Root>
+<DialogOuDrawer aberto={aberto} aoFechar={fechar} titulo="Editar chat" icone={<Pencil size={16} />} tamanho="sm">
+  ...
+</DialogOuDrawer>
 ```
+
+Exceções conscientes: a paleta Ctrl+K (sempre Dialog no topo, como toda paleta de comandos) e a navegação lateral do app (Drawer à esquerda). Todo `CloseTrigger` usa `asChild` com `<CloseButton aria-label="…" />`; vazio, ele vira um botão sem nome e invisível.
 
 ### 14.2 Dialog Desktop
 
@@ -764,4 +782,10 @@ Antes de fazer PR ou considerar qualquer componente/tela finalizado:
 **Responsividade**
 - [ ] Props escritas mobile-first (`base`, `sm`, `md`, `lg`)?
 - [ ] FAB considerado para navegação complexa no mobile?
-- [ ] Alvos de toque mínimo de 44px em elementos clicáveis mobile?
+- [ ] Alvos de toque mínimo de 44px em elementos clicáveis mobile (automático via `acessibilidade.ts`)?
+- [ ] `100dvh` no lugar de `100vh`?
+
+**Acessibilidade**
+- [ ] `aria-label` em português em todo botão só com ícone?
+- [ ] Foco visível e ordem de Tab natural?
+- [ ] Contraste AA (4,5:1) nos dois temas? Texto secundário com `fg.subtle`, nunca mais claro?

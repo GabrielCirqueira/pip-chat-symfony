@@ -50,7 +50,7 @@
 - [x] **55. Configurações e conta**
 - [x] **56. Polimento visual e animações**
 - [x] **57. Primeiro acesso e onboarding**
-- [ ] **58. Responsividade e acessibilidade**
+- [x] **58. Responsividade e acessibilidade**
 - [ ] **59. Desempenho, segurança e robustez**
 - [ ] **60. Entrega e checklist final**
 

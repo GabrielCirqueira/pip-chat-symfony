@@ -1,8 +1,9 @@
+import { errosPorCampo } from '@/shared/utils'
 import { useAuthStore } from '@/stores'
 import { Button, Field, HStack, Input, Stack } from '@chakra-ui/react'
 import { type FormEvent, useState } from 'react'
 import { useAtualizarPerfil } from '../hooks'
-import { errosPorCampo, esquemaPerfil } from '../schemas'
+import { esquemaPerfil } from '../schemas'
 import { SecaoConfiguracao } from './SecaoConfiguracao'
 
 export function FormularioPerfil() {

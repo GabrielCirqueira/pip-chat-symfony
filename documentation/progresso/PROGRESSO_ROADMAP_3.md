@@ -121,8 +121,12 @@
 
 ---
 
-### ⏳ Tópico 58 — Responsividade e acessibilidade
-- **Status**: Pendente
+### ✅ Tópico 58 — Responsividade e acessibilidade
+- **Status**: Concluído
+- **Implementação**: auditoria com axe-core (`wcag2a`, `wcag2aa`, `best-practice`) em Início, Chat, Busca, Configurações e Importação, nos temas claro e escuro, e em celular emulado (390 px, toque). Contraste AA corrigido na origem, no gerador de paleta e no tema gerado: `fg.subtle` claro passou para `grey.600` (de 3,7:1 para 5,3:1), `fg.muted` claro para `grey.700`, e `*.solid` no escuro para o tom `600` (texto branco sobre `brand.solid` de 4,2:1 para 6:1). Sobrou só a barra de debug do Symfony, que existe apenas em dev. Novo `web/config/theme/acessibilidade.ts` garante alvos de 44 × 44 px em telas de toque (`pointer: coarse`) para botões, botões-link, abas, itens de menu e checkboxes, sem inflar a interface no mouse. `100vh` trocado por `100dvh` em todos os layouts. Os `CloseTrigger` vazios (botões sem nome e invisíveis) do `DialogOuDrawer`, do drawer de navegação e da paleta Ctrl+K viraram `CloseButton` com `aria-label`. O `ModalAuth` era o único Dialog fixo: passou a usar `DialogOuDrawer` (que ganhou `icone` e `tamanho`) e os hooks `useLogin`/`useCadastro`. Antes ele repetia a lógica de login e descartava `onboardingConcluido`. Os esquemas Zod de login e cadastro ficaram em `features/auth/schemas.ts`, e `errosPorCampo` passou para `shared/utils`. No celular, o cabeçalho do chat junta exportar, fixar, arquivar e editar num menu "Mais ações" (o PiP continua visível); o chip do usuário some abaixo de `sm`; "Ordenar:" vira só o critério, com `aria-label` completo; e o cartão de histórico das boas-vindas empilha. Teclado conferido: foco visível em todos os 30 primeiros Tabs do Início e a paleta Ctrl+K navegável por setas e Enter, sem rolagem horizontal em 390 e 820 px.
+- **Arquivos**: `web/config/theme/acessibilidade.ts`, `web/config/theme/theme.ts`, `scripts/gerar-paleta-brand.mjs`, `web/shared/components/responsive/DialogOuDrawer.tsx`, `web/shared/components/paleta/PaletaComandos.tsx`, `web/layouts/AppLayout.tsx`, `web/layouts/HeaderApp.tsx`, `web/layouts/AuthLayout.tsx`, `web/layouts/MainLayout.tsx`, `web/features/auth/ModalAuth.tsx`, `web/features/auth/schemas.ts`, `web/features/auth/Login.tsx`, `web/features/cadastro/Cadastro.tsx`, `web/shared/utils/errosPorCampo.ts`, `web/features/configuracoes/`, `web/features/chats/components/CabecalhoChat.tsx`, `web/features/chats/InicioChats.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/chats/components/JanelaChat.tsx`, `web/features/chats/components/JanelaMensagem.tsx`, `web/features/onboarding/components/BoasVindas.tsx`, `documentation/guias/DESIGN.md`
+
+---
 
 ### ⏳ Tópico 59 — Desempenho, segurança e robustez
 - **Status**: Pendente

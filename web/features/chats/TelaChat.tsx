@@ -213,7 +213,7 @@ export function Component() {
 
   if (carregandoChat) {
     return (
-      <Flex direction="column" h="calc(100vh - 3.5rem)">
+      <Flex direction="column" h="calc(100dvh - 3.5rem)">
         <Box px={{ base: '4', md: '6' }} py="3.5" borderBottomWidth="1px" borderColor="border">
           <HStack gap="3" maxW="4xl" mx="auto">
             <Skeleton boxSize="10" rounded="xl" />
@@ -281,7 +281,7 @@ export function Component() {
   }
 
   return (
-    <Flex direction="column" h="calc(100vh - 3.5rem)" bg="bg">
+    <Flex direction="column" h="calc(100dvh - 3.5rem)" bg="bg">
       <CabecalhoChat
         chat={chat}
         aoEditar={() => setEditandoChat(true)}

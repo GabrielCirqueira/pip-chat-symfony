@@ -1,5 +1,5 @@
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
-import { Dialog, Drawer, Portal } from '@chakra-ui/react'
+import { CloseButton, Dialog, Drawer, HStack, Portal } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
 
 export interface DialogOuDrawerProps {
@@ -7,6 +7,8 @@ export interface DialogOuDrawerProps {
   aoFechar: () => void
   titulo: string
   descricao?: string
+  icone?: ReactNode
+  tamanho?: 'sm' | 'md' | 'lg'
   children: ReactNode
   footer?: ReactNode
 }
@@ -16,6 +18,8 @@ export function DialogOuDrawer({
   aoFechar,
   titulo,
   descricao,
+  icone,
+  tamanho = 'md',
   children,
   footer,
 }: DialogOuDrawerProps) {
@@ -33,12 +37,17 @@ export function DialogOuDrawer({
           <Drawer.Positioner>
             <Drawer.Content>
               <Drawer.Header>
-                <Drawer.Title>{titulo}</Drawer.Title>
+                <HStack gap="2.5">
+                  {icone}
+                  <Drawer.Title>{titulo}</Drawer.Title>
+                </HStack>
                 {descricao && <Drawer.Description>{descricao}</Drawer.Description>}
               </Drawer.Header>
               <Drawer.Body>{children}</Drawer.Body>
               {footer && <Drawer.Footer>{footer}</Drawer.Footer>}
-              <Drawer.CloseTrigger />
+              <Drawer.CloseTrigger asChild>
+                <CloseButton size="sm" aria-label="Fechar" />
+              </Drawer.CloseTrigger>
             </Drawer.Content>
           </Drawer.Positioner>
         </Portal>
@@ -47,18 +56,23 @@ export function DialogOuDrawer({
   }
 
   return (
-    <Dialog.Root open={aberto} onOpenChange={aoMudarAbertura} placement="center">
+    <Dialog.Root open={aberto} onOpenChange={aoMudarAbertura} placement="center" size={tamanho}>
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title>{titulo}</Dialog.Title>
+              <HStack gap="2.5">
+                {icone}
+                <Dialog.Title>{titulo}</Dialog.Title>
+              </HStack>
               {descricao && <Dialog.Description>{descricao}</Dialog.Description>}
             </Dialog.Header>
             <Dialog.Body>{children}</Dialog.Body>
             {footer && <Dialog.Footer>{footer}</Dialog.Footer>}
-            <Dialog.CloseTrigger />
+            <Dialog.CloseTrigger asChild>
+              <CloseButton size="sm" aria-label="Fechar" />
+            </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>
       </Portal>

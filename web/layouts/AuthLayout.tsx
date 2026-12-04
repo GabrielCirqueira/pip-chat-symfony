@@ -4,7 +4,7 @@ import { Outlet, Link as RouterLink } from 'react-router-dom'
 
 export function AuthLayout() {
   return (
-    <VStack minH="100vh" align="center" justify="center" px="4" py="12" gap="0">
+    <VStack minH="100dvh" align="center" justify="center" px="4" py="12" gap="0">
       <Link asChild mb="8">
         <RouterLink to="/">
           <HStack>
