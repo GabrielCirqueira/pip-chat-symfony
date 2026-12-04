@@ -19,3 +19,7 @@
 ### M4 — Corrigir a rota de renovação do token no interceptor do Axios {#m4}
 - **Problema:** `web/config/api.ts` renovava o token em `/api/token/refresh`, mas o firewall do Symfony atende em `/api/v1/token/refresh`. A chamada voltava `401` (`JWT Token not found`) e o usuário era deslogado quando o access token expirava (1 hora), em vez de ter a sessão renovada.
 - **Correção:** URL de renovação e verificação de loop no interceptor trocadas para `/api/v1/token/refresh`. Conferido com `curl`: o caminho novo devolve token e refresh token novos.
+
+### M5 — Prévias sem sintaxe markdown {#m5}
+- **Problema:** com o markdown nas mensagens (tópico 41), a prévia da última nota no `CartaoChat` e o bloco de mensagens fixadas mostravam o texto cru (`## Título`, `**negrito**`, `- [ ] item`).
+- **Correção:** novo `resumirMarkdown` em `web/shared/utils/resumirMarkdown.ts`, que transforma o markdown numa linha de texto puro (títulos, ênfases, links, listas, checklists, código e citações), sem mexer em `snake_case` nem em `2 * 3`. Usado no `CartaoChat` e no `BlocoMensagensFixadas`.

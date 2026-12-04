@@ -1,5 +1,5 @@
 import { atrasoEntradaEmCascata } from '@/config/theme/movimento'
-import { corDoChat } from '@/shared/utils'
+import { corDoChat, resumirMarkdown } from '@/shared/utils'
 import { Box, Center, HStack, Heading, IconButton, Link, Text, VStack } from '@chakra-ui/react'
 import { Archive, ArchiveRestore, MessageSquareText, Pencil, Pin, PinOff } from 'lucide-react'
 import { memo } from 'react'
@@ -87,7 +87,7 @@ export const CartaoChat = memo(function CartaoChat({
 
             <Text fontSize="sm" color="fg.muted" lineClamp={2} minH="10" flex="1">
               {chat.ultimaMensagem
-                ? chat.ultimaMensagem.conteudo
+                ? resumirMarkdown(chat.ultimaMensagem.conteudo)
                 : 'Nenhuma mensagem ainda — toque para escrever.'}
             </Text>
 

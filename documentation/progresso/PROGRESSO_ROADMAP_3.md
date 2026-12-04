@@ -114,8 +114,12 @@
 
 ---
 
-### ⏳ Tópico 57 — Primeiro acesso e onboarding
-- **Status**: Pendente
+### ✅ Tópico 57 — Primeiro acesso e onboarding
+- **Status**: Concluído
+- **Implementação**: `Usuario` ganhou `onboardingConcluidoEm` (migration `Version20261204173900` gerada por `make doctrine-diff`), com `concluirOnboarding()` idempotente e `isOnboardingConcluido()`, exposto como `onboardingConcluido` pelo `UsuarioSerializer`. `OnboardingController` (`/api/v1/onboarding`) orquestrado por `OnboardingFeature`: `POST /conclusao` (`ConcluirOnboardingService`) e `POST /chat-exemplo` (`CriarChatExemploOnboardingService`, que monta pelo Aggregate Root o chat "Boas-vindas ao PipChat" com nota em markdown fixada, checklist e `#etiquetas` sincronizadas, idempotente por `idOrigem` via novo `ChatRepository::buscarPorDonoEIdOrigem`). No front, feature `web/features/onboarding/` com o quadro `BoasVindas` no topo da InicioChats: três passos (`PassoOnboarding`) concluídos a partir dos dados reais (chats e notas) e do registro local de PiP aberto (`marcarPipComoExperimentado`, chamado no `TelaChat`), cartão "Trazer meu histórico do PipChat antigo" levando à importação, botão de chat de exemplo e dispensa com um clique (`X`, "Agora não" ou "Fechar"), persistida no servidor e refletida no `useAuthStore`. O login passou a guardar o usuário como vem de `/auth/me`. Fluxo conferido no navegador headless: chat de exemplo criado, 2 de 3 passos marcados, quadro dispensado e não reaparece ao recarregar. Junto, a melhoria M5: prévias de cartão e de mensagens fixadas sem sintaxe markdown (`resumirMarkdown`).
+- **Arquivos**: `src/Entity/Usuario.php`, `migrations/Version20261204173900.php`, `src/Controller/Onboarding/OnboardingController.php`, `src/Feature/Onboarding/OnboardingFeature.php`, `src/Service/Onboarding/ConcluirOnboardingService.php`, `src/Service/Onboarding/CriarChatExemploOnboardingService.php`, `src/Repository/ChatRepository.php`, `src/Serializer/Usuario/UsuarioSerializer.php`, `web/features/onboarding/`, `web/features/chats/InicioChats.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/auth/hooks.ts`, `web/features/auth/types.ts`, `web/shared/types/index.ts`, `web/shared/utils/resumirMarkdown.ts`, `web/features/chats/components/CartaoChat.tsx`, `web/features/chats/components/BlocoMensagensFixadas.tsx`, `documentation/funcionalidades/ONBOARDING.md`, `documentation/stack/BACKEND.md`, `documentation/stack/FRONTEND.md`, `documentation/README.md`
+
+---
 
 ### ⏳ Tópico 58 — Responsividade e acessibilidade
 - **Status**: Pendente

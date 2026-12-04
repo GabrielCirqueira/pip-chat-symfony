@@ -48,6 +48,7 @@ web/
 │   ├── configuracoes/    Abas Perfil, Aparência, Dados e Conta (`/app/configuracoes?aba=…`)
 │   ├── home/             Landing pública do PipChat
 │   ├── importacao/       Importação de backups com prévia e progresso em lotes (`/app/importacao`)
+│   ├── onboarding/       Quadro de boas-vindas do primeiro acesso (passos, chat de exemplo)
 │   └── not-found/        Página 404
 ├── layouts/
 │   ├── MainLayout.tsx    Casca pública: Header + Outlet + Footer

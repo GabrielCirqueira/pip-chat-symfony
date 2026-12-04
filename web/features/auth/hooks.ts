@@ -27,19 +27,7 @@ export function useLogin() {
       const { data: meResposta } = await api.get<RespostaApi<RespostaMe>>('/api/v1/auth/me', {
         headers: { Authorization: `Bearer ${loginData.token}` },
       })
-      const meData = meResposta.data
-
-      setAutenticado(
-        {
-          id: meData.id,
-          nomeCompleto: meData.nomeCompleto,
-          username: meData.username,
-          roles: meData.roles,
-          criadoEm: meData.criadoEm,
-        },
-        loginData.token,
-        loginData.refresh_token
-      )
+      setAutenticado(meResposta.data, loginData.token, loginData.refresh_token)
     },
     onSuccess: () => {
       toast.success('Bem-vindo de volta!')

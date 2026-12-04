@@ -41,6 +41,11 @@ class ChatRepository extends ServiceEntityRepository
         return null !== $this->findOneBy(['dono' => $dono, 'idOrigem' => $idOrigem]);
     }
 
+    public function buscarPorDonoEIdOrigem(Usuario $dono, string $idOrigem): ?Chat
+    {
+        return $this->findOneBy(['dono' => $dono, 'idOrigem' => $idOrigem]);
+    }
+
     /**
      * @param list<string> $idsOrigem
      *

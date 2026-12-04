@@ -41,6 +41,9 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $atualizadoEm;
 
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    private ?\DateTimeImmutable $onboardingConcluidoEm = null;
+
     /** @var Collection<int, Chat> */
     #[ORM\OneToMany(mappedBy: 'dono', targetEntity: Chat::class)]
     private Collection $chats;
@@ -139,6 +142,26 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
     public function getAtualizadoEm(): \DateTimeImmutable
     {
         return $this->atualizadoEm;
+    }
+
+    public function concluirOnboarding(): void
+    {
+        if ($this->isOnboardingConcluido()) {
+            return;
+        }
+
+        $this->onboardingConcluidoEm = new \DateTimeImmutable();
+        $this->atualizadoEm = new \DateTimeImmutable();
+    }
+
+    public function isOnboardingConcluido(): bool
+    {
+        return null !== $this->onboardingConcluidoEm;
+    }
+
+    public function onboardingConcluidoEm(): ?\DateTimeImmutable
+    {
+        return $this->onboardingConcluidoEm;
     }
 
     /** @return Collection<int, Chat> */

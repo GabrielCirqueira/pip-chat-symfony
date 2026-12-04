@@ -27,12 +27,6 @@ export interface RespostaCadastro {
   data: null
 }
 
-export interface RespostaMe {
-  id: number
-  nomeCompleto: string
-  username: string
-  roles: string[]
-  criadoEm: string
-}
+export type RespostaMe = Usuario
 
 export type UsuarioAuth = Usuario

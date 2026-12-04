@@ -7,6 +7,7 @@ export interface Usuario {
   username: string
   roles: string[]
   criadoEm: string
+  onboardingConcluido?: boolean
 }
 
 export interface Paginacao {

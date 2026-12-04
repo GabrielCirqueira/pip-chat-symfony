@@ -1,8 +1,10 @@
+import { BoasVindas } from '@/features/onboarding'
 import { AppContainer } from '@/layouts'
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { EstadoErroRede, EstadoVazio } from '@/shared/components/estado'
 import { BarraEtiquetas } from '@/shared/components/etiqueta'
 import { usePreferenciaLocal, useSEO } from '@/shared/hooks'
+import { useAuthStore } from '@/stores'
 import {
   Button,
   Container,
@@ -57,6 +59,9 @@ export function Component() {
   const { data: resposta, isLoading, isError, refetch } = useChats(filtrosAtuais)
   const alternarFixacao = useAlternarFixacaoChat()
   const alternarArquivamento = useAlternarArquivamentoChat()
+
+  const onboardingPendente = useAuthStore((s) => s.usuario?.onboardingConcluido === false)
+  const mostrarBoasVindas = onboardingPendente && visao === 'ativos' && !isLoading && !isError
 
   const modalCriacaoAberto = searchParams.get('nova') === '1'
   const modalAberto = modalCriacaoAberto || Boolean(chatParaEditar)
@@ -135,6 +140,15 @@ export function Component() {
             </Button>
           </Flex>
 
+          {mostrarBoasVindas && (
+            <BoasVindas
+              totalChats={chats.length}
+              totalNotas={totalNotas}
+              uuidChatParaAbrir={ultimoChat?.uuid ?? null}
+              aoCriarChat={abrirNovaNota}
+            />
+          )}
+
           <HStack justify="space-between" gap="3">
             <HStack gap="2">
               <Button
@@ -191,9 +205,11 @@ export function Component() {
               />
             )}
 
-            {!isLoading && !isError && chats.length === 0 && visao === 'ativos' && (
-              <EstadoVazioChats aoCriar={abrirNovaNota} />
-            )}
+            {!isLoading &&
+              !isError &&
+              chats.length === 0 &&
+              visao === 'ativos' &&
+              !mostrarBoasVindas && <EstadoVazioChats aoCriar={abrirNovaNota} />}
 
             {!isLoading && !isError && chats.length === 0 && visao === 'arquivados' && (
               <EstadoVazio

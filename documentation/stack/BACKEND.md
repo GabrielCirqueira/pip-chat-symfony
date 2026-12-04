@@ -115,8 +115,12 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `GET` | `/api/v1/busca` | Busca global de mensagens (`q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate`, `pagina`, `porPagina`) |
 | `GET` | `/api/v1/exportacao` | Exporta todos os chats, mensagens e etiquetas do usuário em JSON versão 2 (leitura em blocos) |
 | `GET` | `/api/v1/chats/{uuid}/exportacao` | Exporta um único chat do usuário em JSON versão 2 (leitura em blocos) |
-| `POST` | `/api/v1/importacoes` | Importa lote de até 50 chats (máx. 500 mensagens/chat) com mesclagem idempotente por `idOrigem` e relatório de falhas |
 | `POST` | `/api/v1/importacoes` | Importa lote de até 50 chats (500 msgs/chat) com mesclagem idempotente por `idOrigem`, rodízio de cores e relatório de falhas ([importacao-exportacao.md](../funcionalidades/importacao-exportacao.md)) |
+| `PUT` | `/api/v1/conta/perfil` | Atualiza `nomeCompleto` do usuário ([AUTH.md](AUTH.md)) |
+| `PUT` | `/api/v1/conta/senha` | Troca a senha (`senhaAtual`, `novaSenha`) e encerra as outras sessões (`204`) |
+| `DELETE` | `/api/v1/conta` | Exclui a conta após confirmar `senha`; dados removidos em cascata (`204`) |
+| `POST` | `/api/v1/onboarding/conclusao` | Marca as boas-vindas como vistas (`onboardingConcluidoEm`) e devolve o usuário; idempotente ([ONBOARDING.md](../funcionalidades/ONBOARDING.md)) |
+| `POST` | `/api/v1/onboarding/chat-exemplo` | Cria o chat “Boas-vindas ao PipChat” com markdown, checklist e etiquetas (`201`); se já existir, devolve o mesmo chat |
 
 **Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
 

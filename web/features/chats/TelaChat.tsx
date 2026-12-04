@@ -1,3 +1,4 @@
+import { marcarPipComoExperimentado } from '@/features/onboarding'
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { EstadoErroRede } from '@/shared/components/estado'
 import { useExportarChat, usePictureInPicture, useSEO } from '@/shared/hooks'
@@ -127,6 +128,7 @@ export function Component() {
       )
       return
     }
+    marcarPipComoExperimentado()
     setMensagemEmPictureInPicture(null)
   }, [pictureInPicture, chat])
 
@@ -145,6 +147,7 @@ export function Component() {
         )
         return
       }
+      marcarPipComoExperimentado()
       setMensagemEmPictureInPicture(mensagem.uuid)
     },
     [pictureInPicture, chat]

@@ -1,4 +1,4 @@
-import { corDoChat } from '@/shared/utils'
+import { corDoChat, resumirMarkdown } from '@/shared/utils'
 import { Box, Button, HStack, IconButton, Text, VStack } from '@chakra-ui/react'
 import { ChevronDown, ChevronUp, Pin, PinOff } from 'lucide-react'
 import { memo, useState } from 'react'
@@ -97,7 +97,7 @@ export const BlocoMensagensFixadas = memo(function BlocoMensagensFixadas({
                 onClick={() => aoIrParaMensagem(mensagem.uuid)}
               >
                 <Text fontSize="xs" truncate>
-                  {mensagem.conteudo}
+                  {resumirMarkdown(mensagem.conteudo)}
                 </Text>
               </Button>
 

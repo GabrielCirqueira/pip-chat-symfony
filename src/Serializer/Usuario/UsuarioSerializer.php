@@ -19,6 +19,7 @@ final class UsuarioSerializer
             'username' => $usuario->getUsername(),
             'roles' => $usuario->getRoles(),
             'criadoEm' => $usuario->getCriadoEm()->format(\DateTimeInterface::ATOM),
+            'onboardingConcluido' => $usuario->isOnboardingConcluido(),
         ];
     }
 }
