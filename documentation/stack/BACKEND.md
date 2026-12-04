@@ -113,6 +113,8 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `PATCH` | `/api/v1/mensagens/{uuid}/checklist` | Alterna o N-ésimo item `- [ ]` / `- [x]` pelo índice (`AlternarChecklistDTO`) |
 | `GET` | `/api/v1/etiquetas` | Lista etiquetas do usuário com contagem de mensagens associadas |
 | `GET` | `/api/v1/busca` | Busca global de mensagens (`q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate`, `pagina`, `porPagina`) |
+| `GET` | `/api/v1/exportacao` | Exporta todos os chats, mensagens e etiquetas do usuário em JSON versão 2 (leitura em blocos) |
+| `GET` | `/api/v1/chats/{uuid}/exportacao` | Exporta um único chat do usuário em JSON versão 2 (leitura em blocos) |
 
 **Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
 

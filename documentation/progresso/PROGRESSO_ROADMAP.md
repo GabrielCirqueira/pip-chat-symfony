@@ -61,8 +61,8 @@
 | 48 | Paleta de comandos Ctrl+K | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 49 | Mover mensagens e ordenar chats | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 50 | Picture-in-Picture em janela real | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 51 | Picture-in-Picture ao vivo e fallback | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
-| 52 | Exportação de dados | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 51 | Picture-in-Picture ao vivo e fallback | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
+| 52 | Exportação de dados | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 53 | Importação no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 54 | Importação no frontend com prévia | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 55 | Configurações e conta | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

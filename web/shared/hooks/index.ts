@@ -9,3 +9,9 @@ export { useEtiquetas } from './useEtiquetas'
 export { useAtalhoTeclado } from './useAtalhoTeclado'
 export { usePreferenciaLocal } from './usePreferenciaLocal'
 export { usePictureInPicture } from './usePictureInPicture'
+export type {
+  ModoJanelaFlutuante,
+  MotivoFalhaJanela,
+  ResultadoAberturaJanela,
+} from './usePictureInPicture'
+export { useExportarChat, useExportarTudo } from './useExportacao'

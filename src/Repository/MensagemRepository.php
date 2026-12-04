@@ -20,6 +20,7 @@ use Symfony\Component\Uid\Uuid;
 class MensagemRepository extends ServiceEntityRepository
 {
     private const LIMITE_PADRAO = 30;
+    private const TAMANHO_BLOCO_EXPORTACAO = 200;
     private const LIMITE_TERMOS_BUSCA = 5;
     private const CARACTERE_ESCAPE_LIKE = '|';
     private const CURINGAS_LIKE = ['%', '_'];
@@ -285,5 +286,50 @@ class MensagemRepository extends ServiceEntityRepository
         }
 
         return $uuids;
+    }
+
+    /**
+     * @return \Generator<int, list<Mensagem>>
+     */
+    public function iterarPorChatEmBlocos(Uuid $chatUuid, int $tamanhoBloco = self::TAMANHO_BLOCO_EXPORTACAO): \Generator
+    {
+        $ultimoCriadoEm = null;
+        $ultimoUuid = null;
+
+        while (true) {
+            $qb = $this->createQueryBuilder('m')
+                ->andWhere('m.chat = :chatUuid')
+                ->setParameter('chatUuid', $chatUuid, UuidType::NAME)
+                ->orderBy('m.criadoEm', 'ASC')
+                ->addOrderBy('m.uuid', 'ASC')
+                ->setMaxResults($tamanhoBloco);
+
+            if (null !== $ultimoCriadoEm && null !== $ultimoUuid) {
+                $qb->andWhere('(m.criadoEm > :ultimoCriadoEm OR (m.criadoEm = :ultimoCriadoEm AND m.uuid > :ultimoUuid))')
+                    ->setParameter('ultimoCriadoEm', $ultimoCriadoEm)
+                    ->setParameter('ultimoUuid', $ultimoUuid, UuidType::NAME);
+            }
+
+            /** @var list<Mensagem> $bloco */
+            $bloco = $qb->getQuery()->getResult();
+
+            if ([] === $bloco) {
+                break;
+            }
+
+            $this->hidratarEtiquetas($bloco);
+
+            $ultimo = $bloco[array_key_last($bloco)];
+            $ultimoCriadoEm = $ultimo->criadoEm();
+            $ultimoUuid = $ultimo->uuid();
+
+            yield $bloco;
+
+            $this->getEntityManager()->clear();
+
+            if (count($bloco) < $tamanhoBloco) {
+                break;
+            }
+        }
     }
 }

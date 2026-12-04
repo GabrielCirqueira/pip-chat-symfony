@@ -70,11 +70,21 @@
 - **Implementação**: hook `usePictureInPicture` em `web/shared/hooks/` usando a Document Picture-in-Picture API — detecta suporte (`'documentPictureInPicture' in window`), `abrir()` chama `requestWindow()` copiando os atributos de tema do `<html>` principal para a janela nova e `fechar()`/`pagehide` encerram o ciclo. Tipos `DocumentPictureInPicture` e `Window.documentPictureInPicture` declarados em `web/vite-env.d.ts`. Conteúdo renderizado com `createPortal` em `JanelaPictureInPicture` (`web/shared/components/pip/`), envolvido num `CacheProvider` do `@emotion/cache` apontando para o `head` da janela para os estilos do Chakra funcionarem nela. `JanelaChat` mostra emoji, título, contagem e até 30 notas; botão `PictureInPicture2` no `CabecalhoChat` aparece só quando suportado (Chrome/Edge 116+). ADR registrado em `GUIA-GERAL.md` e limitações em `documentation/funcionalidades/PIP.md`.
 - **Arquivos**: `web/shared/hooks/usePictureInPicture.ts`, `web/shared/components/pip/JanelaPictureInPicture.tsx`, `web/shared/components/pip/index.ts`, `web/vite-env.d.ts`, `web/features/chats/components/JanelaChat.tsx`, `web/features/chats/components/CabecalhoChat.tsx`, `web/features/chats/TelaChat.tsx`, `documentation/funcionalidades/PIP.md`, `documentation/guias/GUIA-GERAL.md`
 
-### ⏳ Tópico 51 — Picture-in-Picture ao vivo e fallback
-- **Status**: Pendente
+---
 
-### ⏳ Tópico 52 — Exportação de dados
-- **Status**: Pendente
+### ✅ Tópico 51 — Picture-in-Picture ao vivo e fallback
+- **Status**: Concluído
+- **Implementação**: `usePictureInPicture` estendido com fallback automático para `window.open` pequeno e redimensionável (`popup=yes,resizable=yes,scrollbars=yes`), sincronização ao vivo de tema (adicionando e removendo a classe `dark` via `MutationObserver`), fechamento automático ao trocar ou sair do chat (`pagehide`, `beforeunload` e limpeza por `alvo`), e retorno estruturado diferenciando navegador sem suporte de pop-up bloqueado com mensagem clara. Suporte a abrir tanto o chat inteiro (`JanelaChat` exibindo as 30 notas mais recentes com Markdown e checklists interativos ao vivo) quanto uma mensagem isolada (`JanelaMensagem`, acompanhando edições ao vivo e avisando caso a nota seja removida ou movida) via botão em `CabecalhoChat` e `ItemMensagem`.
+- **Arquivos**: `web/shared/hooks/usePictureInPicture.ts`, `web/shared/hooks/index.ts`, `web/features/chats/components/JanelaChat.tsx`, `web/features/chats/components/JanelaMensagem.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/components/ListaMensagens.tsx`, `web/features/chats/TelaChat.tsx`
+
+---
+
+### ✅ Tópico 52 — Exportação de dados
+- **Status**: Concluído
+- **Implementação**: `ExportacaoController` com `GET /api/v1/exportacao` e `GET /api/v1/chats/{uuid}/exportacao` orquestrados por `ExportacaoFeature`, `ExportarTodosChatsService` e `ExportarChatService`, devolvendo o formato JSON versão 2 (`ExportacaoSerializer` com `versao`, `exportadoEm`, chats com cor/emoji/fixação/arquivamento e mensagens com etiquetas e datas). Leitura em blocos por cursor em `ChatRepository::iterarPorDonoEmBlocos` e `MensagemRepository::iterarPorChatEmBlocos` (com hidratação de etiquetas sem N+1 e limpeza de memória entre blocos). No frontend, download autenticado via Axios (`web/shared/api/exportacao.ts`, `useExportarTudo`, `useExportarChat`) salvando `pipchat-backup-AAAA-MM-DD.json` em `Configuracoes` e `CabecalhoChat`.
+- **Arquivos**: `src/Controller/Exportacao/ExportacaoController.php`, `src/Feature/Exportacao/ExportacaoFeature.php`, `src/Service/Exportacao/ExportarTodosChatsService.php`, `src/Service/Exportacao/ExportarChatService.php`, `src/DataObject/Exportacao/BackupExportacaoDTO.php`, `src/DataObject/Exportacao/ChatExportadoDTO.php`, `src/DataObject/Exportacao/MensagemExportadaDTO.php`, `src/Serializer/Exportacao/ExportacaoSerializer.php`, `src/Repository/ChatRepository.php`, `src/Repository/MensagemRepository.php`, `web/shared/types/exportacao.ts`, `web/shared/api/exportacao.ts`, `web/shared/utils/baixarJson.ts`, `web/shared/hooks/useExportacao.ts`, `web/features/chats/components/CabecalhoChat.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/configuracoes/Configuracoes.tsx`, `documentation/stack/BACKEND.md`
+
+---
 
 ### ⏳ Tópico 53 — Importação no backend
 - **Status**: Pendente

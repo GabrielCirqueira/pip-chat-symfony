@@ -4,6 +4,7 @@ import {
   Archive,
   ArchiveRestore,
   ArrowLeft,
+  Download,
   Pencil,
   PictureInPicture2,
   Pin,
@@ -20,6 +21,8 @@ interface CabecalhoChatProps {
   aoAlternarFixacao: () => void
   aoAlternarArquivamento: () => void
   aoAbrirPictureInPicture?: () => void
+  aoExportar?: () => void
+  exportando?: boolean
 }
 
 export const CabecalhoChat = memo(function CabecalhoChat({
@@ -28,6 +31,8 @@ export const CabecalhoChat = memo(function CabecalhoChat({
   aoAlternarFixacao,
   aoAlternarArquivamento,
   aoAbrirPictureInPicture,
+  aoExportar,
+  exportando = false,
 }: CabecalhoChatProps) {
   const tokens = corDoChat(chat.cor)
 
@@ -98,6 +103,20 @@ export const CabecalhoChat = memo(function CabecalhoChat({
               onClick={aoAbrirPictureInPicture}
             >
               <PictureInPicture2 size={16} />
+            </IconButton>
+          )}
+
+          {aoExportar && (
+            <IconButton
+              type="button"
+              variant="ghost"
+              size="sm"
+              color={tokens.destaque}
+              aria-label="Exportar chat em JSON"
+              loading={exportando}
+              onClick={aoExportar}
+            >
+              <Download size={16} />
             </IconButton>
           )}
 

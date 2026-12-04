@@ -1,6 +1,7 @@
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { EstadoErroRede } from '@/shared/components/estado'
-import { usePictureInPicture, useSEO } from '@/shared/hooks'
+import { useExportarChat, usePictureInPicture, useSEO } from '@/shared/hooks'
+import { toast } from '@/shared/ui/toaster'
 import {
   Box,
   Button,
@@ -23,6 +24,7 @@ import { ComposerMensagem } from './components/ComposerMensagem'
 import { DialogoMoverMensagem } from './components/DialogoMoverMensagem'
 import { FormularioChatModal } from './components/FormularioChatModal'
 import { JanelaChat } from './components/JanelaChat'
+import { JanelaMensagem } from './components/JanelaMensagem'
 import { ListaMensagens } from './components/ListaMensagens'
 import {
   useAlternarArquivamentoChat,
@@ -44,6 +46,7 @@ export function Component() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [editandoChat, setEditandoChat] = useState(false)
   const [mensagemParaMover, setMensagemParaMover] = useState<Mensagem | null>(null)
+  const [mensagemEmPictureInPicture, setMensagemEmPictureInPicture] = useState<string | null>(null)
 
   const mensagemAlvoUuid = searchParams.get('mensagem')
 
@@ -72,7 +75,8 @@ export function Component() {
   const alternarChecklistMensagem = useAlternarChecklistMensagem(chat?.uuid ?? '')
   const { excluir: excluirMensagemComDesfazer } = useExcluirMensagemComDesfazer(chat?.uuid ?? '')
   const moverMensagem = useMoverMensagem(chat?.uuid ?? '')
-  const pictureInPicture = usePictureInPicture()
+  const exportarChat = useExportarChat()
+  const pictureInPicture = usePictureInPicture(uuid)
 
   useSEO({
     title: chat ? `${chat.titulo} — PipChat` : 'Chat — PipChat',
@@ -102,6 +106,54 @@ export function Component() {
     () => mensagensOrdenadas.filter((mensagem) => mensagem.fixada),
     [mensagensOrdenadas]
   )
+
+  const mensagemFlutuante = useMemo(
+    () =>
+      mensagensOrdenadas.find((mensagem) => mensagem.uuid === mensagemEmPictureInPicture) ?? null,
+    [mensagensOrdenadas, mensagemEmPictureInPicture]
+  )
+
+  const abrirPictureInPictureChat = useCallback(async () => {
+    const resultado = await pictureInPicture.abrir(
+      380,
+      560,
+      chat ? `${chat.titulo} — PipChat` : 'PipChat'
+    )
+    if (!resultado.aberta) {
+      toast.danger(
+        resultado.motivo === 'nao_suportado'
+          ? 'Seu navegador não suporta janelas flutuantes (Picture-in-Picture nem pop-ups).'
+          : 'Não foi possível abrir a janela flutuante. Libere pop-ups para este site.'
+      )
+      return
+    }
+    setMensagemEmPictureInPicture(null)
+  }, [pictureInPicture, chat])
+
+  const abrirPictureInPictureMensagem = useCallback(
+    async (mensagem: Mensagem) => {
+      const resultado = await pictureInPicture.abrir(
+        360,
+        420,
+        chat ? `${chat.titulo} — Nota` : 'Nota — PipChat'
+      )
+      if (!resultado.aberta) {
+        toast.danger(
+          resultado.motivo === 'nao_suportado'
+            ? 'Seu navegador não suporta janelas flutuantes (Picture-in-Picture nem pop-ups).'
+            : 'Não foi possível abrir a janela flutuante. Libere pop-ups para este site.'
+        )
+        return
+      }
+      setMensagemEmPictureInPicture(mensagem.uuid)
+    },
+    [pictureInPicture, chat]
+  )
+
+  const fecharPictureInPicture = useCallback(() => {
+    setMensagemEmPictureInPicture(null)
+    pictureInPicture.fechar()
+  }, [pictureInPicture])
 
   const carregarMaisMensagens = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -232,9 +284,9 @@ export function Component() {
         aoEditar={() => setEditandoChat(true)}
         aoAlternarFixacao={() => alternarFixacaoChat.mutate(chat.uuid)}
         aoAlternarArquivamento={() => alternarArquivamentoChat.mutate(chat.uuid)}
-        aoAbrirPictureInPicture={
-          pictureInPicture.suportado ? () => void pictureInPicture.abrir() : undefined
-        }
+        aoAbrirPictureInPicture={() => void abrirPictureInPictureChat()}
+        aoExportar={() => exportarChat.mutate(chat.uuid)}
+        exportando={exportarChat.isPending}
       />
 
       <BlocoMensagensFixadas
@@ -267,6 +319,7 @@ export function Component() {
             aoAlternarFixacaoMensagem={aoAlternarFixacaoMensagem}
             aoAlternarChecklistMensagem={aoAlternarChecklistMensagem}
             aoMoverMensagem={aoMoverMensagem}
+            aoAbrirPictureInPicture={(mensagem) => void abrirPictureInPictureMensagem(mensagem)}
           />
         )}
       </ErrorBoundary>
@@ -294,12 +347,25 @@ export function Component() {
         />
       )}
 
-      <JanelaChat
-        janela={pictureInPicture.janela}
-        chat={chat}
-        mensagens={mensagensOrdenadas}
-        aoFechar={pictureInPicture.fechar}
-      />
+      {mensagemEmPictureInPicture ? (
+        <JanelaMensagem
+          janela={pictureInPicture.janela}
+          modo={pictureInPicture.modo}
+          chat={chat}
+          mensagem={mensagemFlutuante}
+          aoFechar={fecharPictureInPicture}
+          aoAlternarChecklist={aoAlternarChecklistMensagem}
+        />
+      ) : (
+        <JanelaChat
+          janela={pictureInPicture.janela}
+          modo={pictureInPicture.modo}
+          chat={chat}
+          mensagens={mensagensOrdenadas}
+          aoFechar={fecharPictureInPicture}
+          aoAlternarChecklist={aoAlternarChecklistMensagem}
+        />
+      )}
     </Flex>
   )
 }

@@ -1,21 +1,33 @@
+import { ConteudoMarkdown } from '@/shared/components/markdown'
 import { JanelaPictureInPicture } from '@/shared/components/pip'
-import { corDoChat } from '@/shared/utils'
-import { Box, HStack, Heading, IconButton, Text, VStack } from '@chakra-ui/react'
-import { X } from 'lucide-react'
+import type { ModoJanelaFlutuante } from '@/shared/hooks/usePictureInPicture'
+import { corDoChat, formatarDataHora } from '@/shared/utils'
+import { Badge, Box, HStack, Heading, IconButton, Text, VStack } from '@chakra-ui/react'
+import { Pin, X } from 'lucide-react'
 import type { Chat, Mensagem } from '../types'
+import { formatarContagemNotas } from '../utils'
 
 interface JanelaChatProps {
   janela: Window | null
+  modo?: ModoJanelaFlutuante | null
   chat: Chat
   mensagens: Mensagem[]
   aoFechar: () => void
+  aoAlternarChecklist?: (mensagemUuid: string, indice: number) => void
 }
 
 const LIMITE_MENSAGENS_JANELA = 30
 
-export function JanelaChat({ janela, chat, mensagens, aoFechar }: JanelaChatProps) {
+export function JanelaChat({
+  janela,
+  modo,
+  chat,
+  mensagens,
+  aoFechar,
+  aoAlternarChecklist,
+}: JanelaChatProps) {
   const tokens = corDoChat(chat.cor)
-  const visiveis = mensagens.slice(0, LIMITE_MENSAGENS_JANELA)
+  const visiveis = mensagens.slice(-LIMITE_MENSAGENS_JANELA)
 
   return (
     <JanelaPictureInPicture janela={janela}>
@@ -40,9 +52,16 @@ export function JanelaChat({ janela, chat, mensagens, aoFechar }: JanelaChatProp
           </IconButton>
         </HStack>
 
-        <Text fontSize="xs" color={tokens.destaque} fontWeight="medium">
-          {chat.totalMensagens} notas
-        </Text>
+        <HStack justify="space-between" gap="2">
+          <Text fontSize="xs" color={tokens.destaque} fontWeight="medium">
+            {formatarContagemNotas(chat.totalMensagens)}
+          </Text>
+          {modo === 'popup' && (
+            <Badge size="xs" variant="subtle">
+              Janela auxiliar
+            </Badge>
+          )}
+        </HStack>
 
         {visiveis.length === 0 && (
           <Text fontSize="sm" color="fg.muted">
@@ -58,16 +77,26 @@ export function JanelaChat({ janela, chat, mensagens, aoFechar }: JanelaChatProp
             rounded="xl"
             bg="bg.panel"
             borderWidth="1px"
-            borderColor="border.muted"
+            borderColor={mensagem.fixada ? tokens.borda : 'border.muted'}
           >
-            <Text fontSize="sm" whiteSpace="pre-wrap" overflowWrap="anywhere">
-              {mensagem.conteudo}
-            </Text>
-            {mensagem.fixada && (
-              <Text fontSize="xs" color={tokens.destaque} fontWeight="medium" mt="1.5">
-                fixada
-              </Text>
-            )}
+            <ConteudoMarkdown
+              conteudo={mensagem.conteudo}
+              aoAlternarChecklist={
+                aoAlternarChecklist && !mensagem.uuid.startsWith('temp-')
+                  ? (indice) => aoAlternarChecklist(mensagem.uuid, indice)
+                  : undefined
+              }
+            />
+            <HStack gap="2.5" mt="2" fontSize="xs" color="fg.subtle">
+              {mensagem.fixada && (
+                <HStack gap="1" color={tokens.destaque} fontWeight="medium">
+                  <Pin size={11} />
+                  <Text as="span">fixada</Text>
+                </HStack>
+              )}
+              {mensagem.editada && <Text as="span">editada</Text>}
+              <Text as="span">{formatarDataHora(mensagem.criadoEm)}</Text>
+            </HStack>
           </Box>
         ))}
       </VStack>

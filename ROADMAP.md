@@ -43,8 +43,8 @@
 - [x] **48. Paleta de comandos Ctrl+K**
 - [x] **49. Mover mensagens e ordenar chats**
 - [x] **50. Picture-in-Picture em janela real**
-- [ ] **51. Picture-in-Picture ao vivo e fallback**
-- [ ] **52. Exportação de dados**
+- [x] **51. Picture-in-Picture ao vivo e fallback**
+- [x] **52. Exportação de dados**
 - [ ] **53. Importação no backend**
 - [ ] **54. Importação no frontend com prévia**
 - [ ] **55. Configurações e conta**

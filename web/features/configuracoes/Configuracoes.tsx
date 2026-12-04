@@ -1,13 +1,14 @@
 import { useTheme } from '@/contexts'
 import { AppContainer } from '@/layouts'
-import { useSEO } from '@/shared/hooks'
+import { useExportarTudo, useSEO } from '@/shared/hooks'
 import { useAuthStore } from '@/stores'
 import { Box, Button, Container, HStack, Heading, Text, VStack } from '@chakra-ui/react'
-import { Moon, Sun } from 'lucide-react'
+import { Download, Moon, Sun } from 'lucide-react'
 
 export function Component() {
   const usuario = useAuthStore((s) => s.usuario)
   const { theme, toggleTheme } = useTheme()
+  const exportarTudo = useExportarTudo()
 
   useSEO({
     title: 'Configurações — PipChat',
@@ -58,6 +59,29 @@ export function Component() {
               <Button type="button" variant="outline" size="sm" onClick={toggleTheme}>
                 {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
                 Alternar tema
+              </Button>
+            </HStack>
+          </Box>
+
+          <Box p="6" rounded="xl" borderWidth="1px" borderColor="border" bg="bg.panel">
+            <HStack justify="space-between" gap="4" flexWrap="wrap">
+              <VStack align="start" gap="0.5">
+                <Heading as="h2" size="md">
+                  Dados e backup
+                </Heading>
+                <Text fontSize="sm" color="fg.muted">
+                  Baixe todos os seus chats, mensagens e etiquetas no formato JSON versão 2.
+                </Text>
+              </VStack>
+              <Button
+                type="button"
+                colorPalette="brand"
+                size="sm"
+                loading={exportarTudo.isPending}
+                onClick={() => exportarTudo.mutate()}
+              >
+                <Download size={15} />
+                Exportar backup
               </Button>
             </HStack>
           </Box>

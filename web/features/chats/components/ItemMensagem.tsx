@@ -3,7 +3,17 @@ import { ConteudoMarkdown } from '@/shared/components/markdown'
 import { toast } from '@/shared/ui/toaster'
 import { corDoChat, formatarDataHora } from '@/shared/utils'
 import { Box, Button, HStack, IconButton, Text, VStack } from '@chakra-ui/react'
-import { Check, Copy, MoveRight, Pencil, Pin, PinOff, Trash2, X } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  MoveRight,
+  Pencil,
+  PictureInPicture2,
+  Pin,
+  PinOff,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { memo, useState } from 'react'
 import { LIMITE_CARACTERES_MENSAGEM } from '../constants'
 import type { CorChat, Mensagem } from '../types'
@@ -19,6 +29,7 @@ interface ItemMensagemProps {
   aoAlternarFixacao?: (mensagemUuid: string) => void
   aoAlternarChecklist?: (mensagemUuid: string, indice: number) => void
   aoMover?: (mensagem: Mensagem) => void
+  aoAbrirPictureInPicture?: (mensagem: Mensagem) => void
 }
 
 export const ItemMensagem = memo(function ItemMensagem({
@@ -30,6 +41,7 @@ export const ItemMensagem = memo(function ItemMensagem({
   aoAlternarFixacao,
   aoAlternarChecklist,
   aoMover,
+  aoAbrirPictureInPicture,
 }: ItemMensagemProps) {
   const tokens = corDoChat(corChat)
   const [editando, setEditando] = useState(false)
@@ -197,6 +209,19 @@ export const ItemMensagem = memo(function ItemMensagem({
                     onClick={() => aoMover(mensagem)}
                   >
                     <MoveRight size={13} />
+                  </IconButton>
+                )}
+
+                {!temporaria && aoAbrirPictureInPicture && (
+                  <IconButton
+                    type="button"
+                    size="xs"
+                    variant="ghost"
+                    color="fg.muted"
+                    aria-label="Abrir mensagem em janela flutuante"
+                    onClick={() => aoAbrirPictureInPicture(mensagem)}
+                  >
+                    <PictureInPicture2 size={13} />
                   </IconButton>
                 )}
 

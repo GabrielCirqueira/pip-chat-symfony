@@ -10,6 +10,7 @@ use App\Enum\OrdenacaoChat;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -18,6 +19,7 @@ use Symfony\Component\Uid\Uuid;
 class ChatRepository extends ServiceEntityRepository
 {
     private const POR_PAGINA_PADRAO = 20;
+    private const TAMANHO_BLOCO_EXPORTACAO = 50;
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -101,5 +103,46 @@ class ChatRepository extends ServiceEntityRepository
     public function flush(): void
     {
         $this->getEntityManager()->flush();
+    }
+
+    /**
+     * @return \Generator<int, list<Chat>>
+     */
+    public function iterarPorDonoEmBlocos(int $donoId, int $tamanhoBloco = self::TAMANHO_BLOCO_EXPORTACAO): \Generator
+    {
+        $ultimoCriadoEm = null;
+        $ultimoUuid = null;
+
+        while (true) {
+            $qb = $this->createQueryBuilder('c')
+                ->andWhere('IDENTITY(c.dono) = :donoId')
+                ->setParameter('donoId', $donoId)
+                ->orderBy('c.criadoEm', 'ASC')
+                ->addOrderBy('c.uuid', 'ASC')
+                ->setMaxResults($tamanhoBloco);
+
+            if (null !== $ultimoCriadoEm && null !== $ultimoUuid) {
+                $qb->andWhere('(c.criadoEm > :ultimoCriadoEm OR (c.criadoEm = :ultimoCriadoEm AND c.uuid > :ultimoUuid))')
+                    ->setParameter('ultimoCriadoEm', $ultimoCriadoEm)
+                    ->setParameter('ultimoUuid', $ultimoUuid, UuidType::NAME);
+            }
+
+            /** @var list<Chat> $bloco */
+            $bloco = $qb->getQuery()->getResult();
+
+            if ([] === $bloco) {
+                break;
+            }
+
+            $ultimo = $bloco[array_key_last($bloco)];
+            $ultimoCriadoEm = $ultimo->criadoEm();
+            $ultimoUuid = $ultimo->uuid();
+
+            yield $bloco;
+
+            if (count($bloco) < $tamanhoBloco) {
+                break;
+            }
+        }
     }
 }
