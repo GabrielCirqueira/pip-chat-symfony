@@ -164,6 +164,15 @@ class Mensagem
         return $this;
     }
 
+    public function moverPara(Chat $chat): self
+    {
+        if ($this->isDoChat($chat)) {
+            throw MensagemException::jaEstaNoChat();
+        }
+
+        return $this->vincularChat($chat);
+    }
+
     public function setConteudo(string $conteudo): self
     {
         if ('' === trim($conteudo)) {

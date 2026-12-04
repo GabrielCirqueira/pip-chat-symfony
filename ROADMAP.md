@@ -41,8 +41,8 @@
 - [x] **46. API de busca global**
 - [x] **47. Tela de busca com destaque**
 - [x] **48. Paleta de comandos Ctrl+K**
-- [ ] **49. Mover mensagens e ordenar chats**
-- [ ] **50. Picture-in-Picture em janela real**
+- [x] **49. Mover mensagens e ordenar chats**
+- [x] **50. Picture-in-Picture em janela real**
 - [ ] **51. Picture-in-Picture ao vivo e fallback**
 - [ ] **52. Exportação de dados**
 - [ ] **53. Importação no backend**

@@ -60,11 +60,15 @@
 
 ---
 
-### ⏳ Tópico 49 — Mover mensagens e ordenar chats
-- **Status**: Pendente
+### ✅ Tópico 49 — Mover mensagens e ordenar chats
+- **Status**: Concluído
+- **Implementação**: `POST /api/v1/mensagens/{uuid}/mover` (`MoverMensagemDTO` com `{chat}`) passando pelo Aggregate Root — `Mensagem::moverPara()` valida o destino (`422` se já estiver nele, `404` para chat alheio/inexistente, `409` para destino arquivado) e troca o vínculo; `Chat::receberMensagem()` atualiza a collection e `ultimaAtividadeEm` do destino sem tocar no chat de origem (evita `orphanRemoval`). No frontend, botão `MoveRight` no `ItemMensagem` abre `DialogoMoverMensagem` (`DialogOuDrawer`) com os chats ativos do dono (exceto o atual) e `useMoverMensagem` invalida mensagens, detalhes dos dois chats e listas. Ordenação da lista de chats por Atividade / Data de criação / Nome (A–Z) via `Menu` na InicioChats, com a escolha lembrada em `localStorage` pelo hook abstrato `usePreferenciaLocal`.
+- **Arquivos**: `src/DataObject/Mensagem/MoverMensagemDTO.php`, `src/Service/Mensagem/MoverMensagemService.php`, `src/Feature/Mensagem/MensagemFeature.php`, `src/Controller/Mensagem/MensagemController.php`, `src/Entity/Mensagem.php`, `src/Entity/Chat.php`, `src/Exception/Mensagem/MensagemException.php`, `web/features/chats/api.ts`, `web/features/chats/types.ts`, `web/features/chats/hooks/useMoverMensagem.ts`, `web/features/chats/components/DialogoMoverMensagem.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/components/ListaMensagens.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/chats/InicioChats.tsx`, `web/shared/hooks/usePreferenciaLocal.ts`
 
-### ⏳ Tópico 50 — Picture-in-Picture em janela real
-- **Status**: Pendente
+### ✅ Tópico 50 — Picture-in-Picture em janela real
+- **Status**: Concluído
+- **Implementação**: hook `usePictureInPicture` em `web/shared/hooks/` usando a Document Picture-in-Picture API — detecta suporte (`'documentPictureInPicture' in window`), `abrir()` chama `requestWindow()` copiando os atributos de tema do `<html>` principal para a janela nova e `fechar()`/`pagehide` encerram o ciclo. Tipos `DocumentPictureInPicture` e `Window.documentPictureInPicture` declarados em `web/vite-env.d.ts`. Conteúdo renderizado com `createPortal` em `JanelaPictureInPicture` (`web/shared/components/pip/`), envolvido num `CacheProvider` do `@emotion/cache` apontando para o `head` da janela para os estilos do Chakra funcionarem nela. `JanelaChat` mostra emoji, título, contagem e até 30 notas; botão `PictureInPicture2` no `CabecalhoChat` aparece só quando suportado (Chrome/Edge 116+). ADR registrado em `GUIA-GERAL.md` e limitações em `documentation/funcionalidades/PIP.md`.
+- **Arquivos**: `web/shared/hooks/usePictureInPicture.ts`, `web/shared/components/pip/JanelaPictureInPicture.tsx`, `web/shared/components/pip/index.ts`, `web/vite-env.d.ts`, `web/features/chats/components/JanelaChat.tsx`, `web/features/chats/components/CabecalhoChat.tsx`, `web/features/chats/TelaChat.tsx`, `documentation/funcionalidades/PIP.md`, `documentation/guias/GUIA-GERAL.md`
 
 ### ⏳ Tópico 51 — Picture-in-Picture ao vivo e fallback
 - **Status**: Pendente

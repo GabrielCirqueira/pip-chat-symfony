@@ -1764,6 +1764,12 @@
   **Decisão:** a listagem `GET /api/v1/chats/{uuid}/mensagens` usa paginação por cursor (`antesDe=<uuid>&limite=30`) ordenada por `(criadoEm DESC, uuid DESC)`, e não `pagina`/`OFFSET`.
 
   **Motivo:** o chat é rolado para cima para carregar mensagens antigas enquanto novas mensagens podem ser enviadas. Com `OFFSET` por número de página, cada mensagem nova desloca todas as páginas seguintes, causando mensagens duplicadas ou puladas entre carregamentos e degradando a consulta em históricos grandes. Com cursor em `(criadoEm, uuid)` apoiado pelo índice `IDX_MENSAGEM_CHAT_CRIADO_UUID`, o recorte permanece estável independentemente de novas inserções e com custo constante no banco.
+
+  ### Document Picture-in-Picture API em vez de canvas ou `window.open`
+
+  **Decisão:** o PiP do PipChat usa a **Document Picture-in-Picture API** (`documentPictureInPicture.requestWindow()`) com o conteúdo renderizado via `createPortal` e estilos do Chakra aplicados por um `CacheProvider` do emotion apontando para o `head` da janela nova. O fallback com `window.open` fica para navegadores sem a API.
+
+  **Motivo:** a API de PiP clássica (`video.requestPictureInPicture()`) só funciona com `<video>` — inútil para texto. O app antigo renderizava um canvas estático, sem texto selecionável nem estilos reais. A Document PiP abre uma janela de verdade com o `document` próprio: o React porta o conteúdo para lá e o cache do emotion garante que os tokens do tema funcionem dentro dela. `window.open` seria a alternativa universal, mas cria uma janela comum (com barra de endereço) que não dá a sensação de PiP — por isso é apenas fallback, registrado no tópico 51.
   
   ---
   

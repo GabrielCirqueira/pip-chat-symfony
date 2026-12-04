@@ -3,7 +3,7 @@ import { ConteudoMarkdown } from '@/shared/components/markdown'
 import { toast } from '@/shared/ui/toaster'
 import { corDoChat, formatarDataHora } from '@/shared/utils'
 import { Box, Button, HStack, IconButton, Text, VStack } from '@chakra-ui/react'
-import { Check, Copy, Pencil, Pin, PinOff, Trash2, X } from 'lucide-react'
+import { Check, Copy, MoveRight, Pencil, Pin, PinOff, Trash2, X } from 'lucide-react'
 import { memo, useState } from 'react'
 import { LIMITE_CARACTERES_MENSAGEM } from '../constants'
 import type { CorChat, Mensagem } from '../types'
@@ -18,6 +18,7 @@ interface ItemMensagemProps {
   aoExcluir?: (mensagem: Mensagem) => void
   aoAlternarFixacao?: (mensagemUuid: string) => void
   aoAlternarChecklist?: (mensagemUuid: string, indice: number) => void
+  aoMover?: (mensagem: Mensagem) => void
 }
 
 export const ItemMensagem = memo(function ItemMensagem({
@@ -28,6 +29,7 @@ export const ItemMensagem = memo(function ItemMensagem({
   aoExcluir,
   aoAlternarFixacao,
   aoAlternarChecklist,
+  aoMover,
 }: ItemMensagemProps) {
   const tokens = corDoChat(corChat)
   const [editando, setEditando] = useState(false)
@@ -182,6 +184,19 @@ export const ItemMensagem = memo(function ItemMensagem({
                     onClick={iniciarEdicao}
                   >
                     <Pencil size={13} />
+                  </IconButton>
+                )}
+
+                {!temporaria && aoMover && (
+                  <IconButton
+                    type="button"
+                    size="xs"
+                    variant="ghost"
+                    color="fg.muted"
+                    aria-label="Mover mensagem para outro chat"
+                    onClick={() => aoMover(mensagem)}
+                  >
+                    <MoveRight size={13} />
                   </IconButton>
                 )}
 

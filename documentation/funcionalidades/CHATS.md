@@ -33,9 +33,9 @@ Os **Chats** são os espaços temáticos do PipChat onde o usuário organiza not
 ## Frontend (`web/features/chats/`)
 
 - **Rotas autenticadas (`AppLayout` + `RotaProtegida` + `useSEO({ noindex: true })`):**
-  - `/app` → `InicioChats.tsx` (grade responsiva de `CartaoChat` com cor via `corDoChat`, fixados primeiro, filtro **Ativos / Arquivados**, botão **Nova nota**, atalho **Retomar o último chat**, contadores discretos de notas totais e da semana).
+  - `/app` → `InicioChats.tsx` (grade responsiva de `CartaoChat` com cor via `corDoChat`, fixados primeiro, filtro **Ativos / Arquivados**, **ordenador por Atividade / Data de criação / Nome (A–Z)** com a escolha lembrada em `localStorage` via `usePreferenciaLocal`, botão **Nova nota**, atalho **Retomar o último chat**, contadores discretos de notas totais e da semana).
   - `/app/chats/:uuid` → `TelaChat.tsx` (cabeçalho colorido, bloco de mensagens fixadas, lista cronológica e composer).
 - **Criar e editar:** `FormularioChatModal.tsx` usando `DialogOuDrawer` (Dialog no desktop, Drawer no celular), validação Zod (`esquemaFormularioChat`), 8 cores e 24 emojis curados. Ao criar, abre o novo chat automaticamente.
-- **Hooks TanStack Query (`web/features/chats/hooks/`):** `useChats`, `useChat`, `useCriarChat`, `useEditarChat`, `useExcluirChat`, `useAlternarFixacaoChat` e `useAlternarArquivamentoChat` (otimistas com rollback e toasts).
+- **Hooks TanStack Query (`web/features/chats/hooks/`):** `useChats`, `useChat`, `useCriarChat`, `useEditarChat`, `useExcluirChat`, `useAlternarFixacaoChat`, `useAlternarArquivamentoChat` (otimistas com rollback e toasts) e `useMoverMensagem` (move nota para outro chat).
 - **Seed de desenvolvimento:** `php bin/console app:seed` cria 8 chats de exemplo (um por cor) para `user@projeto.com` de forma idempotente via `PopularChatsExemploService`.
 

@@ -83,3 +83,7 @@ export interface CriarMensagemInput {
 export interface EditarMensagemInput {
   conteudo: string
 }
+
+export interface MoverMensagemInput {
+  chat: string
+}

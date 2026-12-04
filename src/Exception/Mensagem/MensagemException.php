@@ -31,6 +31,11 @@ final class MensagemException extends \DomainException
         return new self('O identificador de origem da mensagem é inválido.', 422);
     }
 
+    public static function jaEstaNoChat(): self
+    {
+        return new self('A mensagem já está neste chat.', 422);
+    }
+
     public static function itemChecklistNaoEncontrado(): self
     {
         return new self('O item de checklist informado não foi encontrado na mensagem.', 422);

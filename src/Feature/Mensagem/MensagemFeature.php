@@ -8,6 +8,7 @@ use App\DataObject\Mensagem\AlternarChecklistDTO;
 use App\DataObject\Mensagem\CriarMensagemDTO;
 use App\DataObject\Mensagem\EditarMensagemDTO;
 use App\DataObject\Mensagem\ListarMensagensDTO;
+use App\DataObject\Mensagem\MoverMensagemDTO;
 use App\DataObject\Mensagem\ResultadoCursorMensagensDTO;
 use App\Entity\Mensagem;
 use App\Entity\Usuario;
@@ -17,6 +18,7 @@ use App\Service\Mensagem\CriarMensagemService;
 use App\Service\Mensagem\EditarMensagemService;
 use App\Service\Mensagem\ExcluirMensagemService;
 use App\Service\Mensagem\ListarMensagensService;
+use App\Service\Mensagem\MoverMensagemService;
 
 final readonly class MensagemFeature
 {
@@ -27,6 +29,7 @@ final readonly class MensagemFeature
         private ExcluirMensagemService $excluirMensagemService,
         private AlternarFixacaoMensagemService $alternarFixacaoMensagemService,
         private AlternarChecklistMensagemService $alternarChecklistMensagemService,
+        private MoverMensagemService $moverMensagemService,
     ) {
     }
 
@@ -58,5 +61,10 @@ final readonly class MensagemFeature
     public function alternarChecklist(Usuario $dono, string $mensagemUuid, AlternarChecklistDTO $dto): Mensagem
     {
         return $this->alternarChecklistMensagemService->executar($dono, $mensagemUuid, $dto);
+    }
+
+    public function mover(Usuario $dono, string $mensagemUuid, MoverMensagemDTO $dto): Mensagem
+    {
+        return $this->moverMensagemService->executar($dono, $mensagemUuid, $dto);
     }
 }

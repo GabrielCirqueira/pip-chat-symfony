@@ -2,18 +2,20 @@ import { AppContainer } from '@/layouts'
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { EstadoErroRede, EstadoVazio } from '@/shared/components/estado'
 import { BarraEtiquetas } from '@/shared/components/etiqueta'
-import { useSEO } from '@/shared/hooks'
+import { usePreferenciaLocal, useSEO } from '@/shared/hooks'
 import {
   Button,
   Container,
   Flex,
   HStack,
   Heading,
+  Menu,
+  Portal,
   SimpleGrid,
   Text,
   VStack,
 } from '@chakra-ui/react'
-import { Archive, Clock, Pin, Plus } from 'lucide-react'
+import { Archive, ArrowUpDown, Clock, Pin, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AtalhoUltimoChat } from './components/AtalhoUltimoChat'
@@ -22,17 +24,18 @@ import { EsqueletoGradeChats } from './components/EsqueletoGradeChats'
 import { EstadoVazioChats } from './components/EstadoVazioChats'
 import { FormularioChatModal } from './components/FormularioChatModal'
 import { useAlternarArquivamentoChat, useAlternarFixacaoChat, useChats } from './hooks'
-import type { Chat } from './types'
+import type { Chat, OrdenacaoChat } from './types'
 import { formatarContagemNotas, isDentroDosUltimosSeteDias } from './utils'
 
-const FILTROS_ATIVOS = {
-  ordenacao: 'atividade' as const,
-  porPagina: 100,
+const CHAVE_ORDENACAO = 'pipchat.ordenacao-chats'
+
+const ROTULOS_ORDENACAO: Record<OrdenacaoChat, string> = {
+  atividade: 'Atividade',
+  criacao: 'Data de criação',
+  alfabetica: 'Nome (A–Z)',
 }
 
-const FILTROS_ARQUIVADOS = {
-  ordenacao: 'atividade' as const,
-  somenteArquivados: true,
+const FILTROS_BASE = {
   porPagina: 100,
 }
 
@@ -42,8 +45,15 @@ export function Component() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [chatParaEditar, setChatParaEditar] = useState<Chat | null>(null)
   const [visao, setVisao] = useState<FiltroVisaoChats>('ativos')
+  const [ordenacao, setOrdenacao] = usePreferenciaLocal<OrdenacaoChat>(CHAVE_ORDENACAO, 'atividade')
 
-  const filtrosAtuais = visao === 'arquivados' ? FILTROS_ARQUIVADOS : FILTROS_ATIVOS
+  const filtrosAtivos = useMemo(() => ({ ...FILTROS_BASE, ordenacao }), [ordenacao])
+  const filtrosArquivados = useMemo(
+    () => ({ ...FILTROS_BASE, ordenacao, somenteArquivados: true }),
+    [ordenacao]
+  )
+
+  const filtrosAtuais = visao === 'arquivados' ? filtrosArquivados : filtrosAtivos
   const { data: resposta, isLoading, isError, refetch } = useChats(filtrosAtuais)
   const alternarFixacao = useAlternarFixacaoChat()
   const alternarArquivamento = useAlternarArquivamentoChat()
@@ -131,26 +141,46 @@ export function Component() {
             </Button>
           </Flex>
 
-          <HStack gap="2">
-            <Button
-              type="button"
-              size="sm"
-              variant={visao === 'ativos' ? 'subtle' : 'ghost'}
-              colorPalette={visao === 'ativos' ? 'brand' : undefined}
-              onClick={() => setVisao('ativos')}
-            >
-              Ativos
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={visao === 'arquivados' ? 'subtle' : 'ghost'}
-              colorPalette={visao === 'arquivados' ? 'brand' : undefined}
-              onClick={() => setVisao('arquivados')}
-            >
-              <Archive size={14} />
-              Arquivados
-            </Button>
+          <HStack justify="space-between" gap="3">
+            <HStack gap="2">
+              <Button
+                type="button"
+                size="sm"
+                variant={visao === 'ativos' ? 'subtle' : 'ghost'}
+                colorPalette={visao === 'ativos' ? 'brand' : undefined}
+                onClick={() => setVisao('ativos')}
+              >
+                Ativos
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={visao === 'arquivados' ? 'subtle' : 'ghost'}
+                colorPalette={visao === 'arquivados' ? 'brand' : undefined}
+                onClick={() => setVisao('arquivados')}
+              >
+                <Archive size={14} />
+                Arquivados
+              </Button>
+            </HStack>
+
+            <Menu.Root onSelect={(detalhes) => setOrdenacao(detalhes.value as OrdenacaoChat)}>
+              <Menu.Trigger asChild>
+                <Button type="button" size="sm" variant="ghost" color="fg.muted">
+                  <ArrowUpDown size={14} />
+                  Ordenar: {ROTULOS_ORDENACAO[ordenacao]}
+                </Button>
+              </Menu.Trigger>
+              <Portal>
+                <Menu.Positioner>
+                  <Menu.Content>
+                    <Menu.Item value="atividade">Atividade</Menu.Item>
+                    <Menu.Item value="criacao">Data de criação</Menu.Item>
+                    <Menu.Item value="alfabetica">Nome (A–Z)</Menu.Item>
+                  </Menu.Content>
+                </Menu.Positioner>
+              </Portal>
+            </Menu.Root>
           </HStack>
 
           <BarraEtiquetas />

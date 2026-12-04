@@ -268,6 +268,17 @@ class Chat
         return $this;
     }
 
+    public function receberMensagem(Mensagem $mensagem): self
+    {
+        if (!$this->mensagens->contains($mensagem)) {
+            $this->mensagens->add($mensagem);
+        }
+
+        $this->atualizarAtividade();
+
+        return $this;
+    }
+
     #[ORM\PreUpdate]
     public function marcarAtualizado(): void
     {

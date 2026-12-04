@@ -9,6 +9,7 @@ use App\DataObject\Mensagem\AlternarChecklistDTO;
 use App\DataObject\Mensagem\CriarMensagemDTO;
 use App\DataObject\Mensagem\EditarMensagemDTO;
 use App\DataObject\Mensagem\ListarMensagensDTO;
+use App\DataObject\Mensagem\MoverMensagemDTO;
 use App\Feature\Mensagem\MensagemFeature;
 use App\Serializer\Mensagem\MensagemSerializer;
 use App\Service\Auth\ResolverUsuarioPorTokenService;
@@ -76,6 +77,15 @@ final class MensagemController extends DefaultController
     {
         $usuario = $this->resolverUsuario->executar();
         $mensagem = $this->mensagemFeature->alternarChecklist($usuario, $uuid, $dto);
+
+        return $this->success($this->serializer->serializar($mensagem));
+    }
+
+    #[Route('/api/v1/mensagens/{uuid}/mover', name: 'mensagens_mover', methods: ['POST'])]
+    public function mover(string $uuid, #[MapRequestPayload] MoverMensagemDTO $dto): Response
+    {
+        $usuario = $this->resolverUsuario->executar();
+        $mensagem = $this->mensagemFeature->mover($usuario, $uuid, $dto);
 
         return $this->success($this->serializer->serializar($mensagem));
     }

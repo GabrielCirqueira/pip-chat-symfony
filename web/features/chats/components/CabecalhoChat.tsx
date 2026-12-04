@@ -1,6 +1,14 @@
 import { corDoChat } from '@/shared/utils'
 import { Badge, Box, Center, HStack, Heading, IconButton, Text, VStack } from '@chakra-ui/react'
-import { Archive, ArchiveRestore, ArrowLeft, Pencil, Pin, PinOff } from 'lucide-react'
+import {
+  Archive,
+  ArchiveRestore,
+  ArrowLeft,
+  Pencil,
+  PictureInPicture2,
+  Pin,
+  PinOff,
+} from 'lucide-react'
 import { memo } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import type { Chat } from '../types'
@@ -11,6 +19,7 @@ interface CabecalhoChatProps {
   aoEditar: () => void
   aoAlternarFixacao: () => void
   aoAlternarArquivamento: () => void
+  aoAbrirPictureInPicture?: () => void
 }
 
 export const CabecalhoChat = memo(function CabecalhoChat({
@@ -18,6 +27,7 @@ export const CabecalhoChat = memo(function CabecalhoChat({
   aoEditar,
   aoAlternarFixacao,
   aoAlternarArquivamento,
+  aoAbrirPictureInPicture,
 }: CabecalhoChatProps) {
   const tokens = corDoChat(chat.cor)
 
@@ -78,6 +88,19 @@ export const CabecalhoChat = memo(function CabecalhoChat({
         </HStack>
 
         <HStack gap="1" flexShrink={0}>
+          {aoAbrirPictureInPicture && (
+            <IconButton
+              type="button"
+              variant="ghost"
+              size="sm"
+              color={tokens.destaque}
+              aria-label="Abrir chat em janela flutuante"
+              onClick={aoAbrirPictureInPicture}
+            >
+              <PictureInPicture2 size={16} />
+            </IconButton>
+          )}
+
           {!chat.arquivado && (
             <IconButton
               type="button"

@@ -8,6 +8,7 @@ import type {
   EditarMensagemInput,
   FiltrosListarChats,
   Mensagem,
+  MoverMensagemInput,
   RespostaCursorMensagens,
   RespostaListaChats,
 } from './types'
@@ -106,6 +107,17 @@ export async function alternarChecklistMensagem(
   const { data } = await api.patch<RespostaApi<Mensagem>>(
     `/api/v1/mensagens/${mensagemUuid}/checklist`,
     { indice }
+  )
+  return data.data
+}
+
+export async function moverMensagem(
+  mensagemUuid: string,
+  input: MoverMensagemInput
+): Promise<Mensagem> {
+  const { data } = await api.post<RespostaApi<Mensagem>>(
+    `/api/v1/mensagens/${mensagemUuid}/mover`,
+    input
   )
   return data.data
 }

@@ -1,6 +1,6 @@
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { EstadoErroRede } from '@/shared/components/estado'
-import { useSEO } from '@/shared/hooks'
+import { usePictureInPicture, useSEO } from '@/shared/hooks'
 import {
   Box,
   Button,
@@ -20,7 +20,9 @@ import { Link as RouterLink, useParams, useSearchParams } from 'react-router-dom
 import { BlocoMensagensFixadas } from './components/BlocoMensagensFixadas'
 import { CabecalhoChat } from './components/CabecalhoChat'
 import { ComposerMensagem } from './components/ComposerMensagem'
+import { DialogoMoverMensagem } from './components/DialogoMoverMensagem'
 import { FormularioChatModal } from './components/FormularioChatModal'
+import { JanelaChat } from './components/JanelaChat'
 import { ListaMensagens } from './components/ListaMensagens'
 import {
   useAlternarArquivamentoChat,
@@ -31,6 +33,7 @@ import {
   useEditarMensagem,
   useExcluirMensagemComDesfazer,
   useMensagens,
+  useMoverMensagem,
 } from './hooks'
 import type { Mensagem } from './types'
 
@@ -40,6 +43,7 @@ export function Component() {
   const { uuid } = useParams<{ uuid: string }>()
   const [searchParams, setSearchParams] = useSearchParams()
   const [editandoChat, setEditandoChat] = useState(false)
+  const [mensagemParaMover, setMensagemParaMover] = useState<Mensagem | null>(null)
 
   const mensagemAlvoUuid = searchParams.get('mensagem')
 
@@ -67,6 +71,8 @@ export function Component() {
   const alternarFixacaoMensagem = useAlternarFixacaoMensagem(chat?.uuid ?? '')
   const alternarChecklistMensagem = useAlternarChecklistMensagem(chat?.uuid ?? '')
   const { excluir: excluirMensagemComDesfazer } = useExcluirMensagemComDesfazer(chat?.uuid ?? '')
+  const moverMensagem = useMoverMensagem(chat?.uuid ?? '')
+  const pictureInPicture = usePictureInPicture()
 
   useSEO({
     title: chat ? `${chat.titulo} — PipChat` : 'Chat — PipChat',
@@ -129,6 +135,22 @@ export function Component() {
       setSearchParams({ mensagem: mensagemUuid }, { replace: true })
     },
     [setSearchParams]
+  )
+
+  const aoMoverMensagem = useCallback((mensagem: Mensagem) => {
+    setMensagemParaMover(mensagem)
+  }, [])
+
+  const aoSelecionarChatDestino = useCallback(
+    (chatUuidDestino: string) => {
+      if (!mensagemParaMover) return
+
+      moverMensagem.mutate(
+        { mensagemUuid: mensagemParaMover.uuid, chatUuidDestino },
+        { onSuccess: () => setMensagemParaMover(null) }
+      )
+    },
+    [mensagemParaMover, moverMensagem]
   )
 
   const naoEncontrado =
@@ -210,6 +232,9 @@ export function Component() {
         aoEditar={() => setEditandoChat(true)}
         aoAlternarFixacao={() => alternarFixacaoChat.mutate(chat.uuid)}
         aoAlternarArquivamento={() => alternarArquivamentoChat.mutate(chat.uuid)}
+        aoAbrirPictureInPicture={
+          pictureInPicture.suportado ? () => void pictureInPicture.abrir() : undefined
+        }
       />
 
       <BlocoMensagensFixadas
@@ -241,6 +266,7 @@ export function Component() {
             aoExcluirMensagem={excluirMensagemComDesfazer}
             aoAlternarFixacaoMensagem={aoAlternarFixacaoMensagem}
             aoAlternarChecklistMensagem={aoAlternarChecklistMensagem}
+            aoMoverMensagem={aoMoverMensagem}
           />
         )}
       </ErrorBoundary>
@@ -257,6 +283,22 @@ export function Component() {
         aberto={editandoChat}
         aoFechar={() => setEditandoChat(false)}
         chatParaEditar={chat}
+      />
+
+      {mensagemParaMover && (
+        <DialogoMoverMensagem
+          chatAtualUuid={chat.uuid}
+          movendo={moverMensagem.isPending}
+          aoFechar={() => setMensagemParaMover(null)}
+          aoSelecionarDestino={aoSelecionarChatDestino}
+        />
+      )}
+
+      <JanelaChat
+        janela={pictureInPicture.janela}
+        chat={chat}
+        mensagens={mensagensOrdenadas}
+        aoFechar={pictureInPicture.fechar}
       />
     </Flex>
   )
