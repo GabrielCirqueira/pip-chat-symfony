@@ -161,7 +161,15 @@ Referência técnica completa do **pip-chart** — fundação opinativa para apl
 │   ├── config/api.ts         # Instância Axios centralizada com interceptores JWT
 │   ├── contexts/             # Contextos React globais (ThemeProvider)
 │   ├── features/             # Módulos funcionais autossuficientes
-│   │   └── auth/             # Módulo de autenticação (páginas, calls, hooks)
+│   │   ├── auth/             # Login, modal de autenticação, hooks e esquemas
+│   │   ├── busca/            # Busca global (/app/busca)
+│   │   ├── cadastro/         # Cadastro (/cadastro)
+│   │   ├── chats/            # Início, tela do chat, notas, PiP
+│   │   ├── configuracoes/    # Perfil, aparência, dados e conta
+│   │   ├── home/             # Landing pública
+│   │   ├── importacao/       # Importação de backup com prévia
+│   │   ├── not-found/        # Página 404
+│   │   └── onboarding/       # Boas-vindas do primeiro acesso
 │   ├── layouts/              # MainLayout (Header + Footer), AuthLayout, AppContainer
 │   ├── pages/                # Páginas folha carregadas via React.lazy()
 │   ├── routes/RotaProtegida.tsx  # Guard: redireciona para /login se não autenticado
@@ -180,7 +188,7 @@ Referência técnica completa do **pip-chart** — fundação opinativa para apl
 ├── ports.env                 # Mapeamento de portas do ambiente local
 ├── documentation/            # Índice em README.md — guias, stack, ops, referencia, progresso
 ├── scripts/setup.sh          # Script de bootstrap inicial completo
-├── .pip_chart-modules/        # Módulos opcionais (async, observability, ui-extra)
+├── .skeleton-modules/        # Módulos opcionais (async, observability, ui-extra)
 └── ROADMAP.md                # Backlog do lote atual
 ```
 
@@ -197,7 +205,8 @@ O arquivo `.env` na raiz contém os valores padrão para desenvolvimento. Em pro
 | `APP_ENV` | `dev` / `prod` | Ambiente da aplicação. `prod` ativa OPcache e desativa debug. |
 | `APP_SECRET` | `changeme-32chars` | Chave criptográfica do Symfony. **Troque antes de produção.** O `bootstrap.sh` rejeita o valor padrão em `APP_ENV=prod`. |
 | `APP_DOMAIN` | `api.meusite.com.br` | Domínio do backend (usado pelo Nginx e CORS). |
-| `CORS_ALLOW_ORIGIN` | `https://meusite.com.br` | Origem permitida nas requisições cross-origin. |
+| `CORS_ALLOW_ORIGIN` | `'^https://meusite\.com\.br$'` | Regex das origens permitidas (ancorada e com pontos escapados). |
+| `TRUSTED_PROXIES` | `127.0.0.1,REMOTE_ADDR` | Proxies cujos `X-Forwarded-*` o Symfony aceita (IP real do cliente, HTTPS). |
 | `FRONTEND_URL` | `https://meusite.com.br` | URL do frontend (usado em links de e-mail, redirects). |
 
 ### Banco de Dados
@@ -361,22 +370,26 @@ Endpoints públicos configurados em `access_control` (sem token necessário):
 
 ### 5.6 Rate Limiting
 
-`config/packages/rate_limiter.yaml`:
+O login usa o `login_throttling` do firewall (`security.yaml`): 5 tentativas por minuto. As demais rotas sensíveis usam o atributo `#[LimitarRequisicoes('<limitador>')]` no controller, aplicado por `LimitarRequisicoesListener` no evento `kernel.controller`. A chave é `usuario:<id>` com sessão e `ip:<ip>` sem sessão.
 
-| Limitador | Endpoint | Limite | Janela |
-| :--- | :--- | :--- | :--- |
-| `login` | `/api/v1/auth/login` | 5 tentativas | 1 minuto |
-| `api` | Todos os endpoints autenticados | 60 requisições | 1 minuto |
+| Limitador (`rate_limiter.yaml`) | Endpoint | Política |
+| :--- | :--- | :--- |
+| `api_registro` | `POST /api/v1/auth/registro` | 5 por 15 minutos (janela deslizante) |
+| `api_busca` | `GET /api/v1/busca` | 30 de rajada, +5 a cada 10 s (token bucket) |
+| `api_exportacao` | `GET /api/v1/exportacao` e exportação de um chat | 10 por minuto (janela deslizante) |
+| `api_importacao` | `POST /api/v1/importacoes` | 60 lotes de rajada, +60 por minuto (token bucket) |
 
-Respostas acima do limite retornam `HTTP 429 Too Many Requests`.
+Acima do limite: `HTTP 429` com `Retry-After`. Detalhes em [BACKEND.md](../stack/BACKEND.md#segurança-limites-e-desempenho).
 
 ### 5.7 CORS
 
-`config/packages/nelmio_cors.yaml` configura as origens permitidas para `/api/*`. Em desenvolvimento, `CORS_ALLOW_ORIGIN` aceita `*` por padrão. Em produção:
+`config/packages/nelmio_cors.yaml` aplica `CORS_ALLOW_ORIGIN` como **regex** às rotas `/api/*`. Em desenvolvimento, o padrão aceita `localhost`. Em produção, a regex precisa ser ancorada e com pontos escapados, como o `scripts/deploy.sh` gera:
 
 ```dotenv
-CORS_ALLOW_ORIGIN=https://meusite.com.br
+CORS_ALLOW_ORIGIN='^https://pipchat\.meusite\.com\.br$'
 ```
+
+Sem as âncoras, `https://pipchat.meusite.com.br.atacante.com` também passaria.
 
 ### 5.8 Quando usar Serializer
 
@@ -821,7 +834,7 @@ export function useProdutos(pagina: number) {
 
 ## 8. Mensageria Assíncrona
 
-> **Módulo Opcional:** Messenger + Scheduler são opt-in na v5. Ative com `--async` no `setup.sh` ou instale manualmente: `composer require symfony/doctrine-messenger symfony/scheduler`. Arquivos de configuração disponíveis em `.pip_chart-modules/async/`.
+> **Módulo Opcional:** Messenger + Scheduler são opt-in na v5. Ative com `--async` no `setup.sh` ou instale manualmente: `composer require symfony/doctrine-messenger symfony/scheduler`. Arquivos de configuração disponíveis em `.skeleton-modules/async/`.
 
 ### Symfony Messenger
 

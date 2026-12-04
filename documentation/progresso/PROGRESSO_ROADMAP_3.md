@@ -65,6 +65,8 @@
 - **Implementação**: `POST /api/v1/mensagens/{uuid}/mover` (`MoverMensagemDTO` com `{chat}`) passando pelo Aggregate Root — `Mensagem::moverPara()` valida o destino (`422` se já estiver nele, `404` para chat alheio/inexistente, `409` para destino arquivado) e troca o vínculo; `Chat::receberMensagem()` atualiza a collection e `ultimaAtividadeEm` do destino sem tocar no chat de origem (evita `orphanRemoval`). No frontend, botão `MoveRight` no `ItemMensagem` abre `DialogoMoverMensagem` (`DialogOuDrawer`) com os chats ativos do dono (exceto o atual) e `useMoverMensagem` invalida mensagens, detalhes dos dois chats e listas. Ordenação da lista de chats por Atividade / Data de criação / Nome (A–Z) via `Menu` na InicioChats, com a escolha lembrada em `localStorage` pelo hook abstrato `usePreferenciaLocal`.
 - **Arquivos**: `src/DataObject/Mensagem/MoverMensagemDTO.php`, `src/Service/Mensagem/MoverMensagemService.php`, `src/Feature/Mensagem/MensagemFeature.php`, `src/Controller/Mensagem/MensagemController.php`, `src/Entity/Mensagem.php`, `src/Entity/Chat.php`, `src/Exception/Mensagem/MensagemException.php`, `web/features/chats/api.ts`, `web/features/chats/types.ts`, `web/features/chats/hooks/useMoverMensagem.ts`, `web/features/chats/components/DialogoMoverMensagem.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/components/ListaMensagens.tsx`, `web/features/chats/TelaChat.tsx`, `web/features/chats/InicioChats.tsx`, `web/shared/hooks/usePreferenciaLocal.ts`
 
+---
+
 ### ✅ Tópico 50 — Picture-in-Picture em janela real
 - **Status**: Concluído
 - **Implementação**: hook `usePictureInPicture` em `web/shared/hooks/` usando a Document Picture-in-Picture API — detecta suporte (`'documentPictureInPicture' in window`), `abrir()` chama `requestWindow()` copiando os atributos de tema do `<html>` principal para a janela nova e `fechar()`/`pagehide` encerram o ciclo. Tipos `DocumentPictureInPicture` e `Window.documentPictureInPicture` declarados em `web/vite-env.d.ts`. Conteúdo renderizado com `createPortal` em `JanelaPictureInPicture` (`web/shared/components/pip/`), envolvido num `CacheProvider` do `@emotion/cache` apontando para o `head` da janela para os estilos do Chakra funcionarem nela. `JanelaChat` mostra emoji, título, contagem e até 30 notas; botão `PictureInPicture2` no `CabecalhoChat` aparece só quando suportado (Chrome/Edge 116+). ADR registrado em `GUIA-GERAL.md` e limitações em `documentation/funcionalidades/PIP.md`.
@@ -135,5 +137,25 @@
 
 ---
 
-### ⏳ Tópico 60 — Entrega e checklist final
-- **Status**: Pendente
+### ✅ Tópico 60 — Entrega e checklist final
+- **Status**: Concluído
+- **Implementação**:
+  - **Produção:** imagem `Dockerfile.prod` buildada e subida do zero com MySQL 8.3 numa rede isolada. Chaves JWT geradas no volume, 4/4 migrations aplicadas, cache aquecido, `/api/v1/health` em 200, CSP e cabeçalhos de segurança presentes, CORS aceitando só a origem exata e 429 no cadastro. SPA percorrida sob o CSP sem nenhum erro de console: landing, login, boas-vindas, nota em markdown (chunk sob demanda), checklist persistido, etiqueta, `Ctrl+K`, configurações e recarga de rota profunda.
+  - **Bugs achados e corrigidos:**
+    - primeiro boot falhava no `cache:warmup` (M7): o console agora roda como `www-data`;
+    - a imagem levava o `vendor` de dev, o `.env` e as `.pem` (M8): novo `Dockerfile.prod.dockerignore` e volume `jwt_keys`.
+  - **Importação do histórico:** conferida pela tela com backup v1.0.0 (60 chats, 1.811 notas, um chat de 1.200) e `localStorage` (5 chats, 45 notas). Totais idênticos no banco, sem duplicar na reimportação. O relatório contava chat fracionado várias vezes (M6) e foi corrigido.
+  - **QA verde:** `make lint-all`, `make phpstan`, `npm run type-check`, `make check-naming` (lista de verbos atualizada) e `make doctrine-validate`.
+  - **Checklist de PR:** sem HTML bruto; DTOs `readonly` e sem setters; `axios` fora do `api.ts` só para `isAxiosError`. `Usuario` perdeu os getters com `get` (`id()`, `nomeCompleto()`, `username()`, `criadoEm()`, `atualizadoEm()`) e os setters, trocados por `definirSenhaCriptografada()` e `promoverAAdministrador()`; ficaram só os métodos que `UserInterface` exige. Cadastro, login, perfil, troca de senha, exportação e exclusão de conta conferidos depois da troca.
+  - **Documentação:**
+    - novas páginas `MARKDOWN.md`, `ETIQUETAS.md` e `CONTA.md` em `funcionalidades/`, todas no índice;
+    - `GUIA-DE-USO.md` para quem usa o sistema;
+    - README atualizado (estado atual e produção);
+    - `DEPLOY.md` com o compose, o Dockerfile, o `.dockerignore` e o primeiro deploy reais;
+    - `DOCUMENTACAO_TECNICA.md` com rate limiting, CORS, variáveis e features reais;
+    - `PIP.md` com atualização ao vivo e fallback;
+    - `STRUCTURE.md` com árvores refeitas e caminho `.skeleton-modules/` corrigido (também em `MESSENGER.md`);
+    - âncoras das melhorias que funcionam no GitHub, separadores que faltavam nesta página e link da spec no `ROADMAP.md`.
+- **Arquivos**:
+  - código e infra: `devops/bootstrap.sh`, `devops/php/Dockerfile.prod`, `devops/php/Dockerfile.prod.dockerignore`, `devops/docker-compose.prod.yaml`, `cli/check-naming.sh`, `src/Entity/Usuario.php`, `src/Entity/Chat.php`, `src/Repository/UsuarioRepository.php`, `src/Serializer/Usuario/UsuarioSerializer.php`, `src/Service/Auth/RegistrarUsuarioService.php`, `src/Service/Conta/AlterarSenhaService.php`, `src/Service/Exportacao/ExportarTodosChatsService.php`, `src/Command/AppSeedCommand.php`, `src/Command/AppSeedVolumeCommand.php`, `web/features/importacao/types.ts`, `web/features/importacao/utils.ts`, `web/features/importacao/hooks/useImportarBackup.ts`
+  - documentação: `README.md`, `ROADMAP.md`, `documentation/README.md`, `documentation/funcionalidades/MARKDOWN.md`, `documentation/funcionalidades/ETIQUETAS.md`, `documentation/funcionalidades/CONTA.md`, `documentation/funcionalidades/PIP.md`, `documentation/guias/GUIA-DE-USO.md`, `documentation/ops/DEPLOY.md`, `documentation/ops/FORMATTING.md`, `documentation/referencia/DOCUMENTACAO_TECNICA.md`, `documentation/referencia/STRUCTURE.md`, `documentation/stack/MESSENGER.md`, `documentation/progresso/melhorias/`

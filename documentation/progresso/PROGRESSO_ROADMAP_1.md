@@ -136,7 +136,7 @@
 
 - **Status**: Concluído
 - **Implementação**: Receitas `make lint-all`, `test`, `migrate` e scripts em `cli/` / `scripts/`.
-- **Arquivos**: `Makefile`, `.tooling/frontend/biome.json`, `.tooling/quality/`
+- **Arquivos**: `Makefile`, `biome.json`, `.tooling/quality/`
 
 ---
 
@@ -144,7 +144,7 @@
 
 - **Status**: Concluído
 - **Implementação**: Messenger/Sentry/Framer só entram pelo `setup.sh`.
-- **Arquivos**: `.pip_chart-modules/async/`, `.pip_chart-modules/observability/`, `.pip_chart-modules/ui-extra/`
+- **Arquivos**: `.skeleton-modules/async/`, `.skeleton-modules/observability/`, `.skeleton-modules/ui-extra/`
 
 ---
 

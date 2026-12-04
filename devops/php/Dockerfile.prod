@@ -1,12 +1,12 @@
 # ──────────────────────────────────────────────────────────────────────────────
-# Dockerfile.prod — imagem de produção do Catalyst Skeleton
+# Dockerfile.prod — imagem de produção do PipChat
 #
 # Contém: PHP-FPM + Nginx interno + Supervisord
 # O container expõe HTTP na porta 80.
 # O Nginx do host faz proxy_pass para a porta mapeada (ex: 127.0.0.1:8080:80).
 #
-# Build feito pelo devops/deploy.sh via docker compose build.
-# Para build manual: docker build -f devops/php/Dockerfile.prod -t catalyst-prod .
+# Build feito pelo scripts/deploy.sh via docker compose build.
+# Para build manual: docker build -f devops/php/Dockerfile.prod -t pipchat-prod .
 # ──────────────────────────────────────────────────────────────────────────────
 
 # --- Builder: instala dependências PHP sem pacotes de dev ---

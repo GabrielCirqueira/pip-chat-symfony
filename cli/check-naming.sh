@@ -51,7 +51,7 @@ fi
 
 if [ -d "$ROOT_DIR/src/Service" ]; then
     echo -n "   - Nomenclatura de Services (Verbo+Entidade+Service): "
-    VERBOS="Criar|Listar|Buscar|Deletar|Atualizar|Remover|Salvar|Exportar|Importar|Processar|Validar|Gerar|Autenticar|Login|Logout|Cancelar|Ativar|Desativar|Enviar|Receber|Executar"
+    VERBOS="Criar|Listar|Buscar|Deletar|Atualizar|Remover|Salvar|Exportar|Importar|Processar|Validar|Gerar|Autenticar|Login|Logout|Cancelar|Ativar|Desativar|Enviar|Receber|Executar|Alterar|Alternar|Concluir|Editar|Excluir|Mover|Popular|Registrar|Resolver|Sincronizar"
     VIOLACOES_SERVICE=$(find "$ROOT_DIR/src/Service" -type f -name "*.php" | grep -vE "/($VERBOS)[A-Z][a-zA-Z]*Service\.php$" 2>/dev/null || true)
     
     if [ -n "$VIOLACOES_SERVICE" ]; then

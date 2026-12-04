@@ -5,7 +5,7 @@ O projeto pip-chart mantém um alto rigor de qualidade de código através de fe
 ## Frontend (Biome 1.9)
 Utilizamos o **Biome** como substituto moderno para ESLint, Prettier e organizador de imports. O Biome é radicalmente mais rápido e unifica toda a análise em um único binário.
 
-### Configuração (`.tooling/frontend/biome.json`)
+### Configuração (`biome.json` na raiz)
 - **Linter**: Ativa regras essenciais de React 19 e acessibilidade.
 - **Formatter**: Configurado para indentação via espaços (2), aspas simples e **sem ponto e vírgula** no final das linhas (estilo limpo).
 - **Import Sorting**: Organiza automaticamente os imports por ordem alfabética e por grupos (nativos, externos, aliases `@/`).

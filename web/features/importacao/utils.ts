@@ -573,6 +573,7 @@ export function dividirChatsEmLotes(chats: ChatNormalizado[]): LoteEnvioImportac
         indiceCorInicial: indiceCorLoteAtual,
       },
       totalMensagens: mensagensNoLote,
+      continuacaoDeChat: false,
     })
     chatsAtuais = []
     chavesAtuais = []
@@ -602,6 +603,7 @@ export function dividirChatsEmLotes(chats: ChatNormalizado[]): LoteEnvioImportac
             indiceCorInicial: indiceCorAcumulado,
           },
           totalMensagens: blocoMensagens.length,
+          continuacaoDeChat: inicio > 0,
         })
       }
 

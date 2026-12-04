@@ -56,13 +56,12 @@ final class AppSeedCommand extends Command
         }
 
         $admin = new Usuario('Administrador Supremo', 'admin@projeto.com');
-        $admin->setPassword($this->passwordHasher->hashPassword($admin, 'senha123'));
-        $admin->setRoles(['ROLE_ADMIN']);
+        $admin->definirSenhaCriptografada($this->passwordHasher->hashPassword($admin, 'senha123'));
+        $admin->promoverAAdministrador();
         $this->usuarioRepository->salvar($admin, false);
 
         $user = new Usuario('Usuário de Teste', 'user@projeto.com');
-        $user->setPassword($this->passwordHasher->hashPassword($user, 'senha123'));
-        $user->setRoles(['ROLE_USER']);
+        $user->definirSenhaCriptografada($this->passwordHasher->hashPassword($user, 'senha123'));
         $this->usuarioRepository->salvar($user, true);
 
         $io->writeln('   ✓ Criados usuários padrões: admin@projeto.com e user@projeto.com (senha: senha123)');

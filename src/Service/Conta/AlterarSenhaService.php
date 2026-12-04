@@ -30,7 +30,7 @@ final readonly class AlterarSenhaService
             throw ContaException::senhaAtualIncorreta();
         }
 
-        $usuario->setPassword($this->hasher->hashPassword($usuario, $dto->novaSenha()));
+        $usuario->definirSenhaCriptografada($this->hasher->hashPassword($usuario, $dto->novaSenha()));
         $this->usuarioRepository->salvar($usuario);
         $this->refreshTokenRepository->removerPorUsername($usuario->getUserIdentifier());
     }

@@ -2,7 +2,7 @@
 
 > Substitua este arquivo na raiz (`ROADMAP.md`) a cada novo lote.
 > O histórico concluído não fica aqui — ele vive em `documentation/progresso/`.
-> Spec: [README.md](README.md) · depois de preencher: `make progresso`
+> Spec: [documentation/progresso/README.md](documentation/progresso/README.md) · depois de preencher: `make progresso`
 
 **Numeração:** tópicos 41–60.
 
@@ -52,7 +52,7 @@
 - [x] **57. Primeiro acesso e onboarding**
 - [x] **58. Responsividade e acessibilidade**
 - [x] **59. Desempenho, segurança e robustez**
-- [ ] **60. Entrega e checklist final**
+- [x] **60. Entrega e checklist final**
 
 ## Detalhamento
 

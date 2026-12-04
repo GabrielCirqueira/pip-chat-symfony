@@ -8,15 +8,21 @@ Este repositório é a implementação do produto: API em PHP 8.4 + Symfony 7.3 
 
 ---
 
-## 🚧 Estado atual
+## ✅ Estado atual
 
-O núcleo do PipChat está em construção no lote 1 do roadmap: limpeza do template, identidade visual, domínio de chats e mensagens, APIs e telas autenticadas.
+Os 60 tópicos dos três lotes do roadmap estão concluídos:
 
-O plano completo e o que já foi concluído ficam em:
+- **Núcleo:** chats com cor, emoji, fixação e arquivamento; notas com edição, fixação, mover entre chats e exclusão com desfazer.
+- **Recursos:** markdown com barra de formatação e checklists clicáveis, `#etiquetas`, busca global com filtros e paleta `Ctrl+K`, janela flutuante (Picture-in-Picture) ao vivo.
+- **Dados:** exportação em JSON e importação do PipChat antigo (v1.0.0, `localStorage` e v2) sem duplicar.
+- **Conta:** perfil, tema claro/escuro/sistema, troca de senha, exclusão de conta e boas-vindas no primeiro acesso.
+- **Qualidade:** responsivo e acessível (contraste AA, alvos de 44 px, teclado), rate limiting, cabeçalhos de segurança e isolamento entre contas conferido.
 
-- [ROADMAP.md](ROADMAP.md) — lote em andamento.
-- [documentation/progresso/](documentation/progresso/) — histórico dos lotes anteriores.
-- [documentation/README.md](documentation/README.md) — índice da documentação.
+Onde ver mais:
+
+- [Guia de uso](documentation/guias/GUIA-DE-USO.md): para quem vai usar o sistema.
+- [ROADMAP.md](ROADMAP.md) e [documentation/progresso/](documentation/progresso/): o que foi feito em cada tópico.
+- [documentation/README.md](documentation/README.md): índice da documentação.
 
 ---
 
@@ -27,7 +33,7 @@ O plano completo e o que já foi concluído ficam em:
 | Backend | PHP 8.4, Symfony 7.3, Doctrine ORM, MySQL 8.3, Lexik JWT, Nelmio CORS |
 | Frontend | React 19, TypeScript, Vite 7, Chakra UI v3, TanStack Query, Zustand, Zod |
 | Qualidade | Biome, PHP-CS-Fixer, PHPStan |
-| Infra | Docker Compose, Apache 2.4, Supervisor |
+| Infra | Docker Compose, Apache 2.4 (dev), Nginx + PHP-FPM (prod), Supervisor |
 
 ---
 
@@ -92,8 +98,8 @@ As portas ficam em `ports.env` e podem ser alteradas a qualquer momento com `mak
 
 ## 🚀 Produção
 
-- Deploy com healthcheck em `devops/` e `scripts/deploy.sh`.
-- Apache/Nginx com TLS e headers de segurança.
-- Supervisor para workers e logs.
+- Imagem única (`devops/php/Dockerfile.prod`): PHP-FPM + Nginx interno + Supervisor, com o build do Vite embutido. O Nginx do host faz o TLS e o proxy (`devops/nginx/prod.conf`).
+- `scripts/deploy.sh` gera o `.env` com segredos, sobe o banco e a aplicação; o entrypoint gera as chaves JWT (volume `jwt_keys`), roda as migrations e aquece o cache. Saúde em `/api/v1/health`.
+- Segurança: CSP, HSTS e demais cabeçalhos enviados pela aplicação, CORS por regex ancorada, rate limiting por usuário ou IP.
 
-Para variáveis de ambiente e visão técnica global, consulte [DOCUMENTACAO_TECNICA.md](documentation/referencia/DOCUMENTACAO_TECNICA.md).
+Passo a passo em [ops/DEPLOY.md](documentation/ops/DEPLOY.md); limites e cabeçalhos em [stack/BACKEND.md](documentation/stack/BACKEND.md#segurança-limites-e-desempenho).

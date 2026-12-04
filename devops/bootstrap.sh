@@ -3,6 +3,15 @@ set -euo pipefail
 
 log() { echo "[bootstrap] $(date '+%H:%M:%S') $*"; }
 
+# Roda o console como www-data (o mesmo usuário do PHP-FPM) para que nada em var/ nasça como root.
+console() {
+  if [[ $(id -u) -eq 0 ]]; then
+    su -s /bin/sh www-data -c 'php /var/www/html/bin/console "$@"' -- console "$@"
+  else
+    php /var/www/html/bin/console "$@"
+  fi
+}
+
 log "Starting container bootstrap sequence."
 
 # ── Validação de variáveis críticas em prod ───────────────────────────────────
@@ -70,7 +79,7 @@ if [[ -f /var/www/html/bin/console ]]; then
   # Aguarda o banco ficar realmente acessível via Doctrine
   log "Waiting for Database to be ready for connections..."
   count=0
-  until php /var/www/html/bin/console dbal:run-sql "SELECT 1" >/dev/null 2>&1 || [[ $count -gt 30 ]]; do
+  until console dbal:run-sql "SELECT 1" >/dev/null 2>&1 || [[ $count -gt 30 ]]; do
     sleep 1
     count=$(( count + 1 ))  # ((count++)) mata o script com set -e quando count=0
   done
@@ -81,7 +90,7 @@ if [[ -f /var/www/html/bin/console ]]; then
   fi
 
   log "Running database migrations..."
-  MIGRATION_OUT=$(php /var/www/html/bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration 2>&1) || {
+  MIGRATION_OUT=$(console doctrine:migrations:migrate --no-interaction --allow-no-migration 2>&1) || {
     log "FATAL: Migrations failed. Output:"
     echo "$MIGRATION_OUT" | while IFS= read -r line; do log "  $line"; done
     exit 1
@@ -93,7 +102,7 @@ fi
 if [[ -f /var/www/html/bin/console ]]; then
   if [[ "${APP_ENV:-dev}" == "prod" ]]; then
     log "Warming up Symfony cache (prod)."
-    WARMUP_OUT=$(su -s /bin/sh www-data -c "php /var/www/html/bin/console cache:warmup" 2>&1) || {
+    WARMUP_OUT=$(console cache:warmup 2>&1) || {
       log "FATAL: Cache warmup failed. Output:"
       echo "$WARMUP_OUT" | while IFS= read -r line; do log "  $line"; done
       exit 1

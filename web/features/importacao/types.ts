@@ -99,4 +99,6 @@ export interface LoteEnvioImportacao {
   chavesLocaisChats: string[]
   payload: ImportarLotePayload
   totalMensagens: number
+  /** Lote com a 2ª parte em diante de um chat fracionado: o chat já foi contado no primeiro lote. */
+  continuacaoDeChat: boolean
 }

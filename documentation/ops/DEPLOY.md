@@ -41,7 +41,7 @@ Porque é o padrão prático/profissional em VPS: o host fica responsável por T
 
 * Pasta do projeto na VPS: `/var/www/app`
 * Subdomínio: `app.seudominio.com`
-* Docker Compose de produção: `docker-compose.prod.yml`
+* Docker Compose de produção: `devops/docker-compose.prod.yaml`
 * Dockerfile de produção: `Dockerfile.prod`
 
 ---
@@ -218,57 +218,20 @@ Docs:
 
 ---
 
-## 9) docker-compose.prod.yml (produção)
+## 9) docker-compose.prod.yaml (produção)
 
-Exemplo robusto e comum:
+O arquivo real é `devops/docker-compose.prod.yaml` (projeto `pip-chart-prod`):
 
-```yaml
-services:
-  database:
-    image: mysql:8.3
-    container_name: app_db
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-    volumes:
-      - db_data:/var/lib/mysql
-    networks:
-      - app_net
-
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile.prod
-    container_name: app_web
-    restart: always
-    env_file:
-      - .env
-    depends_on:
-      - database
-    ports:
-      - "8085:80"
-    volumes:
-      - jwt_keys:/var/www/html/config/jwt
-    networks:
-      - app_net
-
-networks:
-  app_net:
-
-volumes:
-  db_data:
-  jwt_keys:
-```
+| Serviço | Container | Detalhes |
+| :--- | :--- | :--- |
+| `symfony` | `pip_chart_symfony_prod` | Build de `devops/php/Dockerfile.prod`; porta `127.0.0.1:${DEPLOY_PORT:-8080}:80`; `env_file: ../.env`; volume `jwt_keys:/var/www/html/config/jwt`; healthcheck em `/api/v1/health` (`start_period` de 300 s); sobe só quando o banco está saudável |
+| `database` | `pip_chart_database_prod` | `mysql:8.3`; volume `db_data_prod`; healthcheck com `mysqladmin ping`; sem porta publicada |
 
 ### Pontos críticos
 
-* **Banco não precisa expor porta** para internet.
-* Porta `8085:80` fica só no host; Nginx faz o proxy.
-* Volume `db_data` garante persistência.
-* Volume `jwt_keys` garante persistência das chaves JWT.
+* **O banco não expõe porta**: só a aplicação o enxerga, pela rede `app_net`.
+* A porta da aplicação fica presa ao `127.0.0.1` do host; quem fala com a internet é o Nginx do host.
+* `db_data_prod` guarda os dados; `jwt_keys` guarda as chaves JWT entre deploys (sem ele, cada rebuild gerava chaves novas e derrubava todas as sessões).
 
 Docs:
 
@@ -321,109 +284,60 @@ TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR
 
 ## 11) Dockerfile.prod (multi-stage: build frontend + build PHP)
 
-Esse padrão resolve:
+`devops/php/Dockerfile.prod` tem três estágios:
 
-* não depender de Vite dev server em prod
-* buildar assets uma vez
-* servir assets prontos
+1. **builder** (`php:8.4-fpm-alpine`): `composer install --no-dev --optimize-autoloader` e cópia do código.
+2. **frontend-builder** (`node:22-alpine`): `npm ci` e `npm run build`, gerando `public/build/`.
+3. **imagem final** (`php:8.4-fpm-alpine`): PHP-FPM, Nginx interno (`nginx-internal.conf`, porta 80 → FPM em `127.0.0.1:9000`) e Supervisord gerenciando os dois. Configuração em `php.prod.ini` (opcache) e `www.conf` (`clear_env = no`, para o FPM enxergar as variáveis do container).
 
-Exemplo:
+O entrypoint é `devops/bootstrap.sh`: gera as chaves JWT se ainda não existirem no volume, espera o banco, roda as migrations e aquece o cache antes de subir o Supervisord.
 
-```dockerfile
-# 1) Build do frontend
-FROM node:20-alpine AS frontend
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --legacy-peer-deps
-COPY . .
-RUN npm run build
+Build manual, para conferir a imagem:
 
-# 2) PHP/Apache
-FROM php:8.4-apache
-
-RUN apt-get update && apt-get install -y \
-    git unzip libicu-dev libzip-dev zip curl \
- && docker-php-ext-install pdo pdo_mysql intl opcache \
- && a2enmod rewrite headers
-
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
-WORKDIR /var/www/html
-
-COPY . .
-
-RUN composer install --no-dev --no-interaction --optimize-autoloader --no-scripts
-
-# Copie os assets buildados para o destino correto
-# Exemplo comum: public/build
-COPY --from=frontend /app/public/build ./public/build
-
-# Permissões: ESSENCIAL em Symfony
-RUN mkdir -p var/cache var/log \
-    && chown -R www-data:www-data var \
-    && chmod -R 775 var
-
-COPY devops/apache/000-default.conf /etc/apache2/sites-available/000-default.conf
-
-EXPOSE 80
-CMD ["apache2-foreground"]
+```bash
+docker build -f devops/php/Dockerfile.prod -t pipchat-prod .
 ```
-
-Docs:
-
-* Multi-stage builds: [https://docs.docker.com/build/building/multi-stage/](https://docs.docker.com/build/building/multi-stage/)
-* Composer install flags: [https://getcomposer.org/doc/03-cli.md#install](https://getcomposer.org/doc/03-cli.md#install)
 
 ---
 
 ## 12) .dockerignore (não quebrar o build)
 
-Uma das causas mais comuns de build quebrado é `.dockerignore` ignorar arquivos essenciais (como `package.json`).
+A imagem usa `devops/php/Dockerfile.prod.dockerignore`, que fica ao lado do Dockerfile e vale só para ele (recurso do BuildKit, padrão no `docker compose build`). Não existe `.dockerignore` na raiz.
 
-Use um `.dockerignore` seguro:
+Ele tira do contexto:
 
-```gitignore
-.git
-node_modules
-vendor
-var
-.env*
-```
+* `.git`, `node_modules`, `vendor`, `var`, `public/build`: o build reinstala tudo. Sem isso, o `COPY . .` sobrescrevia o `vendor` de produção (`--no-dev`) pelo de desenvolvimento.
+* `.env` e `.env.*`: os segredos ficam fora das camadas da imagem e entram só pelo `env_file` do compose. O entrypoint cria um `.env` mínimo para o Symfony Runtime.
+* `config/jwt/*.pem`: as chaves são geradas no primeiro boot e ficam no volume `jwt_keys`, então sobrevivem a novos deploys sem derrubar sessões.
+* `documentation`.
 
-> Cuidado: se você decidir copiar `.env` para dentro da imagem, não ignore `.env`.
-> Docs:
+`devops/` **não** pode ser ignorado: o Dockerfile copia `php.prod.ini`, `www.conf`, `nginx-internal.conf` e `bootstrap.sh` de lá. Por isso o modelo antigo em `.tooling/docker/.dockerignore`, que ignora `devops/`, não serve para esta imagem.
 
-* .dockerignore: [https://docs.docker.com/build/concepts/context/#dockerignore-files](https://docs.docker.com/build/concepts/context/#dockerignore-files)
+Docs:
+
+* .dockerignore por Dockerfile: [https://docs.docker.com/build/concepts/context/#filename-and-location](https://docs.docker.com/build/concepts/context/#filename-and-location)
 
 ---
 
 ## 13) Subir em produção pela primeira vez
 
-Na VPS:
+Na VPS, com Docker, git, openssl e curl instalados:
 
 ```bash
-sudo mkdir -p /var/www/app
-sudo chown -R $USER:$USER /var/www/app
-cd /var/www/app
-git clone https://github.com/SEU_USUARIO/SEU_REPO.git .
+git clone https://github.com/SEU_USUARIO/SEU_REPO.git /var/www/pipchat
+cd /var/www/pipchat
+bash scripts/deploy.sh
 ```
 
-Crie o `.env` de produção:
+O script pergunta domínio, banco e e-mail, gera o `.env` com segredos aleatórios (`APP_SECRET`, `JWT_PASSPHRASE`, senhas do banco, `CORS_ALLOW_ORIGIN` ancorado no domínio, `TRUSTED_PROXIES`), builda a imagem, sobe o banco e a aplicação, e confere o `/api/v1/health`. Se falhar no meio, rodar de novo continua de onde parou (`.deploy-progress`).
+
+As migrations rodam sozinhas no boot do container. Para rodar à mão:
 
 ```bash
-nano .env
+docker exec -it pip_chart_symfony_prod php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-Suba os containers:
-
-```bash
-docker compose -f docker-compose.prod.yml up -d --build
-```
-
-### Migrations (sempre depois do DB estar pronto)
-
-```bash
-docker exec -it app_web php bin/console doctrine:migrations:migrate --no-interaction
-```
+Atualizações depois do primeiro deploy: `bash scripts/update.sh`.
 
 Docs:
 
@@ -451,7 +365,7 @@ Gerar as chaves uma vez e persistir (volume `jwt_keys`):
 Com Lexik:
 
 ```bash
-docker exec -it app_web php bin/console lexik:jwt:generate-keypair
+docker exec -it pip_chart_symfony_prod php bin/console lexik:jwt:generate-keypair
 ```
 
 Docs:
@@ -469,13 +383,15 @@ Erro típico:
 Causa:
 
 * `var/` criado como root
-* Apache rodando como `www-data`
+* PHP-FPM rodando como `www-data`
+
+No PipChat isso não deve acontecer: o `bootstrap.sh` roda todos os comandos do console (espera do banco, migrations e `cache:warmup`) como `www-data` pela função `console()`. Antes, as migrations rodavam como root e criavam `var/cache/prod` como root, e o warmup seguinte falhava com `Permission denied`. Se o erro aparecer mesmo assim (por exemplo, depois de um `docker exec` como root), corrija assim:
 
 Correção imediata:
 
 ```bash
-docker exec -it app_web bash -lc "rm -rf var/cache/* var/log/* && chown -R www-data:www-data var && chmod -R 775 var"
-docker restart app_web
+docker exec -it pip_chart_symfony_prod bash -lc "rm -rf var/cache/* var/log/* && chown -R www-data:www-data var && chmod -R 775 var"
+docker restart pip_chart_symfony_prod
 ```
 
 Docs:
@@ -597,9 +513,9 @@ jobs:
             set -e
             cd /var/www/app
             git pull origin main
-            docker compose -f docker-compose.prod.yml up -d --build
-            docker exec app_web php bin/console doctrine:migrations:migrate --no-interaction
-            docker exec app_web bash -lc "chown -R www-data:www-data var && chmod -R 775 var"
+            docker compose -f devops/docker-compose.prod.yaml up -d --build
+            docker exec pip_chart_symfony_prod php bin/console doctrine:migrations:migrate --no-interaction
+            docker exec pip_chart_symfony_prod bash -lc "chown -R www-data:www-data var && chmod -R 775 var"
 ```
 
 Docs:
@@ -641,7 +557,7 @@ Docs:
 Use somente:
 
 ```bash
-docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f devops/docker-compose.prod.yaml up -d --build
 ```
 
 Isso reduz downtime (o container antigo pode ficar até o novo subir).
@@ -799,7 +715,7 @@ Docs:
 
 Se você quiser, eu posso te entregar também um “kit pronto” com:
 
-* `docker-compose.prod.yml` robusto (healthcheck + restart strategy)
+* `devops/docker-compose.prod.yaml` robusto (healthcheck + restart strategy)
 * `Dockerfile.prod` revisado (multi-stage + perms + cache)
 * `.github/workflows/deploy.yml` com known_hosts/fingerprint e logs melhores
 * script `deploy.sh` na VPS para padronizar comandos

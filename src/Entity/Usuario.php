@@ -58,32 +58,51 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
         $this->atualizadoEm = new \DateTimeImmutable();
     }
 
-    public function getId(): ?int
+    public function id(): ?int
     {
         return $this->id;
     }
 
-    public function getNomeCompleto(): string
+    public function nomeCompleto(): string
     {
         return $this->nomeCompleto;
     }
 
-    public function setNomeCompleto(string $nomeCompleto): static
+    public function username(): string
     {
-        $this->nomeCompleto = $nomeCompleto;
-        $this->atualizadoEm = new \DateTimeImmutable();
+        return $this->username;
+    }
 
-        return $this;
+    public function criadoEm(): \DateTimeImmutable
+    {
+        return $this->criadoEm;
+    }
+
+    public function atualizadoEm(): \DateTimeImmutable
+    {
+        return $this->atualizadoEm;
     }
 
     public function atualizarPerfilPorDTO(AtualizarPerfilDTO $dto): void
     {
-        $this->setNomeCompleto($dto->nomeCompleto());
+        $this->nomeCompleto = $dto->nomeCompleto();
+        $this->atualizadoEm = new \DateTimeImmutable();
     }
 
-    public function getUsername(): string
+    public function definirSenhaCriptografada(string $senhaCriptografada): void
     {
-        return $this->username;
+        $this->password = $senhaCriptografada;
+        $this->atualizadoEm = new \DateTimeImmutable();
+    }
+
+    public function promoverAAdministrador(): void
+    {
+        if (in_array('ROLE_ADMIN', $this->roles, true)) {
+            return;
+        }
+
+        $this->roles[] = 'ROLE_ADMIN';
+        $this->atualizadoEm = new \DateTimeImmutable();
     }
 
     /** @return non-empty-string */
@@ -92,25 +111,9 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->username;
     }
 
-    public function setUsername(string $username): static
-    {
-        $this->username = $username;
-        $this->atualizadoEm = new \DateTimeImmutable();
-
-        return $this;
-    }
-
     public function getPassword(): string
     {
         return $this->password;
-    }
-
-    public function setPassword(string $password): static
-    {
-        $this->password = $password;
-        $this->atualizadoEm = new \DateTimeImmutable();
-
-        return $this;
     }
 
     /** @return list<string> */
@@ -119,29 +122,11 @@ class Usuario implements UserInterface, PasswordAuthenticatedUserInterface
         $roles = $this->roles;
         $roles[] = 'ROLE_USER';
 
-        return array_unique($roles);
-    }
-
-    /** @param list<string> $roles */
-    public function setRoles(array $roles): static
-    {
-        $this->roles = $roles;
-
-        return $this;
+        return array_values(array_unique($roles));
     }
 
     public function eraseCredentials(): void
     {
-    }
-
-    public function getCriadoEm(): \DateTimeImmutable
-    {
-        return $this->criadoEm;
-    }
-
-    public function getAtualizadoEm(): \DateTimeImmutable
-    {
-        return $this->atualizadoEm;
     }
 
     public function concluirOnboarding(): void

@@ -70,4 +70,4 @@
 | 57 | Primeiro acesso e onboarding | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 58 | Responsividade e acessibilidade | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 59 | Desempenho, segurança e robustez | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 60 | Entrega e checklist final | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 60 | Entrega e checklist final | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |

@@ -72,7 +72,7 @@ final class AppSeedVolumeCommand extends Command
         }
 
         $usuario = new Usuario('Usuário de Volume', self::USERNAME);
-        $usuario->setPassword($this->passwordHasher->hashPassword($usuario, self::SENHA));
+        $usuario->definirSenhaCriptografada($this->passwordHasher->hashPassword($usuario, self::SENHA));
         $this->usuarioRepository->salvar($usuario);
     }
 }

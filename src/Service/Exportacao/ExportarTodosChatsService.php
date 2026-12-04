@@ -23,7 +23,7 @@ final readonly class ExportarTodosChatsService
 
     public function executar(Usuario $dono): BackupExportacaoDTO
     {
-        $donoId = $dono->getId();
+        $donoId = $dono->id();
 
         if (null === $donoId) {
             return BackupExportacaoDTO::criar(self::VERSAO_FORMATO, []);

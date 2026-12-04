@@ -7,7 +7,7 @@ IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
 | Pasta | Para quê |
 | :--- | :--- |
 | [guias/](guias/) | Como o time (e a IA) deve escrever código: pastas, nomenclatura, UI, nova funcionalidade |
-| [stack/](stack/) | Como o produto funciona hoje: frontend, backend, auth, testes, mensageria |
+| [stack/](stack/) | Como o produto funciona hoje: frontend, backend, auth, mensageria |
 | [funcionalidades/](funcionalidades/) | Especificação viva de cada funcionalidade entregue |
 | [ops/](ops/) | Como operar o repositório: Docker, deploy, Makefile, CLI, lint |
 | [referencia/](referencia/) | Visão global, árvore de pastas e padrões de arquitetura |
@@ -42,6 +42,9 @@ IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
 | [funcionalidades/PIP.md](funcionalidades/PIP.md) | Picture-in-Picture em janela real, fallback e limitações por navegador |
 | [funcionalidades/importacao-exportacao.md](funcionalidades/importacao-exportacao.md) | Formatos aceitos (v1.0.0, `localStorage`, v2), regras de mesclagem e relatório |
 | [funcionalidades/ONBOARDING.md](funcionalidades/ONBOARDING.md) | Boas-vindas do primeiro acesso, passos, chat de exemplo e dispensa |
+| [funcionalidades/MARKDOWN.md](funcionalidades/MARKDOWN.md) | Renderização segura, editor com barra e atalhos, checklists interativos |
+| [funcionalidades/ETIQUETAS.md](funcionalidades/ETIQUETAS.md) | Regras de `#etiqueta`, sincronização, chips e sugestão no editor |
+| [funcionalidades/CONTA.md](funcionalidades/CONTA.md) | Abas de configurações, perfil, tema, troca de senha e exclusão de conta |
 
 ## Ops
 

@@ -8,9 +8,9 @@
 
 ## O que o módulo inclui
 
-- **Symfony Messenger** ? filas assíncronas com transporte Doctrine (tabela `messenger_messages`)
-- **Symfony Scheduler** ? tarefas recorrentes (substituto moderno do Cron externo)
-- **Supervisor** ? configuração de workers para produção
+- **Symfony Messenger** — filas assíncronas com transporte Doctrine (tabela `messenger_messages`)
+- **Symfony Scheduler** — tarefas recorrentes (substituto moderno do Cron externo)
+- **Supervisor** — configuração de workers para produção
 - Estrutura de código em `src/Message/`, `src/MessageHandler/`, `src/Schedule/`
 
 ---
@@ -22,20 +22,20 @@
 composer require symfony/messenger symfony/scheduler
 
 # 2. Copiar arquivos do módulo
-cp -r .pip_chart-modules/async/src/Message      src/
-cp -r .pip_chart-modules/async/src/MessageHandler src/
-cp -r .pip_chart-modules/async/src/Schedule     src/
-cp .pip_chart-modules/async/messenger.yaml      config/packages/messenger.yaml
+cp -r .skeleton-modules/async/src/Message      src/
+cp -r .skeleton-modules/async/src/MessageHandler src/
+cp -r .skeleton-modules/async/src/Schedule     src/
+cp .skeleton-modules/async/messenger.yaml      config/packages/messenger.yaml
 
 # 3. Adicionar workers ao Supervisor (produção)
-cat .pip_chart-modules/async/supervisord-messenger.conf >> devops/php/supervisord-prod.conf
+cat .skeleton-modules/async/supervisord-messenger.conf >> devops/php/supervisord-prod.conf
 ```
 
 ---
 
 ## Infraestrutura
 
-- **Transporte**: `doctrine` por padrão (tabela `messenger_messages` no MySQL) ? sem necessidade de Redis ou RabbitMQ em projetos pequenos/médios
+- **Transporte**: `doctrine` por padrão (tabela `messenger_messages` no MySQL) — sem necessidade de Redis ou RabbitMQ em projetos pequenos/médios
 - **Worker**: gerenciado pelo `supervisord` no container PHP
 - **Scheduler**: integrado ao mesmo worker, sem processo separado
 

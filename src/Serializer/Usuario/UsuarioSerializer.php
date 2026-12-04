@@ -14,11 +14,11 @@ final class UsuarioSerializer
     public function serializar(Usuario $usuario): array
     {
         return [
-            'id' => $usuario->getId(),
-            'nomeCompleto' => $usuario->getNomeCompleto(),
-            'username' => $usuario->getUsername(),
+            'id' => $usuario->id(),
+            'nomeCompleto' => $usuario->nomeCompleto(),
+            'username' => $usuario->username(),
             'roles' => $usuario->getRoles(),
-            'criadoEm' => $usuario->getCriadoEm()->format(\DateTimeInterface::ATOM),
+            'criadoEm' => $usuario->criadoEm()->format(\DateTimeInterface::ATOM),
             'onboardingConcluido' => $usuario->isOnboardingConcluido(),
         ];
     }

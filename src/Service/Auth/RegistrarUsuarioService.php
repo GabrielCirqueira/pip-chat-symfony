@@ -29,7 +29,7 @@ final readonly class RegistrarUsuarioService
         }
 
         $usuario = new Usuario($dto->nomeCompleto(), $username);
-        $usuario->setPassword($this->hasher->hashPassword($usuario, $dto->senha));
+        $usuario->definirSenhaCriptografada($this->hasher->hashPassword($usuario, $dto->senha));
 
         $this->usuarioRepository->salvar($usuario);
 

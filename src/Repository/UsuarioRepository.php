@@ -52,7 +52,7 @@ class UsuarioRepository extends ServiceEntityRepository implements PasswordUpgra
         if (!$user instanceof Usuario) {
             throw new UnsupportedUserException(sprintf('Instâncias de "%s" não são suportadas.', $user::class));
         }
-        $user->setPassword($newHashedPassword);
+        $user->definirSenhaCriptografada($newHashedPassword);
         $this->getEntityManager()->flush();
     }
 }

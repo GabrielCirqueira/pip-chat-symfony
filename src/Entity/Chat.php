@@ -127,7 +127,7 @@ class Chat
 
     public function isPertenceAoUsuario(Usuario $usuario): bool
     {
-        return $this->dono->getId() === $usuario->getId();
+        return $this->dono->id() === $usuario->id();
     }
 
     public function ultimaAtividadeEm(): \DateTimeImmutable

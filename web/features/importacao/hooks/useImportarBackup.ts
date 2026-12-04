@@ -84,9 +84,11 @@ export function useImportarBackup() {
         try {
           const resposta = await importarLoteChats(lote.payload)
 
-          acumulado.chatsCriados += resposta.chatsCriados
-          acumulado.chatsExistentes += resposta.chatsExistentes
-          acumulado.chatsIgnorados += resposta.chatsIgnorados
+          if (!lote.continuacaoDeChat) {
+            acumulado.chatsCriados += resposta.chatsCriados
+            acumulado.chatsExistentes += resposta.chatsExistentes
+            acumulado.chatsIgnorados += resposta.chatsIgnorados
+          }
           acumulado.mensagensCriadas += resposta.mensagensCriadas
           acumulado.mensagensExistentes += resposta.mensagensExistentes
           acumulado.mensagensIgnoradas += resposta.mensagensIgnoradas
@@ -108,7 +110,9 @@ export function useImportarBackup() {
           }
         } catch (erro) {
           const motivo = extrairMensagemErro(erro)
-          acumulado.chatsIgnorados += lote.payload.chats.length
+          if (!lote.continuacaoDeChat) {
+            acumulado.chatsIgnorados += lote.payload.chats.length
+          }
 
           for (const chave of lote.chavesLocaisChats) {
             chavesFalhadas.add(chave)
