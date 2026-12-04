@@ -63,8 +63,8 @@
 | 50 | Picture-in-Picture em janela real | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 51 | Picture-in-Picture ao vivo e fallback | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 52 | Exportação de dados | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 53 | Importação no backend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
-| 54 | Importação no frontend com prévia | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 53 | Importação no backend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
+| 54 | Importação no frontend com prévia | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 55 | Configurações e conta | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 56 | Polimento visual e animações | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 57 | Primeiro acesso e onboarding | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

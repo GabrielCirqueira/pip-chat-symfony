@@ -45,8 +45,8 @@
 - [x] **50. Picture-in-Picture em janela real**
 - [x] **51. Picture-in-Picture ao vivo e fallback**
 - [x] **52. Exportação de dados**
-- [ ] **53. Importação no backend**
-- [ ] **54. Importação no frontend com prévia**
+- [x] **53. Importação no backend**
+- [x] **54. Importação no frontend com prévia**
 - [ ] **55. Configurações e conta**
 - [ ] **56. Polimento visual e animações**
 - [ ] **57. Primeiro acesso e onboarding**

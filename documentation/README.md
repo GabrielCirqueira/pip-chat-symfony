@@ -38,6 +38,12 @@ IA: comece por [guias/PARA-IA.md](guias/PARA-IA.md).
 | :--- | :--- |
 | [funcionalidades/CHATS.md](funcionalidades/CHATS.md) | Regras, endpoints e telas de chats (cores, emojis, fixar, arquivar, seed) |
 | [funcionalidades/MENSAGENS.md](funcionalidades/MENSAGENS.md) | Regras, cursor `antesDe`, composer, rascunho e ações de mensagens |
+| [funcionalidades/BUSCA.md](funcionalidades/BUSCA.md) | Busca global de mensagens, filtros combinados e destaque |
+| [funcionalidades/PIP.md](funcionalidades/PIP.md) | Picture-in-Picture em janela real, fallback e limitações por navegador |
+| [funcionalidades/importacao-exportacao.md](funcionalidades/importacao-exportacao.md) | Formatos aceitos (v1.0.0, `localStorage`, v2), regras de mesclagem e relatório |
+| [funcionalidades/BUSCA.md](funcionalidades/BUSCA.md) | Busca global de mensagens, filtros, destaque e restrição ao dono |
+| [funcionalidades/PIP.md](funcionalidades/PIP.md) | Picture-in-Picture em janela real, fallback e limitações por navegador |
+| [funcionalidades/importacao-exportacao.md](funcionalidades/importacao-exportacao.md) | Formatos de backup aceitos (v1.0.0, `localStorage`, v2), regras de mesclagem e relatório |
 
 ## Ops
 

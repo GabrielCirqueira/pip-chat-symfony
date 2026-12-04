@@ -42,6 +42,37 @@ class ChatRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param list<string> $idsOrigem
+     *
+     * @return array<string, Chat>
+     */
+    public function buscarPorDonoEIdsOrigem(Usuario $dono, array $idsOrigem): array
+    {
+        if ([] === $idsOrigem) {
+            return [];
+        }
+
+        /** @var list<Chat> $chats */
+        $chats = $this->createQueryBuilder('c')
+            ->andWhere('c.dono = :dono')
+            ->andWhere('c.idOrigem IN (:idsOrigem)')
+            ->setParameter('dono', $dono)
+            ->setParameter('idsOrigem', $idsOrigem)
+            ->getQuery()
+            ->getResult();
+
+        $mapa = [];
+        foreach ($chats as $chat) {
+            $origem = $chat->idOrigem();
+            if (null !== $origem) {
+                $mapa[$origem] = $chat;
+            }
+        }
+
+        return $mapa;
+    }
+
+    /**
      * @return array{itens: list<Chat>, total: int}
      */
     public function listar(

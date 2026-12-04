@@ -35,6 +35,10 @@ const router = createBrowserRouter(
             lazy={() => lazyWithRetry(() => import('@/features/configuracoes/Configuracoes'))}
           />
           <Route
+            path="importacao"
+            lazy={() => lazyWithRetry(() => import('@/features/importacao/Importacao'))}
+          />
+          <Route
             path="*"
             lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))}
           />

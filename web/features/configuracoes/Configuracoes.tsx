@@ -3,7 +3,8 @@ import { AppContainer } from '@/layouts'
 import { useExportarTudo, useSEO } from '@/shared/hooks'
 import { useAuthStore } from '@/stores'
 import { Box, Button, Container, HStack, Heading, Text, VStack } from '@chakra-ui/react'
-import { Download, Moon, Sun } from 'lucide-react'
+import { Download, Moon, Sun, Upload } from 'lucide-react'
+import { Link as RouterLink } from 'react-router-dom'
 
 export function Component() {
   const usuario = useAuthStore((s) => s.usuario)
@@ -70,19 +71,27 @@ export function Component() {
                   Dados e backup
                 </Heading>
                 <Text fontSize="sm" color="fg.muted">
-                  Baixe todos os seus chats, mensagens e etiquetas no formato JSON versão 2.
+                  Exporte seus dados em JSON versão 2 ou importe backups antigos com prévia.
                 </Text>
               </VStack>
-              <Button
-                type="button"
-                colorPalette="brand"
-                size="sm"
-                loading={exportarTudo.isPending}
-                onClick={() => exportarTudo.mutate()}
-              >
-                <Download size={15} />
-                Exportar backup
-              </Button>
+              <HStack gap="2" flexWrap="wrap">
+                <Button asChild variant="outline" size="sm">
+                  <RouterLink to="/app/importacao">
+                    <Upload size={15} />
+                    Importar backup
+                  </RouterLink>
+                </Button>
+                <Button
+                  type="button"
+                  colorPalette="brand"
+                  size="sm"
+                  loading={exportarTudo.isPending}
+                  onClick={() => exportarTudo.mutate()}
+                >
+                  <Download size={15} />
+                  Exportar backup
+                </Button>
+              </HStack>
             </HStack>
           </Box>
         </VStack>

@@ -46,6 +46,7 @@ web/
 │   ├── chats/            Início (`/app`), TelaChat (`/app/chats/:uuid`), types, api, schemas, hooks e components
 │   ├── configuracoes/    Preferências da conta e tema (`/app/configuracoes`)
 │   ├── home/             Landing pública do PipChat
+│   ├── importacao/       Importação de backups com prévia e progresso em lotes (`/app/importacao`)
 │   └── not-found/        Página 404
 ├── layouts/
 │   ├── MainLayout.tsx    Casca pública: Header + Outlet + Footer
@@ -144,6 +145,7 @@ const router = createBrowserRouter(
           <Route path="chats/:uuid" lazy={() => lazyWithRetry(() => import('@/features/chats/TelaChat'))} />
           <Route path="busca" lazy={() => lazyWithRetry(() => import('@/features/busca/Busca'))} />
           <Route path="configuracoes" lazy={() => lazyWithRetry(() => import('@/features/configuracoes/Configuracoes'))} />
+          <Route path="importacao" lazy={() => lazyWithRetry(() => import('@/features/importacao/Importacao'))} />
           <Route path="*" lazy={() => lazyWithRetry(() => import('@/features/not-found/NotFound'))} />
         </Route>
       </Route>

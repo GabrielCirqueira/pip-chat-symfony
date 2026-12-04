@@ -250,6 +250,28 @@ class Chat
         return $this;
     }
 
+    public function aplicarMetadadosImportacao(
+        bool $fixado,
+        ?\DateTimeImmutable $arquivadoEm,
+        ?\DateTimeImmutable $criadoEm,
+        ?\DateTimeImmutable $ultimaAtividadeEm,
+    ): self {
+        $this->fixado = $fixado;
+        $this->arquivadoEm = $arquivadoEm;
+
+        if (null !== $criadoEm) {
+            $this->criadoEm = $criadoEm;
+        }
+
+        if (null !== $ultimaAtividadeEm) {
+            $this->ultimaAtividadeEm = $ultimaAtividadeEm;
+        } elseif (null !== $criadoEm) {
+            $this->ultimaAtividadeEm = $criadoEm;
+        }
+
+        return $this;
+    }
+
     public function adicionarMensagem(Mensagem $mensagem): self
     {
         if (!$this->mensagens->contains($mensagem)) {

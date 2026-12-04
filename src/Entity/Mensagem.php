@@ -228,6 +228,22 @@ class Mensagem
         return $this;
     }
 
+    public function aplicarMetadadosImportacao(
+        bool $fixada,
+        ?\DateTimeImmutable $editadaEm,
+        ?\DateTimeImmutable $criadoEm,
+    ): self {
+        $this->fixada = $fixada;
+        $this->editadaEm = $editadaEm;
+
+        if (null !== $criadoEm) {
+            $this->criadoEm = $criadoEm;
+            $this->atualizadoEm = $editadaEm ?? $criadoEm;
+        }
+
+        return $this;
+    }
+
     #[ORM\PreUpdate]
     public function marcarAtualizado(): void
     {

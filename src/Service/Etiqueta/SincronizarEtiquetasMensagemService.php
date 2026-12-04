@@ -19,7 +19,10 @@ final readonly class SincronizarEtiquetasMensagemService
     ) {
     }
 
-    public function executar(Usuario $dono, Mensagem $mensagem): void
+    /**
+     * @param array<string, Etiqueta> $cachePorNome
+     */
+    public function executar(Usuario $dono, Mensagem $mensagem, array &$cachePorNome = []): void
     {
         $nomes = $this->extrairEtiquetas->executar($mensagem->conteudo());
 
@@ -29,23 +32,30 @@ final readonly class SincronizarEtiquetasMensagemService
             return;
         }
 
-        $existentes = $this->etiquetaRepository->buscarPorDonoENomes($dono, $nomes);
-        $porNome = [];
+        $faltantes = [];
+        foreach ($nomes as $nome) {
+            if (!isset($cachePorNome[$nome])) {
+                $faltantes[] = $nome;
+            }
+        }
 
-        foreach ($existentes as $etiqueta) {
-            $porNome[$etiqueta->nome()] = $etiqueta;
+        if ([] !== $faltantes) {
+            $existentes = $this->etiquetaRepository->buscarPorDonoENomes($dono, $faltantes);
+            foreach ($existentes as $etiqueta) {
+                $cachePorNome[$etiqueta->nome()] = $etiqueta;
+            }
         }
 
         $finais = [];
         foreach ($nomes as $nome) {
-            if (isset($porNome[$nome])) {
-                $finais[] = $porNome[$nome];
+            if (isset($cachePorNome[$nome])) {
+                $finais[] = $cachePorNome[$nome];
                 continue;
             }
 
             $nova = Etiqueta::fromDTO(CriarEtiquetaDTO::criar($nome), $dono);
             $this->etiquetaRepository->salvar($nova, flush: false);
-            $porNome[$nome] = $nova;
+            $cachePorNome[$nome] = $nova;
             $finais[] = $nova;
         }
 

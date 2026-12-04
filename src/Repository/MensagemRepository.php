@@ -41,6 +41,37 @@ class MensagemRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param list<string> $idsOrigem
+     *
+     * @return array<string, true>
+     */
+    public function buscarIdsOrigemExistentesPorChat(Chat $chat, array $idsOrigem): array
+    {
+        $chatUuid = $chat->uuid();
+
+        if (null === $chatUuid || [] === $idsOrigem) {
+            return [];
+        }
+
+        /** @var list<array{idOrigem: string}> $linhas */
+        $linhas = $this->createQueryBuilder('m')
+            ->select('m.idOrigem AS idOrigem')
+            ->andWhere('m.chat = :chatUuid')
+            ->andWhere('m.idOrigem IN (:idsOrigem)')
+            ->setParameter('chatUuid', $chatUuid, UuidType::NAME)
+            ->setParameter('idsOrigem', $idsOrigem)
+            ->getQuery()
+            ->getArrayResult();
+
+        $mapa = [];
+        foreach ($linhas as $linha) {
+            $mapa[$linha['idOrigem']] = true;
+        }
+
+        return $mapa;
+    }
+
+    /**
      * @param list<Chat> $chats
      *
      * @return array<string, int>

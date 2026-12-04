@@ -115,6 +115,8 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `GET` | `/api/v1/busca` | Busca global de mensagens (`q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate`, `pagina`, `porPagina`) |
 | `GET` | `/api/v1/exportacao` | Exporta todos os chats, mensagens e etiquetas do usuário em JSON versão 2 (leitura em blocos) |
 | `GET` | `/api/v1/chats/{uuid}/exportacao` | Exporta um único chat do usuário em JSON versão 2 (leitura em blocos) |
+| `POST` | `/api/v1/importacoes` | Importa lote de até 50 chats (máx. 500 mensagens/chat) com mesclagem idempotente por `idOrigem` e relatório de falhas |
+| `POST` | `/api/v1/importacoes` | Importa lote de até 50 chats (500 msgs/chat) com mesclagem idempotente por `idOrigem`, rodízio de cores e relatório de falhas ([importacao-exportacao.md](../funcionalidades/importacao-exportacao.md)) |
 
 **Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
 

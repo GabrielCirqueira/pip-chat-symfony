@@ -86,11 +86,17 @@
 
 ---
 
-### ⏳ Tópico 53 — Importação no backend
-- **Status**: Pendente
+### ✅ Tópico 53 — Importação no backend
+- **Status**: Concluído
+- **Implementação**: `POST /api/v1/importacoes` (`ImportacaoController`) recebendo `ImportarLoteChatsDTO` com DTOs aninhados (`ChatImportacaoDTO`, `MensagemImportacaoDTO`) e limites de quantidade e tamanho (1–50 chats/lote, até 500 msgs/chat, até 10.000 caracteres/mensagem). `ImportarChatsService` carrega chats e mensagens existentes em lote por `idOrigem` (`ChatRepository::buscarPorDonoEIdsOrigem`, `MensagemRepository::buscarIdsOrigemExistentesPorChat`) para garantir mesclagem idempotente sem duplicar nem apagar dados; distribui cores em rodízio sobre `CorChat::cases()` a partir de `indiceCorInicial`; sincroniza `#etiquetas` com cache em memória no lote (`SincronizarEtiquetasMensagemService`) e realiza um único `flush()` por lote; captura falhas esperadas por item (`ChatException`, `MensagemException`, `EtiquetaException`, `ImportacaoException`) devolvendo `ResultadoImportacaoDTO` via `ImportacaoSerializer`. Formatos, exemplos JSON, regras de mesclagem e relatório documentados em `documentation/funcionalidades/importacao-exportacao.md`, linkado em `documentation/README.md` e registrado em `documentation/stack/BACKEND.md`.
+- **Arquivos**: `src/Controller/Importacao/ImportacaoController.php`, `src/Service/Importacao/ImportarChatsService.php`, `src/Domain/Importacao/InterpretarDataImportacaoDomainService.php`, `src/Exception/Importacao/ImportacaoException.php`, `src/DataObject/Importacao/ImportarLoteChatsDTO.php`, `src/DataObject/Importacao/ChatImportacaoDTO.php`, `src/DataObject/Importacao/MensagemImportacaoDTO.php`, `src/DataObject/Importacao/FalhaImportacaoDTO.php`, `src/DataObject/Importacao/ResultadoImportacaoDTO.php`, `src/Serializer/Importacao/ImportacaoSerializer.php`, `src/Entity/Chat.php`, `src/Entity/Mensagem.php`, `src/Repository/ChatRepository.php`, `src/Repository/MensagemRepository.php`, `src/Service/Etiqueta/SincronizarEtiquetasMensagemService.php`, `documentation/funcionalidades/importacao-exportacao.md`, `documentation/README.md`, `documentation/stack/BACKEND.md`
 
-### ⏳ Tópico 54 — Importação no frontend com prévia
-- **Status**: Pendente
+---
+
+### ✅ Tópico 54 — Importação no frontend com prévia
+- **Status**: Concluído
+- **Implementação**: feature `web/features/importacao/` acessível na rota protegida `/app/importacao` (com link em `Configuracoes`). `SeletorArquivoBackup` oferece arrastar-e-soltar e seletor de arquivo JSON; `normalizarBackup` em `web/features/importacao/utils.ts` usa Zod para reconhecer e normalizar backups do PipChat v2, PipChat antigo (`versao 1.0.0` / `version 1.0.0`, com campos PT/EN e mensagens embutidas ou externas) e conteúdo bruto do `localStorage` (`pipchat-storage`), listando problemas por item. `PreviaImportacao` exibe formato detectado, totais, faixa de datas, avisos e seleção individual/total dos chats via checkboxes Chakra. `useImportarBackup` divide o envio em lotes sequenciais (`dividirChatsEmLotes`, fracionando chats muito grandes com o mesmo `idOrigem` e preservando o rodízio contínuo de cores), exibe progresso em `Progress.Root` (`ProgressoERelatorioImportacao`), invalida cache de chats e etiquetas, apresenta relatório final e permite reenviar apenas os chats que falharam.
+- **Arquivos**: `web/features/importacao/Importacao.tsx`, `web/features/importacao/types.ts`, `web/features/importacao/api.ts`, `web/features/importacao/utils.ts`, `web/features/importacao/hooks/useImportarBackup.ts`, `web/features/importacao/hooks/index.ts`, `web/features/importacao/components/SeletorArquivoBackup.tsx`, `web/features/importacao/components/PreviaImportacao.tsx`, `web/features/importacao/components/ProgressoERelatorioImportacao.tsx`, `web/features/importacao/components/index.ts`, `web/App.tsx`, `web/features/configuracoes/Configuracoes.tsx`, `documentation/stack/FRONTEND.md`
 
 ### ⏳ Tópico 55 — Configurações e conta
 - **Status**: Pendente
