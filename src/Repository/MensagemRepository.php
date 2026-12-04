@@ -6,8 +6,10 @@ namespace App\Repository;
 
 use App\Entity\Chat;
 use App\Entity\Mensagem;
+use App\Entity\Usuario;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Uid\Uuid;
@@ -18,6 +20,9 @@ use Symfony\Component\Uid\Uuid;
 class MensagemRepository extends ServiceEntityRepository
 {
     private const LIMITE_PADRAO = 30;
+    private const LIMITE_TERMOS_BUSCA = 5;
+    private const CARACTERE_ESCAPE_LIKE = '|';
+    private const CURINGAS_LIKE = ['%', '_'];
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -63,6 +68,75 @@ class MensagemRepository extends ServiceEntityRepository
         }
 
         return $totais;
+    }
+
+    /**
+     * @return array{itens: list<Mensagem>, total: int}
+     */
+    public function buscarGlobal(
+        Usuario $dono,
+        string $consulta,
+        ?string $etiqueta,
+        ?Chat $chat,
+        ?bool $fixadas,
+        ?\DateTimeImmutable $de,
+        ?\DateTimeImmutable $ate,
+        int $pagina,
+        int $porPagina,
+    ): array {
+        $qb = $this->createQueryBuilder('m')
+            ->innerJoin('m.chat', 'c')
+            ->addSelect('c')
+            ->andWhere('c.dono = :dono')
+            ->setParameter('dono', $dono)
+            ->orderBy('m.criadoEm', 'DESC')
+            ->addOrderBy('m.uuid', 'DESC')
+            ->setFirstResult(max(0, ($pagina - 1) * $porPagina))
+            ->setMaxResults($porPagina);
+
+        if (null !== $chat) {
+            $qb->andWhere('m.chat = :chat')
+                ->setParameter('chat', $chat->uuid(), UuidType::NAME);
+        }
+
+        if (null !== $etiqueta) {
+            $qb->innerJoin('m.etiquetas', 'et')
+                ->andWhere('et.nome = :etiqueta')
+                ->setParameter('etiqueta', $etiqueta);
+        }
+
+        foreach ($this->extrairTermos($consulta) as $indice => $termo) {
+            $alias = sprintf('termo%d', $indice);
+
+            $qb->andWhere(sprintf('m.conteudo LIKE :%s ESCAPE \'%s\'', $alias, self::CARACTERE_ESCAPE_LIKE))
+                ->setParameter($alias, sprintf('%%%s%%', $this->escaparCuringas($termo)));
+        }
+
+        if (null !== $fixadas) {
+            $qb->andWhere('m.fixada = :fixadas')
+                ->setParameter('fixadas', $fixadas);
+        }
+
+        if (null !== $de) {
+            $qb->andWhere('m.criadoEm >= :de')
+                ->setParameter('de', $de);
+        }
+
+        if (null !== $ate) {
+            $qb->andWhere('m.criadoEm <= :ate')
+                ->setParameter('ate', $ate);
+        }
+
+        $paginator = new Paginator($qb->getQuery());
+
+        /** @var list<Mensagem> $mensagens */
+        $mensagens = iterator_to_array($paginator->getIterator(), false);
+        $this->hidratarEtiquetas($mensagens);
+
+        return [
+            'itens' => $mensagens,
+            'total' => count($paginator),
+        ];
     }
 
     /**
@@ -161,6 +235,38 @@ class MensagemRepository extends ServiceEntityRepository
             ->setParameter('uuids', $uuids, ArrayParameterType::BINARY)
             ->getQuery()
             ->getResult();
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function extrairTermos(string $consulta): array
+    {
+        if ('' === $consulta) {
+            return [];
+        }
+
+        $termos = preg_split('/\s+/u', trim($consulta)) ?: [];
+        $unicos = [];
+
+        foreach ($termos as $termo) {
+            if ('' !== $termo && !in_array($termo, $unicos, true)) {
+                $unicos[] = $termo;
+            }
+        }
+
+        return array_slice($unicos, 0, self::LIMITE_TERMOS_BUSCA);
+    }
+
+    private function escaparCuringas(string $termo): string
+    {
+        $escape = self::CARACTERE_ESCAPE_LIKE;
+
+        return str_replace(
+            [$escape, ...self::CURINGAS_LIKE],
+            [$escape.$escape, $escape.'%', $escape.'_'],
+            $termo,
+        );
     }
 
     /**

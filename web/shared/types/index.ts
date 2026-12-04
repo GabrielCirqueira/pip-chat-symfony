@@ -1,4 +1,5 @@
 export type { RespostaApi, RespostaErro, RespostaPaginada } from './api'
+export type { Etiqueta, EtiquetaResumo } from './etiqueta'
 
 export interface Usuario {
   id: number

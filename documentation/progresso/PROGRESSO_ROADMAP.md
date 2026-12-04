@@ -55,8 +55,8 @@
 | 42 | Editor com barra de formatação | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 43 | Checklists interativos | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 44 | Etiquetas no backend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 45 | Etiquetas no frontend | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
-| 46 | API de busca global | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 45 | Etiquetas no frontend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
+| 46 | API de busca global | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 47 | Tela de busca com destaque | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 48 | Paleta de comandos Ctrl+K | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 49 | Mover mensagens e ordenar chats | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

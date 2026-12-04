@@ -32,11 +32,19 @@
 
 ---
 
-### ⏳ Tópico 45 — Etiquetas no frontend
-- **Status**: Pendente
+### ✅ Tópico 45 — Etiquetas no frontend
+- **Status**: Concluído
+- **Implementação**: chips de etiqueta neutros (fundo `bg.subtle`, borda `border.muted`, sem cor do chat) clicáveis em `ItemMensagem`, que levam a `/app/busca?etiqueta=<nome>` deixando o filtro pronto na URL; `BarraEtiquetas` com as etiquetas mais usadas na InicioChats (mesmo caminho); sugestão automática ao digitar `#` no `EditorMensagemMarkdown`, com popover ancorado no editor, filtro por prefixo, navegação `↑`/`↓`, `Enter` para inserir e `Escape` para fechar, inserindo no ponto do cursor. Infra em `web/shared/`: tipos `Etiqueta`/`EtiquetaResumo`, `listarEtiquetas` (`GET /api/v1/etiquetas`), hook `useEtiquetas` (TanStack Query, `staleTime` de 60 s) e componentes `ChipsEtiqueta`/`BarraEtiquetas`.
+- **Arquivos**: `web/shared/types/etiqueta.ts`, `web/shared/api/etiquetas.ts`, `web/shared/hooks/useEtiquetas.ts`, `web/shared/components/etiqueta/ChipsEtiqueta.tsx`, `web/shared/components/etiqueta/BarraEtiquetas.tsx`, `web/features/chats/components/EditorMensagemMarkdown.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/InicioChats.tsx`
 
-### ⏳ Tópico 46 — API de busca global
-- **Status**: Pendente
+---
+
+### ✅ Tópico 46 — API de busca global
+- **Status**: Concluído
+- **Implementação**: `GET /api/v1/busca` (`BuscaController`) com `BuscarMensagensDTO` (`q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate`, `pagina`, `porPagina` via `MapQueryString`), restrito ao dono em toda consulta (`INNER JOIN chat` + `c.dono`), chat de outro dono respondendo `404`. `q` é dividido em até 5 termos combinados por `AND` com `LIKE` e escape de `%`, `_` e `|` (`ESCAPE '|'`); período `de`/`ate` em `AAAA-MM-DD` com `ate` cobrindo o dia inteiro. `ExtrairTrechoDomainService` devolve trecho de até 160 caracteres centrado no primeiro termo; `BuscaException` cobre `422` sem critérios e período inválido. Paginação por página com `Paginator`, ordenação `criadoEm DESC, uuid DESC`. Índices conferidos com `EXPLAIN` em 1.500 mensagens (acesso `ref`/`const`, `filesort` só na ordenação global; `FULLTEXT` como evolução). Documentado em `BACKEND.md` e na nova página `documentation/funcionalidades/BUSCA.md`.
+- **Arquivos**: `src/Controller/Busca/BuscaController.php`, `src/Service/Busca/BuscarMensagensService.php`, `src/Domain/Busca/ExtrairTrechoDomainService.php`, `src/DataObject/Busca/BuscarMensagensDTO.php`, `src/DataObject/Busca/ResultadoBuscaDTO.php`, `src/DataObject/Busca/ResultadoItemBuscaDTO.php`, `src/Serializer/Busca/BuscaSerializer.php`, `src/Exception/Busca/BuscaException.php`, `src/Repository/MensagemRepository.php`, `documentation/stack/BACKEND.md`, `documentation/funcionalidades/BUSCA.md`
+
+---
 
 ### ⏳ Tópico 47 — Tela de busca com destaque
 - **Status**: Pendente

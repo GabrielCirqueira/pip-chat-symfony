@@ -37,8 +37,8 @@
 - [x] **42. Editor com barra de formatação**
 - [x] **43. Checklists interativos**
 - [x] **44. Etiquetas no backend**
-- [ ] **45. Etiquetas no frontend**
-- [ ] **46. API de busca global**
+- [x] **45. Etiquetas no frontend**
+- [x] **46. API de busca global**
 - [ ] **47. Tela de busca com destaque**
 - [ ] **48. Paleta de comandos Ctrl+K**
 - [ ] **49. Mover mensagens e ordenar chats**

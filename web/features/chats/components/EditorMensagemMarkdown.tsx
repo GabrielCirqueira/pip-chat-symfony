@@ -1,7 +1,18 @@
+import { useEtiquetas } from '@/shared/hooks'
+import type { Etiqueta } from '@/shared/types'
 import { corDoChat } from '@/shared/utils'
-import { Box, HStack, IconButton, Separator, Textarea, VStack } from '@chakra-ui/react'
+import {
+  Box,
+  Button,
+  HStack,
+  IconButton,
+  Separator,
+  Text,
+  Textarea,
+  VStack,
+} from '@chakra-ui/react'
 import { Bold, Italic, Link2, List, ListChecks } from 'lucide-react'
-import { type KeyboardEvent, type ReactNode, useRef } from 'react'
+import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from 'react'
 import { type AcaoFormatacaoMarkdown, aplicarFormatacaoMarkdown } from '../markdownEditorUtils'
 import type { CorChat } from '../types'
 
@@ -19,6 +30,11 @@ interface EditorMensagemMarkdownProps {
   rodapeEsquerda?: ReactNode
   rodapeDireita?: ReactNode
   maxH?: string
+}
+
+interface SugestaoEtiqueta {
+  inicio: number
+  parcial: string
 }
 
 const BOTOES_FORMATACAO: ReadonlyArray<{
@@ -39,6 +55,9 @@ const BOTOES_FORMATACAO: ReadonlyArray<{
   { acao: 'link', rotulo: 'Link', dica: 'Inserir link (Ctrl+K)', icone: <Link2 size={14} /> },
 ]
 
+const PADRAO_SUGESTAO_ETIQUETA = /(?:^|\s)#([\p{L}\p{N}_-]{0,49})$/u
+const LIMITE_SUGESTOES = 6
+
 export function EditorMensagemMarkdown({
   valor,
   aoAlterar,
@@ -56,6 +75,52 @@ export function EditorMensagemMarkdown({
 }: EditorMensagemMarkdownProps) {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
   const tokens = corDoChat(corChat)
+  const { data: etiquetas = [] } = useEtiquetas()
+  const [sugestao, setSugestao] = useState<SugestaoEtiqueta | null>(null)
+  const [indiceSugestao, setIndiceSugestao] = useState(0)
+
+  const sugestoes = useMemo(() => {
+    if (!sugestao) return []
+
+    const parcial = sugestao.parcial.toLowerCase()
+
+    return etiquetas
+      .filter((etiqueta) => etiqueta.nome.startsWith(parcial))
+      .slice(0, LIMITE_SUGESTOES)
+  }, [sugestao, etiquetas])
+
+  function atualizarSugestao(texto: string, cursor: number) {
+    const casamento = PADRAO_SUGESTAO_ETIQUETA.exec(texto.slice(0, cursor))
+
+    if (!casamento) {
+      setSugestao(null)
+      setIndiceSugestao(0)
+      return
+    }
+
+    const parcial = casamento[1] ?? ''
+
+    setSugestao({ inicio: cursor - parcial.length - 1, parcial })
+    setIndiceSugestao(0)
+  }
+
+  function aplicarSugestao(etiqueta: Etiqueta) {
+    if (!sugestao) return
+
+    const posicaoFim = sugestao.inicio + sugestao.parcial.length + 1
+    const proximoTexto = `${valor.slice(0, sugestao.inicio)}#${etiqueta.nome} ${valor.slice(posicaoFim)}`
+    const novoCursor = sugestao.inicio + etiqueta.nome.length + 2
+
+    setSugestao(null)
+    aoAlterar(proximoTexto)
+
+    window.requestAnimationFrame(() => {
+      const atual = textareaRef.current
+      if (!atual) return
+      atual.focus()
+      atual.setSelectionRange(novoCursor, novoCursor)
+    })
+  }
 
   function aplicarAcao(acao: AcaoFormatacaoMarkdown) {
     const el = textareaRef.current
@@ -76,10 +141,18 @@ export function EditorMensagemMarkdown({
   function aoPressionarTecla(evento: KeyboardEvent<HTMLTextAreaElement>) {
     if (evento.nativeEvent.isComposing) return
 
-    if (evento.key === 'Escape' && aoCancelar) {
-      evento.preventDefault()
-      aoCancelar()
-      return
+    if (evento.key === 'Escape') {
+      if (sugestao) {
+        evento.preventDefault()
+        setSugestao(null)
+        return
+      }
+
+      if (aoCancelar) {
+        evento.preventDefault()
+        aoCancelar()
+        return
+      }
     }
 
     const modificador = evento.ctrlKey || evento.metaKey
@@ -105,8 +178,28 @@ export function EditorMensagemMarkdown({
       }
     }
 
+    if (sugestao && sugestoes.length > 0) {
+      if (evento.key === 'ArrowDown') {
+        evento.preventDefault()
+        setIndiceSugestao((atual) => (atual + 1) % sugestoes.length)
+        return
+      }
+      if (evento.key === 'ArrowUp') {
+        evento.preventDefault()
+        setIndiceSugestao((atual) => (atual - 1 + sugestoes.length) % sugestoes.length)
+        return
+      }
+    }
+
     if (evento.key === 'Enter' && !evento.shiftKey) {
       evento.preventDefault()
+
+      const sugerida = sugestoes[indiceSugestao] ?? sugestoes[0]
+      if (sugestao && sugerida) {
+        aplicarSugestao(sugerida)
+        return
+      }
+
       aoEnviar()
     }
   }
@@ -114,6 +207,7 @@ export function EditorMensagemMarkdown({
   return (
     <VStack align="stretch" gap="1.5">
       <Box
+        position="relative"
         rounded="2xl"
         bg="bg.subtle"
         borderWidth="1px"
@@ -148,7 +242,11 @@ export function EditorMensagemMarkdown({
           <Textarea
             ref={textareaRef}
             value={valor}
-            onChange={(evento) => aoAlterar(evento.target.value)}
+            onChange={(evento) => {
+              const cursor = evento.target.selectionStart ?? evento.target.value.length
+              atualizarSugestao(evento.target.value, cursor)
+              aoAlterar(evento.target.value)
+            }}
             onKeyDown={aoPressionarTecla}
             placeholder={placeholder}
             aria-label={ariaLabel}
@@ -171,6 +269,44 @@ export function EditorMensagemMarkdown({
 
           {acaoDireita}
         </HStack>
+
+        {sugestao && sugestoes.length > 0 && (
+          <Box
+            position="absolute"
+            bottom="calc(100% + 6px)"
+            left="2"
+            right="2"
+            zIndex="dropdown"
+            bg="bg.panel"
+            borderWidth="1px"
+            borderColor="border.muted"
+            rounded="xl"
+            shadow="lg"
+            overflow="hidden"
+          >
+            <VStack align="stretch" gap="0.5" p="1" maxH="56" overflowY="auto">
+              {sugestoes.map((etiqueta, indice) => (
+                <Button
+                  key={etiqueta.uuid}
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  justifyContent="flex-start"
+                  bg={indice === indiceSugestao ? 'bg.subtle' : 'transparent'}
+                  aria-label={`Inserir etiqueta ${etiqueta.nome}`}
+                  onMouseDown={(evento) => evento.preventDefault()}
+                  onMouseEnter={() => setIndiceSugestao(indice)}
+                  onClick={() => aplicarSugestao(etiqueta)}
+                >
+                  #{etiqueta.nome}
+                  <Text as="span" ml="auto" fontSize="xs" color="fg.subtle">
+                    {etiqueta.totalMensagens}
+                  </Text>
+                </Button>
+              ))}
+            </VStack>
+          </Box>
+        )}
       </Box>
 
       {(rodapeEsquerda || rodapeDireita) && (

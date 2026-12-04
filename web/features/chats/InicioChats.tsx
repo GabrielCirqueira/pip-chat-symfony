@@ -1,6 +1,7 @@
 import { AppContainer } from '@/layouts'
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary'
 import { EstadoErroRede, EstadoVazio } from '@/shared/components/estado'
+import { BarraEtiquetas } from '@/shared/components/etiqueta'
 import { useSEO } from '@/shared/hooks'
 import {
   Button,
@@ -151,6 +152,8 @@ export function Component() {
               Arquivados
             </Button>
           </HStack>
+
+          <BarraEtiquetas />
 
           {ultimoChat && <AtalhoUltimoChat chat={ultimoChat} />}
 

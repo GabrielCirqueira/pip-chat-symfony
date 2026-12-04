@@ -1,3 +1,4 @@
+import { ChipsEtiqueta } from '@/shared/components/etiqueta'
 import { ConteudoMarkdown } from '@/shared/components/markdown'
 import { toast } from '@/shared/ui/toaster'
 import { corDoChat, formatarDataHora } from '@/shared/utils'
@@ -134,6 +135,10 @@ export const ItemMensagem = memo(function ItemMensagem({
                   : undefined
               }
             />
+
+            {!temporaria && mensagem.etiquetas && mensagem.etiquetas.length > 0 && (
+              <ChipsEtiqueta etiquetas={mensagem.etiquetas} />
+            )}
 
             <HStack justify="space-between" align="center" gap="2">
               <HStack

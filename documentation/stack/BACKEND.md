@@ -112,6 +112,7 @@ Service devolve o dado. Erro previsto: `throw AuthException::nomeDeUsuarioJaCada
 | `PATCH` | `/api/v1/chats/{uuid}/mensagens/{mensagemUuid}/fixar` | Alterna fixação da mensagem (`alternarFixacao`) e devolve a mensagem atualizada |
 | `PATCH` | `/api/v1/mensagens/{uuid}/checklist` | Alterna o N-ésimo item `- [ ]` / `- [x]` pelo índice (`AlternarChecklistDTO`) |
 | `GET` | `/api/v1/etiquetas` | Lista etiquetas do usuário com contagem de mensagens associadas |
+| `GET` | `/api/v1/busca` | Busca global de mensagens (`q`, `etiqueta`, `chat`, `fixadas`, `de`, `ate`, `pagina`, `porPagina`) |
 
 **Paginação por cursor em mensagens (`GET /api/v1/chats/{uuid}/mensagens`):**
 
@@ -130,6 +131,44 @@ A ordenação é sempre `criadoEm DESC, uuid DESC` (mensagens mais recentes prim
 ```
 
 O `MensagemRepository` busca `limite + 1` registros estritamente anteriores ao cursor `(criadoEm, uuid)`. Se vier o registro extra, `temMais` é `true` e `proximoCursor` recebe o UUID da última mensagem devolvida; caso contrário, `proximoCursor` é `null`. A decisão arquitetural está registrada em [GUIA-GERAL.md](../guias/GUIA-GERAL.md).
+
+**Busca global (`GET /api/v1/busca`):**
+
+| Parâmetro | Tipo | Limite / formato | Efeito |
+| :--- | :--- | :--- | :--- |
+| `q` | texto | 200 caracteres | Divide a consulta em até 5 termos e exige `LIKE` de todos (AND), com escape de `%`, `_` e `|` |
+| `etiqueta` | texto | 50 caracteres | Filtra pela etiqueta do dono em minúsculas |
+| `chat` | UUID | v4/v7 válido | Restringe ao chat; se não pertencer ao dono responde `404` |
+| `fixadas` | booleano | `true` / `false` | Filtra mensagens fixadas ou não fixadas |
+| `de` | data | `AAAA-MM-DD` | Início do período (`criadoEm >=`) |
+| `ate` | data | `AAAA-MM-DD` | Fim do período, incluindo o dia inteiro (`criadoEm <=` 23:59:59) |
+| `pagina` | inteiro | `> 0`, padrão 1 | Página do resultado |
+| `porPagina` | inteiro | 1–100, padrão 20 | Itens por página |
+
+Ao menos um critério é obrigatório: sem nenhum, responde `422` com `BuscaException::criteriosObrigatorios()`; `de > ate` responde `422` com `BuscaException::periodoInvalido()`. Toda consulta é restrita ao dono autenticado via `INNER JOIN chat` (`c.dono = usuário`), mesmo quando `chat` não é informado. Ordenação sempre `criadoEm DESC, uuid DESC`.
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "uuid": "019...",
+      "chatUuid": "019...",
+      "trecho": "…terminar o relatório de vendas…",
+      "criadoEm": "2026-12-04T10:00:00+00:00",
+      "fixada": false,
+      "editada": false,
+      "etiquetas": [{ "uuid": "019...", "nome": "trabalho" }],
+      "chat": { "uuid": "019...", "titulo": "Trabalho", "cor": "azul", "emoji": "💼" }
+    }
+  ],
+  "total": 1,
+  "pagina": 1,
+  "porPagina": 20
+}
+```
+
+O campo `trecho` devolve até 160 caracteres do conteúdo com `…` nas bordas, centrado no primeiro termo encontrado (Domain Service `ExtrairTrechoDomainService`); o conteúdo completo não é devolvido. Conferência de índices via `EXPLAIN` com 1.500 mensagens: o acesso usa `IDX_CHAT_DONO_*` e a PK do chat (`ref`/`const`), com `filesort` apenas na ordenação global — comportamento aceitável com `LIMIT`. Se o volume pedir, a evolução é `FULLTEXT` por SQL nativo em `src/Infra/`, sem mudança de contrato.
 
 ## Regras de Ouro
 
