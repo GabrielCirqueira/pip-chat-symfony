@@ -1,3 +1,4 @@
+import { atrasoEntradaEmCascata } from '@/config/theme/movimento'
 import { formatarData } from '@/shared/utils'
 import { Box, HStack, Text, VStack } from '@chakra-ui/react'
 import type { ResultadoBusca } from '../types'
@@ -6,10 +7,16 @@ import { dividirTrechoParaDestaque } from '../utils'
 interface ResultadoBuscaItemProps {
   resultado: ResultadoBusca
   consulta: string
+  indice?: number
   aoSelecionar: (resultado: ResultadoBusca) => void
 }
 
-export function ResultadoBuscaItem({ resultado, consulta, aoSelecionar }: ResultadoBuscaItemProps) {
+export function ResultadoBuscaItem({
+  resultado,
+  consulta,
+  indice = 0,
+  aoSelecionar,
+}: ResultadoBuscaItemProps) {
   const partes = dividirTrechoParaDestaque(resultado.trecho, consulta)
 
   return (
@@ -21,8 +28,12 @@ export function ResultadoBuscaItem({ resultado, consulta, aoSelecionar }: Result
       borderWidth="1px"
       borderColor="border.muted"
       bg="bg.panel"
-      transition="all 0.15s ease"
+      animationStyle="entrada-secao"
+      animationDelay={atrasoEntradaEmCascata(indice)}
+      transitionProperty="background-color, border-color"
+      transitionDuration="fast"
       _hover={{ borderColor: 'brand.solid', bg: 'bg.subtle' }}
+      _focusVisible={{ outlineWidth: '2px', outlineColor: 'brand.focusRing' }}
       cursor="pointer"
       role="button"
       tabIndex={0}

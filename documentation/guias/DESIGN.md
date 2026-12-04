@@ -365,11 +365,28 @@ Padrão: props do Chakra (`_hover`, `transition`). `motion`/`AnimatePresence` do
 <Button transition="colors 0.3s" _hover={{ bg: 'brand.emphasized' }}>...</Button>
 ```
 
-Se o módulo `ui-extra` estiver ativo, `springModal`/`slideLateral` (Framer Motion) seguem disponíveis em `web/shared/utils/animacoes.ts` só para `AnimatePresence` de modais/drawers.
+Keyframes e estilos de animação do PipChat ficam em `web/config/theme/movimento.ts` (`configMovimento`), somado ao tema em `createSystem(defaultConfig, config, configMovimento)`. O arquivo fica fora do `theme.ts` porque este é regenerado por `scripts/gerar-paleta-brand.sh`; o gerador já inclui a importação.
+
+| `animationStyle` | Uso |
+| :--- | :--- |
+| `entrada-pagina` | Troca de página: aplicado no `<main>` do `AppLayout`, com `key={pathname}` |
+| `entrada-secao` | Entrada de seções, cartões, resultados de busca, mensagens e estados vazio/erro |
+| `flutuar` | Ícone da ilustração dos estados vazios (`IlustracaoEstado`) |
+
+Listas entram em cascata com `animationDelay={atrasoEntradaEmCascata(indice)}` (40 ms por item, no máximo 240 ms):
+
+```tsx
+<Box animationStyle="entrada-secao" animationDelay={atrasoEntradaEmCascata(indice)} />
+```
+
+Quando a opacidade do elemento muda por estado (ex.: mensagem otimista com `opacity={0.72}`), use `animationFillMode="backwards"` para a animação não fixar `opacity: 1` no fim.
 
 ### 9.2 Regras de Animação
 
-- **Entrada de seção:** `transition` + opacidade/transform, aplicada uma vez.
+- **Entrada de seção:** `animationStyle="entrada-secao"`, aplicada uma vez ao montar.
+- **Hover de cartões:** `transitionProperty` só com o que muda (`transform, box-shadow, border-color`), `transitionDuration="moderate"`, `translateY(-2px)` no hover e volta no `_active`. Evite `transition="all"` em componente novo.
+- **Estados vazios:** `EstadoVazio` já traz a ilustração (`IlustracaoEstado`: círculos na cor brand, bolhas nas cores dos chats e o ícone flutuando). Não monte outro estado vazio do zero.
+- **Movimento reduzido:** o `globalCss` de `configMovimento` zera duração de animações e transições em `prefers-reduced-motion: reduce`. Não é preciso tratar isso em cada componente.
 - **Modais/Drawers:** Chakra já anima entrada/saída (`Dialog` / `Drawer`); só usar `AnimatePresence` (módulo `ui-extra`) se precisar de uma transição customizada.
 - **Transições de hover:** `_hover` + `transition` — nunca JS para hover simples.
 - **Nunca:** animar cor ou border-color com JS.

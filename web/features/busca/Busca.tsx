@@ -155,9 +155,10 @@ export function Component() {
               {total === 1 ? '' : 's'}
             </Text>
 
-            {itens.map((item) => (
+            {itens.map((item, indice) => (
               <ResultadoBuscaItem
                 key={item.uuid}
+                indice={indice}
                 resultado={item}
                 consulta={q}
                 aoSelecionar={aoSelecionarResultado}

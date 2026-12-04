@@ -93,7 +93,10 @@ export const ItemMensagem = memo(function ItemMensagem({
       borderWidth={destacada ? '2px' : '1px'}
       borderColor={destacada ? tokens.destaque : 'border.muted'}
       opacity={temporaria ? 0.72 : 1}
-      transition="all 0.2s ease"
+      animationStyle="entrada-secao"
+      animationFillMode="backwards"
+      transitionProperty="background-color, border-color, opacity"
+      transitionDuration="moderate"
       _hover={{ borderColor: tokens.borda }}
       css={{
         '&:hover [data-acoes-mensagem], &:focus-within [data-acoes-mensagem]': {

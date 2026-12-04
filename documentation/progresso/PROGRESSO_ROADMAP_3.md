@@ -107,8 +107,12 @@
 
 ---
 
-### ⏳ Tópico 56 — Polimento visual e animações
-- **Status**: Pendente
+### ✅ Tópico 56 — Polimento visual e animações
+- **Status**: Concluído
+- **Implementação**: sistema de movimento em `web/config/theme/movimento.ts` (`configMovimento`, somado ao tema no `createSystem` e já incluído no template de `gerar-paleta-brand.mjs`), com keyframes e `animationStyles` `entrada-pagina`, `entrada-secao` e `flutuar`, e `globalCss` que zera animações e transições em `prefers-reduced-motion: reduce` (conferido no navegador: duração cai para `0.01ms`). Troca de página anima o `<main>` do `AppLayout` (`key={pathname}`); cartões de chat e resultados de busca entram em cascata (`atrasoEntradaEmCascata`), mensagens, seções de configurações e estados de vazio e erro têm entrada suave. Hover dos cartões refeito com `transitionProperty` específico, sombra maior e retorno no `_active`; título do cartão passou a quebrar em até duas linhas em vez de cortar. Estados vazios ganharam ilustração simples (`IlustracaoEstado`: círculos brand, bolhas nas cores dos chats e ícone flutuando), e `EstadoVazioChats` passou a reutilizar `EstadoVazio`. Modais e Drawers usam a animação nativa do Chakra; o módulo `ui-extra` não foi necessário e as variantes Framer sem uso (`web/shared/utils/animacoes.ts`) foram removidas. Revisão visual feita por capturas nos temas claro e escuro, desktop e celular.
+- **Arquivos**: `web/config/theme/movimento.ts`, `web/config/theme/theme.ts`, `scripts/gerar-paleta-brand.mjs`, `web/layouts/AppLayout.tsx`, `web/shared/components/estado/IlustracaoEstado.tsx`, `web/shared/components/estado/EstadoVazio.tsx`, `web/shared/components/estado/EstadoErroRede.tsx`, `web/shared/components/estado/index.ts`, `web/features/chats/components/CartaoChat.tsx`, `web/features/chats/components/EstadoVazioChats.tsx`, `web/features/chats/components/ItemMensagem.tsx`, `web/features/chats/InicioChats.tsx`, `web/features/busca/Busca.tsx`, `web/features/busca/components/ResultadoBuscaItem.tsx`, `web/features/configuracoes/components/SecaoConfiguracao.tsx`, `web/shared/utils/index.ts`, `documentation/guias/DESIGN.md`, `documentation/stack/FRONTEND.md`
+
+---
 
 ### ⏳ Tópico 57 — Primeiro acesso e onboarding
 - **Status**: Pendente

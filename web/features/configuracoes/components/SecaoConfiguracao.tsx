@@ -16,6 +16,7 @@ export function SecaoConfiguracao({ titulo, descricao, children }: SecaoConfigur
       borderWidth="1px"
       borderColor="border"
       bg="bg.panel"
+      animationStyle="entrada-secao"
     >
       <VStack align="stretch" gap="4">
         <VStack align="start" gap="0.5">

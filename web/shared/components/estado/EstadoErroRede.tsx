@@ -22,6 +22,7 @@ export function EstadoErroRede({
       borderColor="border"
       bg="bg.panel"
       textAlign="center"
+      animationStyle="entrada-secao"
     >
       <VStack gap={compacto ? '2' : '3'} maxW="sm" mx="auto">
         <Center boxSize={compacto ? '9' : '12'} rounded="xl" bg="red.subtle" color="red.fg">

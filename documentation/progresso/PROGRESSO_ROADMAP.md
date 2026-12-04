@@ -66,7 +66,7 @@
 | 53 | Importação no backend | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 54 | Importação no frontend com prévia | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 55 | Configurações e conta | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
-| 56 | Polimento visual e animações | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
+| 56 | Polimento visual e animações | ✅ Concluído | [ver](PROGRESSO_ROADMAP_3.md) |
 | 57 | Primeiro acesso e onboarding | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 58 | Responsividade e acessibilidade | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |
 | 59 | Desempenho, segurança e robustez | ⏳ Pendente | [ver](PROGRESSO_ROADMAP_3.md) |

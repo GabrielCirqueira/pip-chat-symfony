@@ -1,5 +1,6 @@
-import { Box, Button, Center, Heading, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, Heading, Text, VStack } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
+import { IlustracaoEstado } from './IlustracaoEstado'
 
 interface EstadoVazioProps {
   icone: ReactNode
@@ -26,11 +27,10 @@ export function EstadoVazio({
       borderStyle="dashed"
       borderColor="border"
       bg="bg.subtle"
+      animationStyle="entrada-secao"
     >
       <VStack gap="4" textAlign="center" maxW="md" mx="auto">
-        <Center boxSize="14" rounded="2xl" bg="brand.subtle" color="brand.fg">
-          {icone}
-        </Center>
+        <IlustracaoEstado icone={icone} />
 
         <VStack gap="1.5">
           <Heading as="h2" size="lg" fontFamily="heading">
@@ -42,13 +42,7 @@ export function EstadoVazio({
         </VStack>
 
         {textoBotao && aoClicar && (
-          <Button
-            type="button"
-            colorPalette="brand"
-            size="md"
-            onClick={aoClicar}
-            transition="all 0.15s ease"
-          >
+          <Button type="button" colorPalette="brand" size="md" onClick={aoClicar}>
             {iconeBotao}
             {textoBotao}
           </Button>

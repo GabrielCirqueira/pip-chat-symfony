@@ -1,3 +1,4 @@
+import { atrasoEntradaEmCascata } from '@/config/theme/movimento'
 import { corDoChat } from '@/shared/utils'
 import { Box, Center, HStack, Heading, IconButton, Link, Text, VStack } from '@chakra-ui/react'
 import { Archive, ArchiveRestore, MessageSquareText, Pencil, Pin, PinOff } from 'lucide-react'
@@ -8,6 +9,7 @@ import { formatarAtividadeRelativa, formatarContagemNotas } from '../utils'
 
 interface CartaoChatProps {
   chat: Chat
+  indice?: number
   aoEditar?: (chat: Chat) => void
   aoAlternarFixacao?: (uuid: string) => void
   aoAlternarArquivamento?: (uuid: string) => void
@@ -15,6 +17,7 @@ interface CartaoChatProps {
 
 export const CartaoChat = memo(function CartaoChat({
   chat,
+  indice = 0,
   aoEditar,
   aoAlternarFixacao,
   aoAlternarArquivamento,
@@ -30,12 +33,17 @@ export const CartaoChat = memo(function CartaoChat({
       bg={tokens.suave}
       borderWidth="1px"
       borderColor={tokens.borda}
-      transition="all 0.18s ease"
+      animationStyle="entrada-secao"
+      animationDelay={atrasoEntradaEmCascata(indice)}
+      transitionProperty="transform, box-shadow, border-color"
+      transitionDuration="moderate"
+      transitionTimingFunction="ease-out"
       _hover={{
         transform: 'translateY(-2px)',
         borderColor: tokens.destaque,
-        shadow: 'sm',
+        shadow: 'md',
       }}
+      _active={{ transform: 'translateY(0)', shadow: 'sm' }}
     >
       <Link
         asChild
@@ -64,7 +72,14 @@ export const CartaoChat = memo(function CartaoChat({
                   </Text>
                 </Center>
 
-                <Heading as="h3" size="md" color="fg" lineClamp={1} fontFamily="heading">
+                <Heading
+                  as="h3"
+                  size="md"
+                  color="fg"
+                  lineClamp={2}
+                  fontFamily="heading"
+                  title={chat.titulo}
+                >
                   {chat.titulo}
                 </Heading>
               </HStack>

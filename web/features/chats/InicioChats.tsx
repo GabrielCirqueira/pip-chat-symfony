@@ -129,13 +129,7 @@ export function Component() {
               </HStack>
             </VStack>
 
-            <Button
-              type="button"
-              colorPalette="brand"
-              size="lg"
-              onClick={abrirNovaNota}
-              transition="all 0.15s ease"
-            >
+            <Button type="button" colorPalette="brand" size="lg" onClick={abrirNovaNota}>
               <Plus size={18} />
               Nova nota
             </Button>
@@ -213,9 +207,10 @@ export function Component() {
 
             {!isLoading && !isError && chats.length > 0 && visao === 'arquivados' && (
               <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
-                {chats.map((chat) => (
+                {chats.map((chat, indice) => (
                   <CartaoChat
                     key={chat.uuid}
+                    indice={indice}
                     chat={chat}
                     aoEditar={setChatParaEditar}
                     aoAlternarArquivamento={(uuid) => alternarArquivamento.mutate(uuid)}
@@ -242,9 +237,10 @@ export function Component() {
                     </HStack>
 
                     <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
-                      {chatsFixados.map((chat) => (
+                      {chatsFixados.map((chat, indice) => (
                         <CartaoChat
                           key={chat.uuid}
+                          indice={indice}
                           chat={chat}
                           aoEditar={setChatParaEditar}
                           aoAlternarFixacao={(uuid) => alternarFixacao.mutate(uuid)}
@@ -271,9 +267,10 @@ export function Component() {
                     </HStack>
 
                     <SimpleGrid columns={{ base: 1, sm: 2, xl: 3 }} gap="4">
-                      {chatsRecentes.map((chat) => (
+                      {chatsRecentes.map((chat, indice) => (
                         <CartaoChat
                           key={chat.uuid}
+                          indice={indice}
                           chat={chat}
                           aoEditar={setChatParaEditar}
                           aoAlternarFixacao={(uuid) => alternarFixacao.mutate(uuid)}

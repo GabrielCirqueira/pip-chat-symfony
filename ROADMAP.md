@@ -48,7 +48,7 @@
 - [x] **53. Importação no backend**
 - [x] **54. Importação no frontend com prévia**
 - [x] **55. Configurações e conta**
-- [ ] **56. Polimento visual e animações**
+- [x] **56. Polimento visual e animações**
 - [ ] **57. Primeiro acesso e onboarding**
 - [ ] **58. Responsividade e acessibilidade**
 - [ ] **59. Desempenho, segurança e robustez**

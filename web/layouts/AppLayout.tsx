@@ -1,11 +1,12 @@
 import { PaletaComandos } from '@/shared/components/paleta'
 import { Box, Drawer, Flex, Portal } from '@chakra-ui/react'
 import { useCallback, useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { HeaderApp } from './HeaderApp'
 import { SidebarApp } from './SidebarApp'
 
 export function AppLayout() {
+  const { pathname } = useLocation()
   const [drawerAberto, setDrawerAberto] = useState(false)
 
   const abrirDrawer = useCallback(() => setDrawerAberto(true), [])
@@ -47,7 +48,14 @@ export function AppLayout() {
 
       <Flex direction="column" flex="1" minW="0">
         <HeaderApp aoAbrirMenu={abrirDrawer} />
-        <Box as="main" flex="1" display="flex" flexDirection="column">
+        <Box
+          as="main"
+          key={pathname}
+          flex="1"
+          display="flex"
+          flexDirection="column"
+          animationStyle="entrada-pagina"
+        >
           <Outlet />
         </Box>
       </Flex>

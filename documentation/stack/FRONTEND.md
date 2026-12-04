@@ -37,7 +37,8 @@ Este documento explica a estrutura e o fluxo do frontend React que vive em `web/
 web/
 ├── main.tsx              Entry point — ChakraProvider, ThemeProvider, Toaster
 ├── App.tsx               Router raiz (createBrowserRouter)
-├── config/theme/theme.ts Sistema Chakra (paleta brand)
+├── config/theme/theme.ts Sistema Chakra (paleta brand, gerado)
+│   └── movimento.ts      Keyframes, animationStyles e reduced-motion (`configMovimento`)
 ├── config/api.ts         Instância Axios centralizada com interceptores JWT
 ├── features/
 │   ├── auth/             Login, ModalAuth, hooks e types de autenticação
@@ -63,7 +64,7 @@ web/
 │   ├── ui/chart.tsx      wrappers Recharts
 │   ├── hooks/            useDebounce, useMountEffect, useMediaQuery, useFiltrosUrl, useRolagemHistorico, useRascunhoLocal, useSEO
 │   ├── components/       ErrorBoundary, DialogOuDrawer, estado/ (EstadoErroRede, EstadoVazio)
-│   └── utils/            lazyWithRetry, animacoes, corDoChat, formatadores
+│   └── utils/            lazyWithRetry, corDoChat, extrairMensagemErroApi, formatadores
 └── stores/useAuthStore.ts Estado de autenticação (Zustand + localStorage)
 ```
 
